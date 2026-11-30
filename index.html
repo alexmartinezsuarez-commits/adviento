@@ -846,25 +846,49 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .aviso-vaho.oculto { opacity: 0; }
 @keyframes avisoVaho { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 5px)); } }
 
-/* Día 18: rasca y gana (9 casillas, se rascan 3) */
-.rasca-tablero {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(234px, 100%); margin: 12px auto 4px;
-  -webkit-user-select: none; user-select: none;
+/* Día 18: rasca y gana con 3 boletos (uno ganador) */
+.boletos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(250px, 100%); margin: 14px auto 4px; }
+.boleto {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 8px; border: 0; border-radius: 10px;
+  font: inherit; color: var(--rojo-osc); cursor: pointer;
+  background: linear-gradient(135deg, #c99a3e, #f6dc9c 50%, #c99a3e);
+  box-shadow: 0 3px 8px rgba(120,80,20,.3), inset 0 0 0 2px rgba(255,255,255,.45);
+  animation: boletoFlota 2.4s var(--d, 0s) ease-in-out infinite;
 }
+.boleto:hover { filter: brightness(1.06); }
+.boleto:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.boleto .b-txt { font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.boleto .b-num { font-family: var(--f-display); font-size: 24px; line-height: 1; }
+.boleto .b-ico { font-size: 20px; line-height: 1.2; }
+@keyframes boletoFlota { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.mi-boleto {
+  width: min(250px, 100%); margin: 14px auto 4px; padding: 10px; border-radius: 12px;
+  background: linear-gradient(135deg, #c99a3e, #f6dc9c 50%, #c99a3e);
+  box-shadow: 0 4px 12px rgba(120,80,20,.3); animation: entraPop .4s both;
+}
+.mi-boleto .cabecera { margin-bottom: 8px; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--rojo-osc); }
+.rasca-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; -webkit-user-select: none; user-select: none; }
 .rasca-casilla {
   position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden;
-  border-radius: 10px; background: #fff; border: 2px solid var(--oro); transition: opacity .3s;
+  border-radius: 10px; background: #fff; border: 2px solid #fff6dc;
 }
-.rasca-casilla .simbolo { font-size: 30px; line-height: 1; }
-.rasca-casilla.destapada.premio { background: #fff3d6; animation: premioPop .5s cubic-bezier(.2,.8,.2,1.5); }
-.rasca-casilla.bloqueada { opacity: .4; }
-.rasca-casilla.bloqueada .rascable { cursor: not-allowed; }
+.rasca-casilla .simbolo { font-size: 32px; line-height: 1; }
+.rasca-casilla.destapada.premio { background: #fff3d6; border-color: var(--oro); animation: premioPop .5s cubic-bezier(.2,.8,.2,1.5); }
+.rasca-casilla.destapada.repetida { background: #fde6e4; border-color: var(--rojo); animation: sacude .4s; }
+.rasca-fila.ultima .rasca-casilla:not(.destapada) { animation: latidoBorde 1s ease-in-out infinite; }
 .rascable.no { animation: sacude .35s; }
-.rasca-marcador { min-height: 1.4em; margin: 6px 0 2px; font-size: 13px; font-weight: 800; color: #9b7a6b; }
+.rasca-marcador { min-height: 1.4em; margin: 8px 0 2px; font-size: 13px; font-weight: 800; color: #9b7a6b; }
+.rasca-marcador.tension { color: var(--rojo); }
 .rasca-marcador.fin { font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--rojo-osc); }
 .rasca-marcador.fin.gana { animation: premioPop .6s cubic-bezier(.2,.8,.2,1.5); }
 .rasca-marcador.fin.medias { color: #5b4a40; }
+.otros-boletos { display: none; margin-top: 8px; font-size: 13px; line-height: 1.5; color: #6b4a3d; }
+.otros-boletos.visible { display: block; animation: apareceSuave .6s .4s both; }
+.otros-boletos .titulo-otros { font-weight: 800; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9b7a6b; }
+.otros-boletos .ganador { color: var(--rojo-osc); font-weight: 800; }
 @keyframes premioPop { 50% { transform: scale(1.08); } }
+@keyframes latidoBorde { 0%, 100% { box-shadow: 0 0 0 0 rgba(179,38,45,0); } 50% { box-shadow: 0 0 0 3px rgba(179,38,45,.55); } }
+@media (prefers-reduced-motion: reduce) { .boleto, .rasca-fila.ultima .rasca-casilla { animation: none !important; } }
 
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
@@ -1150,7 +1174,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     18: {
       titulo: "Rasca y gana",
       anim: "rasca",
-      vale: { titulo: "Una cena", detalle: "Rasca 3 casillas. Si salen las 3 🍽️, pago yo; si no, a medias." }
+      vale: { titulo: "Una cena", detalle: "Elige 1 de los 3 boletos y ráscalo. Si salen 3 comidas diferentes, pago yo; si se repite alguna, a medias." }
     },
     19: {
       titulo: "Paseo de luces",
@@ -1731,88 +1755,128 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       marco.append(aviso);
     },
 
-    // Día 18: rasca y gana con 9 casillas; se pueden rascar 3 y hay que sacar 🍽️ en las 3.
-    // El resultado (25 % de ganar) se decide al abrir la puerta y se guarda en el móvil;
-    // cada casilla que toca queda elegida aunque cierre. En vista previa no se guarda nada.
+    // Día 18: rasca y gana con 3 boletos. Al abrir la puerta se reparten los 3 boletos
+    // (uno ganador con 3 comidas distintas, dos con alguna repetida) ANTES de que elija:
+    // nada cambia según lo que haga. Elige uno, rasca sus 3 casillas y al final ve los otros dos.
+    // Todo se guarda en el móvil para que no pueda repetir; en vista previa no se guarda nada.
     rasca(c, n) {
       const vale = c.querySelector(".vale");
       if (!vale) return;
-      const PREMIO = "🍽️", NADA = "❌", TOTAL = 9, TIRADAS = 3, PROB_GANAR = 0.25;
-      const clave = `adviento-${ANIO}-rasca3-${n}`;
+      const COMIDAS = ["🍕", "🍔", "🍣", "🌮", "🍝", "🥘"];
+      const mezclar = (lista) => {
+        const l = [...lista];
+        for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+        return l;
+      };
+      const clave = `adviento-${ANIO}-boletos-${n}`;
       let estado = null;
       try { estado = JSON.parse(localStorage.getItem(clave) || "null"); } catch (e) {}
       const guardar = () => { if (!vistaPrevia) { try { localStorage.setItem(clave, JSON.stringify(estado)); } catch (e) {} } };
-      if (!estado || !Array.isArray(estado.simbolos) || !Array.isArray(estado.abiertas) || !Array.isArray(estado.rascadas)) {
-        const gana = Math.random() < PROB_GANAR;
-        let simbolos;
-        if (gana) {
-          simbolos = [PREMIO, PREMIO, PREMIO];
-        } else {
-          // Al perder, casi siempre hay emoción: dos premios y falla la última, o uno, o ninguno.
-          const r = Math.random();
-          const premios = r < 0.45 ? 2 : r < 0.8 ? 1 : 0;
-          simbolos = Array.from({ length: TIRADAS }, (_, i) => (i < premios ? PREMIO : NADA));
-          if (premios < 2) simbolos.sort(() => Math.random() - 0.5);
-        }
-        estado = { gana, simbolos, abiertas: [], rascadas: [] };
+      const valido = estado && Array.isArray(estado.boletos) && estado.boletos.length === 3 && Array.isArray(estado.rascadas);
+      if (!valido) {
+        const ganador = Math.floor(Math.random() * 3);
+        const boletos = [0, 1, 2].map((k) => {
+          if (k === ganador) return mezclar(COMIDAS).slice(0, 3);            // 3 distintas
+          const [a, b] = mezclar(COMIDAS);
+          return mezclar([a, a, b]);                                          // una repetida
+        });
+        estado = { boletos, ganador, elegido: null, rascadas: [] };
         guardar();
       }
+      const distintas = (b) => new Set(b).size === 3;
 
-      const tablero = crear("div", "rasca-tablero");
+      const zona = crear("div", "zona-boletos");
       const marcador = crear("div", "rasca-marcador");
       marcador.setAttribute("aria-live", "polite");
       const serie = vale.querySelector(".serie");
-      if (serie) serie.before(tablero, marcador); else vale.append(tablero, marcador);
+      if (serie) serie.before(zona); else vale.append(zona);
 
-      const casillas = [];
-      const simboloDe = (i) => { const k = estado.abiertas.indexOf(i); return k < 0 ? "" : estado.simbolos[k]; };
-      function actualizar() {
-        const quedan = TIRADAS - estado.abiertas.length;
-        casillas.forEach((cas, i) => {
-          const s = simboloDe(i);
-          cas.simbolo.textContent = s;
-          cas.el.classList.toggle("premio", s === PREMIO);
-          cas.el.classList.toggle("bloqueada", quedan === 0 && !estado.abiertas.includes(i));
+      function pintarEleccion() {
+        zona.replaceChildren();
+        const fila = crear("div", "boletos");
+        [0, 1, 2].forEach((k) => {
+          const b = crear("button", "boleto");
+          b.type = "button";
+          b.style.setProperty("--d", k * -0.8 + "s");
+          b.setAttribute("aria-label", `Elegir el boleto número ${k + 1}`);
+          b.append(crear("span", "b-txt", "Boleto"), crear("span", "b-num", `Nº ${k + 1}`), crear("span", "b-ico", "🎟️"));
+          b.addEventListener("click", () => {
+            if (estado.elegido !== null) return;
+            estado.elegido = k;
+            guardar();
+            pintarBoleto();
+          });
+          fila.append(b);
         });
-        const fin = estado.rascadas.length >= TIRADAS;
-        if (fin) {
-          marcador.textContent = estado.gana ? "¡3 de 3! Pago yo 🎉" : "Casi… toca a medias 🤝";
-          marcador.className = "rasca-marcador fin " + (estado.gana ? "gana" : "medias");
-          tablero.classList.add("terminado");
-        } else {
-          marcador.textContent = quedan > 0 ? `Elige ${quedan} casilla${quedan === 1 ? "" : "s"} más` : "Termina de rascar tus casillas";
-        }
-        return fin;
+        zona.append(fila, marcador);
+        marcador.className = "rasca-marcador";
+        marcador.textContent = "Elige un boleto. Solo uno de los tres tiene premio";
       }
 
-      for (let i = 0; i < TOTAL; i++) {
-        const el = crear("div", "rasca-casilla");
-        const simbolo = crear("span", "simbolo");
-        el.append(simbolo);
-        tablero.append(el);
-        casillas.push({ el, simbolo });
-        if (estado.rascadas.includes(i)) { el.classList.add("destapada"); continue; }
-        capaRascable(el, {
-          grosor: 22,
-          umbral: 0.5,
-          etiqueta: `Casilla ${i + 1}: pasa el dedo para rascarla, o pulsa Intro`,
-          pintar: (ctx, w, h) => pintarOro(ctx, w, h, "?", 28),
-          puede: () => estado.abiertas.includes(i) || estado.abiertas.length < TIRADAS,
-          alEmpezar: () => {
-            if (estado.abiertas.includes(i)) return;
-            estado.abiertas.push(i);
-            guardar();
-            actualizar();
-          },
-          alAcabar: () => {
-            if (!estado.rascadas.includes(i)) estado.rascadas.push(i);
-            guardar();
-            el.classList.add("destapada");
-            if (actualizar() && estado.gana) vale.classList.add("brilla");
+      function pintarBoleto() {
+        zona.replaceChildren();
+        const k = estado.elegido;
+        const mio = estado.boletos[k];
+        const tarjeta = crear("div", "mi-boleto");
+        tarjeta.append(crear("div", "cabecera", `Tu boleto · Nº ${k + 1}`));
+        const fila = crear("div", "rasca-fila");
+        tarjeta.append(fila);
+        const otros = crear("div", "otros-boletos");
+        zona.append(tarjeta, marcador, otros);
+
+        function actualizar() {
+          const vistas = estado.rascadas.map((i) => mio[i]);
+          marcador.className = "rasca-marcador";
+          const fin = vistas.length === 3;
+          if (fin) {
+            const gana = distintas(mio);
+            const rep = gana ? null : mio.find((s, i) => mio.indexOf(s) !== i);
+            marcador.textContent = gana ? `${mio.join(" ")} ¡Tres distintas! Pago yo 🎉` : `¡Se repitió ${rep}! Toca a medias 🤝`;
+            marcador.classList.add("fin", gana ? "gana" : "medias");
+            fila.querySelectorAll(".rasca-casilla").forEach((el, i) => {
+              el.classList.toggle("premio", gana);
+              el.classList.toggle("repetida", !gana && mio[i] === rep);
+            });
+            otros.replaceChildren(crear("div", "titulo-otros", "Los otros boletos eran:"));
+            [0, 1, 2].filter((j) => j !== k).forEach((j) => {
+              const ok = distintas(estado.boletos[j]);
+              otros.append(crear("div", ok ? "ganador" : "", `Nº ${j + 1}: ${estado.boletos[j].join(" ")}${ok ? "  ← el del premio" : ""}`));
+            });
+            otros.classList.add("visible");
+          } else if (vistas.length === 2) {
+            marcador.textContent = vistas[0] === vistas[1] ? `Llevas ${vistas[0]} y ${vistas[1]}… mala pinta` : `Llevas ${vistas[0]} y ${vistas[1]}… ¡te falta una diferente!`;
+            marcador.classList.add("tension");
+          } else if (vistas.length === 1) {
+            marcador.textContent = `Llevas ${vistas[0]}. Necesitas 3 comidas distintas`;
+          } else {
+            marcador.textContent = "Rasca las 3 casillas de tu boleto";
           }
+          fila.classList.toggle("ultima", vistas.length === 2);
+          return fin;
+        }
+
+        mio.forEach((s, i) => {
+          const el = crear("div", "rasca-casilla");
+          el.append(crear("span", "simbolo", s));
+          fila.append(el);
+          if (estado.rascadas.includes(i)) { el.classList.add("destapada"); return; }
+          capaRascable(el, {
+            grosor: 22,
+            umbral: 0.5,
+            etiqueta: `Casilla ${i + 1} de tu boleto: pasa el dedo para rascarla, o pulsa Intro`,
+            pintar: (ctx, w, h) => pintarOro(ctx, w, h, "?", 28),
+            alAcabar: () => {
+              if (!estado.rascadas.includes(i)) estado.rascadas.push(i);
+              guardar();
+              el.classList.add("destapada");
+              if (actualizar() && distintas(mio)) vale.classList.add("brilla");
+            }
+          });
         });
+        actualizar();
       }
-      actualizar();
+
+      if (estado.elegido === null) pintarEleccion(); else pintarBoleto();
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
