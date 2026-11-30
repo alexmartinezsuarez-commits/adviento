@@ -1195,6 +1195,12 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
   display: block; margin: 12px auto 0; padding: 9px 22px; border: 0; border-radius: 999px; cursor: pointer;
   background: var(--rojo); color: #fff; font: inherit; font-size: 15px; font-weight: 800; box-shadow: 0 3px 0 var(--rojo-osc);
 }
+.quiz-texto { display: flex; gap: 8px; margin-top: 12px; }
+.quiz-texto input { flex: 1; min-width: 0; padding: 10px 12px; border: 2px solid rgba(228,185,94,.7); border-radius: 12px; font: inherit; font-size: 18px; font-weight: 800; letter-spacing: .06em; text-align: center; color: #3a1a14; background: #fff; }
+.quiz-texto input:focus { outline: 3px solid var(--oro); outline-offset: 1px; }
+.quiz-texto .quiz-op { flex: 0 0 auto; min-height: 0; padding: 8px 12px; }
+.quiz-texto.bien input { border-color: #2f8a4e; background: #e3f5e8; }
+.quiz-texto.mal input { border-color: var(--rojo); background: #fde6e4; animation: sacude .35s; }
 .quiz-nota { font-family: var(--f-display); font-size: 56px; line-height: 1.1; color: var(--rojo-osc); animation: premioPop .6s; }
 .quiz-mensaje { margin: 4px 0 12px; font-size: 15px; }
 
@@ -1540,6 +1546,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
           { p: "¿Quién es mi jugador de fútbol favorito?", tipo: "fotos", ok: 0, opciones: [
             { t: "Jony", foto: "fotos/dia-23-jony.jpg", pos: "57% 32%" }, { t: "Gelabert", foto: "fotos/dia-23-gelabert.jpg", pos: "50% 30%" }, { t: "Guille Rosas", foto: "fotos/dia-23-guille.jpg", pos: "47% 18%" }, { t: "Carmona", foto: "fotos/dia-23-carmona.jpg", pos: "54% 20%" } ] },
           { p: "¿Quién dijo «te quiero» primero?", ok: 0, opciones: ["Álex", "Olga"] },
+          { p: "¿Cuál es mi número de teléfono?", tipo: "texto", pista: "6__ ___ ___", sal: "8ca28adf9119a72a81838eaf46755905", iter: 300000, hash: "1f4fdd99f316fbc81fbb8556fafbebb8fa08d73b7c8cd21562a2685cbd9c6085" },
           { p: "¿Qué superpoder elegiría?", ok: 0, opciones: ["Volar", "Ser invisible", "Teletransportarme", "Leer mentes"] }
         ]
       }
@@ -2714,8 +2721,16 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       const guardar = () => { if (!vistaPrevia) { try { localStorage.setItem(clave, JSON.stringify(estado)); } catch (e) {} } };
       const total = q.preguntas.length;
       // Orden de las opciones mezclado, pero siempre igual (para que no cambie al volver a abrir)
-      const orden = q.preguntas.map((pr, i) => pr.opciones.map((_, k) => k).sort((a, b) => azar(i * 10 + a, 61) - azar(i * 10 + b, 61)));
-      const esBuena = (pr, k) => (Array.isArray(pr.ok) ? pr.ok.includes(k) : k === pr.ok);
+      const orden = q.preguntas.map((pr, i) => (pr.opciones || []).map((_, k) => k).sort((a, b) => azar(i * 10 + a, 61) - azar(i * 10 + b, 61)));
+      const esBuena = (pr, k) => (pr.tipo === "texto" ? k === 1 : Array.isArray(pr.ok) ? pr.ok.includes(k) : k === pr.ok);
+      // Respuesta cifrada: PBKDF2-SHA256 de lo escrito (solo cifras); la buena no aparece en la página
+      async function cifrar(txt, pr) {
+        const enc = new TextEncoder();
+        const sal = new Uint8Array(pr.sal.match(/../g).map((h) => parseInt(h, 16)));
+        const clave = await crypto.subtle.importKey("raw", enc.encode(txt), "PBKDF2", false, ["deriveBits"]);
+        const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: sal, iterations: pr.iter, hash: "SHA-256" }, clave, 256);
+        return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
       const aciertos = () => estado.resp.filter((x, i) => esBuena(q.preguntas[i], x)).length;
 
       const caja = crear("div", "quiz");
@@ -2731,6 +2746,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         caja.append(barra, crear("div", "quiz-pregunta", pr.p));
         if (pr.foto) { const img = crear("img", "quiz-foto"); img.src = pr.foto; img.alt = ""; caja.append(img); }
         else if (pr.emoji) caja.append(crear("div", "quiz-emoji", pr.emoji));
+        if (pr.tipo === "texto") return pintarTexto(pr, i);
         const ops = crear("div", "quiz-opciones" + (pr.tipo ? " tipo-" + pr.tipo : ""));
         const siguiente = crear("button", "quiz-siguiente", i + 1 < total ? "Siguiente ▶" : "Ver mi nota ▶");
         siguiente.type = "button"; siguiente.hidden = true;
@@ -2769,6 +2785,35 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         });
         siguiente.addEventListener("click", pintarPregunta);
         caja.append(ops, siguiente);
+      }
+
+      function pintarTexto(pr, i) {
+        const form = crear("form", "quiz-texto");
+        const campo = crear("input");
+        campo.type = "tel"; campo.inputMode = "numeric"; campo.autocomplete = "off";
+        campo.placeholder = pr.pista || ""; campo.setAttribute("aria-label", pr.p);
+        const enviar = crear("button", "quiz-op", "Comprobar"); enviar.type = "submit";
+        form.append(campo, enviar);
+        const siguiente = crear("button", "quiz-siguiente", i + 1 < total ? "Siguiente ▶" : "Ver mi nota ▶");
+        siguiente.type = "button"; siguiente.hidden = true;
+        siguiente.addEventListener("click", pintarPregunta);
+        form.addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          let txt = campo.value.replace(/\D/g, "");
+          if (txt.startsWith("0034")) txt = txt.slice(4); else if (txt.length === 11 && txt.startsWith("34")) txt = txt.slice(2);
+          if (!txt || estado.resp.length !== i) return;
+          campo.disabled = true; enviar.disabled = true; enviar.textContent = "Comprobando…";
+          let bien = false;
+          try { bien = (await cifrar(txt, pr)) === pr.hash; } catch (e) {}
+          estado.resp.push(bien ? 1 : 0);
+          guardar();
+          enviar.textContent = "Comprobar";
+          form.classList.add(bien ? "bien" : "mal");
+          caja.querySelector(".quiz-pregunta").after(crear("div", "quiz-veredicto " + (bien ? "si" : "no"), bien ? "¡Bien! ✅" : "¡Nooo! ❌ Ese no es mi número 😅"));
+          siguiente.hidden = false;
+          siguiente.focus({ preventScroll: true });
+        });
+        caja.append(form, siguiente);
       }
 
       function pintarFinal() {
