@@ -1628,13 +1628,12 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       pieza(capa, "rotulo", {}, "¡A bailar!");
     },
 
-    // Día 7: la foto sale como una diapositiva antigua y se colorea mientras nieva
+    // Día 7: la foto sale como una diapositiva antigua y se colorea
     antigua(c) {
       const marco = envolverFoto(c);
       if (!marco) return;
       marco.classList.add("antigua");
       pieza(marco, "grano"); pieza(marco, "parpadeo");
-      nevar(marco, 22);
       c.querySelector(".polaroid figcaption")?.classList.add("antigua-pie");
     },
 
@@ -1768,7 +1767,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       cv.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); terminar(); } });
     },
 
-    // Día 15: guirnalda de luces que se enciende y nieve sobre las fotos
+    // Día 15: guirnalda de luces que se enciende encima de las fotos
     luces(c) {
       const car = c.querySelector(".carrusel");
       if (!car) return;
@@ -1782,8 +1781,6 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         pieza(g, "bombilla-g", { "--l": x * 100 + "%", "--t": yCurva + "px", "--g": (i % 2 ? 8 : -8) + "deg", "--d": 0.3 + i * 0.12 + "s", "--c": colores[i % colores.length] });
       }
       car.before(g);
-      const wrap = car.querySelector(".pista-wrap");
-      if (wrap) { wrap.style.overflow = "hidden"; nevar(wrap, 26); }
     }
   };
 
