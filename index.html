@@ -478,6 +478,8 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
   display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
 .vale.brilla { animation: brilloVale 1.6s ease-out 2; }
+.vale { transition: min-height .45s ease; }
+.vale.vale-escena { min-height: 200px; }
 
 /* ===== Animaciones de los regalos (anim: "…") ===== */
 /* Capa que tapa el vale y se va al terminar (--fin = cuándo empieza a irse) */
@@ -926,12 +928,12 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .capa-luces.encendida .halo { opacity: .45; }
 .capa-luces .faro-luz { fill: #2b3654; transition: fill .3s 1s; }
 .capa-luces.encendida .faro-luz { fill: #fff3b0; }
-.capa-luces .haz { fill: rgba(255,243,176,.4); opacity: 0; transform-box: view-box; transform-origin: 250px 58px; }
+.capa-luces .haz { fill: rgba(255,243,176,.4); opacity: 0; transform-box: view-box; transform-origin: 226px 58px; }
 .capa-luces.encendida .haz { animation: hazFaro 1.4s 1.1s ease-in-out infinite alternate; }
 @keyframes hazFaro { from { opacity: .9; transform: rotate(16deg); } to { opacity: .9; transform: rotate(-26deg); } }
 @keyframes estrellaOn { 0% { fill: #3a4560; transform: scale(1); } 50% { fill: #ffd34d; transform: scale(1.7); } 100% { fill: #ffd34d; transform: scale(1.2); } }
 .capa-luces .interruptor {
-  position: absolute; left: 72%; top: 12px; width: 34px; height: 50px; margin-left: -17px; z-index: 3; border-radius: 8px;
+  position: absolute; right: 14px; top: 10px; width: 34px; height: 50px; z-index: 3; border-radius: 8px;
   background: #ece6da; box-shadow: inset 0 0 0 2px #bdb4a5, 0 4px 10px rgba(0,0,0,.45);
 }
 .capa-luces .interruptor::before {
@@ -940,12 +942,12 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 }
 .capa-luces.encendida .interruptor::before { transform: translateY(19px); background: #ffe9a8; }
 .capa-luces .anillo {
-  position: absolute; left: 72%; top: 9px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; z-index: 2;
+  position: absolute; right: 3px; top: 7px; width: 56px; height: 56px; border-radius: 50%; z-index: 2;
   border: 3px solid rgba(255,255,255,.85); animation: anilloToque 1.6s ease-out infinite;
 }
 .capa-luces .aviso-luces {
-  position: absolute; left: 72%; top: 68px; z-index: 3; width: 128px; margin-left: -64px; padding: 5px 10px; border-radius: 14px;
-  background: #fff; color: var(--rojo-osc); font-size: 13px; font-weight: 800; line-height: 1.25; text-align: center;
+  position: absolute; right: 60px; top: 21px; z-index: 3; padding: 5px 11px; border-radius: 999px;
+  background: #fff; color: var(--rojo-osc); font-size: 13px; font-weight: 800; line-height: 1.25; white-space: nowrap;
   box-shadow: 0 3px 8px rgba(0,0,0,.3); animation: botaAviso 1s ease-in-out infinite;
 }
 .capa-luces.encendida .aviso-luces, .capa-luces.encendida .anillo, .capa-luces.encendida .interruptor { transition: opacity .3s .5s; opacity: 0; }
@@ -2037,7 +2039,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         `<circle class="bombilla" cx="${x}" cy="${y}" r="3.2" style="--c:${colores[(i + 2) % 5]};--d:${(0.35 + i * 0.07).toFixed(2)}s"/>`).join("");
       // Ventanas de los edificios del fondo
       let ventanas = "", k = 0;
-      [[124, 104, 34, 46], [156, 94, 30, 56], [184, 110, 40, 40]].forEach(([x, y, w, h]) => {
+      [[120, 104, 32, 46], [150, 94, 30, 56], [178, 110, 32, 40]].forEach(([x, y, w, h]) => {
         for (let wy = y + 7; wy < y + h - 6; wy += 11) for (let wx = x + 5; wx < x + w - 5; wx += 9) {
           k++;
           if (azar(k, 41) < 0.4) continue;
@@ -2046,17 +2048,17 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       });
       capa.innerHTML = `<span class="anillo"></span><span class="interruptor"></span><span class="aviso-luces">¡Enciende la Navidad! 👆</span>
         <svg class="escena-navidad" viewBox="0 0 300 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <polygon class="haz" points="250,58 310,38 310,78"/>
+          <polygon class="haz" points="226,58 296,36 296,80"/>
           <path d="M0 14Q75 58 150 14Q225 58 300 14" fill="none" stroke="#4a5470" stroke-width="1.2"/>
           ${guirnalda}
           <g fill="#0a1124">
-            <rect x="124" y="104" width="34" height="46"/><rect x="156" y="94" width="30" height="56"/><rect x="184" y="110" width="40" height="40"/>
-            <rect x="238" y="78" width="24" height="72"/><rect x="241" y="64" width="18" height="14"/><path d="M244 52Q250 43 256 52Z"/>
+            <rect x="120" y="104" width="32" height="46"/><rect x="150" y="94" width="30" height="56"/><rect x="178" y="110" width="32" height="40"/>
+            <rect x="214" y="78" width="24" height="72"/><rect x="217" y="64" width="18" height="14"/><path d="M220 52Q226 43 232 52Z"/>
           </g>
-          <rect class="faro-luz" x="245" y="52" width="10" height="12"/>
+          <rect class="faro-luz" x="221" y="52" width="10" height="12"/>
           ${ventanas}
           <rect x="0" y="144" width="300" height="6" fill="#dfe9ff" opacity=".18"/>
-          <g transform="translate(24 0)">
+          <g transform="translate(32 0)">
           <g class="arbol">
             <rect x="70" y="136" width="10" height="9" fill="#3b2516"/>
             <polygon points="75,64 52,96 98,96"/>
@@ -2074,6 +2076,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
           </g>
           </g>
         </svg>`;
+      const vale = c.querySelector(".vale");
+      vale.classList.add("vale-escena");
+      capa.addEventListener("animationend", (ev) => { if (ev.target === capa && ev.animationName === "capaFuera") vale.classList.remove("vale-escena"); });
       capa.addEventListener("click", () => capa.classList.add("encendida"), { once: true });
     },
 
