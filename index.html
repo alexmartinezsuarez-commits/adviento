@@ -963,29 +963,29 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .capa-paseo .farola { position: absolute; left: var(--l); bottom: 14px; width: 4px; height: 56px; margin-left: -2px; background: #2c3550; border-radius: 2px; }
 .capa-paseo .farola::before {
   content: ""; position: absolute; left: -5px; top: -10px; width: 14px; height: 12px; border-radius: 6px 6px 3px 3px;
-  background: #3a4560; animation: farolaOn .35s var(--d) forwards;
+  background: #3a4560; animation: farolaOn .6s var(--d) forwards;
 }
 .capa-paseo .farola::after {
   content: ""; position: absolute; left: -26px; top: 0; width: 56px; height: 58px; opacity: 0; pointer-events: none;
   background: radial-gradient(ellipse at 50% 0, rgba(255,224,138,.55), transparent 70%);
-  animation: conoOn .5s var(--d) forwards;
+  animation: conoOn .9s var(--d) forwards;
 }
 .capa-paseo .bombilla-p {
   position: absolute; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3a4560;
-  animation: enciendeP .25s var(--d) forwards;
+  animation: enciendeP .5s var(--d) forwards;
 }
 .capa-paseo .pareja {
   position: absolute; left: -15%; bottom: 12px; width: 44px; z-index: 5; margin-left: -22px;
   animation: pasea var(--dura) var(--ini) linear forwards;
 }
-.capa-paseo .pareja svg { display: block; width: 100%; height: auto; overflow: visible; animation: botaPaso .25s ease-in-out infinite alternate; }
+.capa-paseo .pareja svg { display: block; width: 100%; height: auto; overflow: visible; animation: botaPaso .45s ease-in-out infinite alternate; }
 .capa-paseo .pierna line { stroke: #1d2335; stroke-width: 3.4; stroke-linecap: round; }
 .capa-paseo .pierna { transform-box: fill-box; transform-origin: 50% 0; }
-.capa-paseo .p1 { animation: pataPaso .25s ease-in-out infinite alternate; }
-.capa-paseo .p2 { animation: pataPaso .25s ease-in-out infinite alternate-reverse; }
+.capa-paseo .p1 { animation: pataPaso .45s ease-in-out infinite alternate; }
+.capa-paseo .p2 { animation: pataPaso .45s ease-in-out infinite alternate-reverse; }
 .capa-paseo .corazoncito {
   position: absolute; left: 50%; top: -8px; margin-left: -6px; font-size: 13px; color: #ff6b8a; font-style: normal; opacity: 0;
-  animation: corazonSube 1.2s 1.6s ease-out forwards;
+  animation: corazonSube 1.8s 4s ease-out forwards;
 }
 @keyframes farolaOn { to { background: #ffe08a; box-shadow: 0 0 12px 4px rgba(255,224,138,.8); } }
 @keyframes conoOn { to { opacity: 1; } }
@@ -1286,7 +1286,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       texto: "Casi nunca quiero fotos, pero, muy tímido, te lo pedí sin saber cómo te iba a parecer. Ya me transmitías algo y me apetecía tener un recuerdo contigo, aunque fuese algo tan simple como una foto en el sofá."
     },
     20: {
-      titulo: "Luces de Castropol",
+      titulo: "Paseo por Castropol",
       anim: "paseo",
       foto: "fotos/dia-20.jpg",
       vale: { titulo: "Ver las luces de Castropol" }
@@ -2082,7 +2082,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     paseo(c) {
       const capa = taparVale(c, "paseo");
       if (!capa) return;
-      const INICIO = 0.3, DURA = 3.0;                       // la pareja va de -15 % a 110 %
+      const INICIO = 0.4, DURA = 8.0;                       // la pareja va de -15 % a 110 %, despacio
       const cuando = (p) => INICIO + DURA * (p + 15) / 125;  // segundo en que pasan por p %
       const farolas = [14, 38, 62, 86];
       const ALTO = 70;                                       // altura de la farola (px desde abajo)
@@ -2119,7 +2119,8 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         <circle cx="12" cy="9" r="4.8" fill="#f1c59b"/><path d="M7.3 8.5a4.8 4.8 0 0 1 9.4 0q-4.7-3-9.4 0z" fill="#3a2414"/>
         <circle cx="28" cy="10" r="4.6" fill="#f1c59b"/><path d="M23.2 10.5q0-6.5 4.8-6.4q4.8-.1 4.8 6.4l1.2 9q-2-1-2.4-4q-.4-4.6-3.6-5.4q-3.2.8-3.6 5.4q-.4 3-2.4 4z" fill="#4a2a18"/>
       </svg>`;
-      pieza(pareja, "corazoncito", {}, "❤");
+      pieza(pareja, "corazoncito", { "animation-delay": (INICIO + DURA * 0.45).toFixed(2) + "s" }, "❤");
+      capa.style.setProperty("--fin", (INICIO + DURA + 0.2).toFixed(2) + "s");
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
