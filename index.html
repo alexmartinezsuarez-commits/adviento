@@ -1164,6 +1164,40 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .num-txt { margin-top: 2px; font-size: 13px; font-weight: 800; color: #5b4a40; }
 .num-sub { margin-top: 2px; font-size: 11px; line-height: 1.3; color: #9b7a6b; }
 
+/* Día 23: test «¿Cuánto me conoces?» */
+.quiz { width: min(320px, 100%); margin: 2px auto 0; padding: 14px 12px; border-radius: 16px; background: #fff8ea; box-shadow: inset 0 0 0 2px rgba(228,185,94,.55); }
+.quiz-progreso { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--rojo); }
+.quiz-barra { height: 6px; margin: 6px 0 12px; border-radius: 3px; background: rgba(179,38,45,.12); overflow: hidden; }
+.quiz-barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--rojo), var(--oro)); transition: width .4s; }
+.quiz-pregunta { font-family: var(--f-display); font-size: 23px; line-height: 1.2; color: var(--rojo-osc); text-wrap: balance; }
+.quiz-veredicto { margin-top: 6px; font-weight: 800; font-size: 15px; animation: aparecePremio .35s both; }
+.quiz-veredicto.si { color: #2f8a4e; }
+.quiz-veredicto.no { color: var(--rojo); }
+.quiz-foto { display: block; width: min(220px, 100%); aspect-ratio: 4 / 3; object-fit: cover; margin: 10px auto 0; border-radius: 12px; box-shadow: 0 4px 12px rgba(58,26,20,.2); }
+.quiz-emoji { font-size: 54px; line-height: 1.2; margin-top: 6px; }
+.quiz-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.quiz-op {
+  min-height: 46px; padding: 8px 6px; border: 2px solid rgba(228,185,94,.6); border-radius: 12px; background: #fff;
+  font: inherit; font-size: 15px; font-weight: 800; color: #3a1a14; cursor: pointer; transition: transform .15s, background .2s, border-color .2s;
+}
+.quiz-op:active { transform: scale(.97); }
+.quiz-op:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.quiz-op:disabled { cursor: default; opacity: .55; }
+.quiz-op.bien { opacity: 1; background: #e3f5e8; border-color: #2f8a4e; color: #1f5e35; animation: premioPop .4s; }
+.quiz-op.mal { opacity: 1; background: #fde6e4; border-color: var(--rojo); color: var(--rojo-osc); animation: sacude .35s; }
+.quiz-opciones.tipo-colores { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tipo-colores .quiz-op { min-height: 0; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; line-height: 1.15; }
+.quiz-color { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 2px 4px rgba(0,0,0,.12); }
+.tipo-fotos .quiz-op { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; }
+.tipo-fotos .quiz-op img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.quiz-inicial { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 8px; background: #f3e6cf; font-family: var(--f-display); font-size: 30px; color: var(--rojo-osc); }
+.quiz-siguiente {
+  display: block; margin: 12px auto 0; padding: 9px 22px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--rojo); color: #fff; font: inherit; font-size: 15px; font-weight: 800; box-shadow: 0 3px 0 var(--rojo-osc);
+}
+.quiz-nota { font-family: var(--f-display); font-size: 56px; line-height: 1.1; color: var(--rojo-osc); animation: premioPop .6s; }
+.quiz-mensaje { margin: 4px 0 12px; font-size: 15px; }
+
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
 .guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1343,7 +1377,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
   //                               palomitas, reloj, horno, puenting, bolos, bailar,
   //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna, paseo, bolera,
-  //                               manos, lampara, trineo, numeros)
+  //                               manos, lampara, trineo, numeros, quiz)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -1488,9 +1522,27 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       vale: { titulo: "Un sí a lo que quieras", detalle: "Una vez, sin protestar y sin preguntas. Úsalo con cabeza (o no)." }
     },
     23: {
-      titulo: "La víspera",
-      texto: "Mañana es Nochebuena. Esta noche, una última canción antes del gran día.",
-      enlace: { texto: "Escuchar en Spotify", url: spotify("Feliz Navidad José Feliciano") }
+      titulo: "¿Cuánto me conoces?",
+      anim: "quiz",
+      quiz: {
+        minimo: 6,
+        premio: { titulo: "Un desayuno en la cama", detalle: "Preparado por mí, con todo lo que te guste." },
+        gana: "¡Me conoces de maravilla! Aquí tienes tu premio:",
+        pierde: "Casi… tendrás que estudiarme más en 2027 😉",
+        preguntas: [
+          { p: "¿Cuál es mi color favorito?", tipo: "colores", ok: 0, opciones: [
+            { t: "Azul celeste", c: "#8ecdf2" }, { t: "Azul marino", c: "#1f3a7a" }, { t: "Rojo", c: "#d62b2b" }, { t: "Verde", c: "#3aa35b" },
+            { t: "Amarillo", c: "#f2cf3a" }, { t: "Naranja", c: "#f28c28" }, { t: "Morado", c: "#7b4fb5" }, { t: "Rosa", c: "#f28cb8" },
+            { t: "Negro", c: "#222222" }, { t: "Blanco", c: "#f6f6f6" } ] },
+          { p: "¿Cómo se llama mi pez betta?", emoji: "🐟", foto: "fotos/dia-23-pez.jpg", ok: 0, opciones: ["Puyol", "Nemo", "Messi", "Burbuja"] },
+          { p: "¿Quién es mi jugador de fútbol favorito?", tipo: "fotos", ok: 0, opciones: [
+            { t: "Jony", foto: "fotos/dia-23-jony.jpg", pos: "57% 32%" }, { t: "Gelabert", foto: "fotos/dia-23-gelabert.jpg", pos: "50% 30%" }, { t: "Guille Rosas", foto: "fotos/dia-23-guille.jpg", pos: "47% 18%" }, { t: "Carmona", foto: "fotos/dia-23-carmona.jpg", pos: "54% 20%" } ] },
+          { p: "¿Qué prefiero tener?", ok: 0, opciones: ["👦 Un hijo", "👧 Una hija"] },
+          { p: "¿Quién dijo «te quiero» primero?", ok: 0, opciones: ["Yo", "Tú"] },
+          { p: "¿Cuál es mi comida favorita?", ok: 0, opciones: ["Cachopo", "Pizza", "Lasaña", "Sushi"] },
+          { p: "¿Qué superpoder elegiría?", ok: 0, opciones: ["Volar", "Ser invisible", "Teletransportarme", "Leer mentes"] }
+        ]
+      }
     },
     24: {
       titulo: "Feliz Nochebuena",
@@ -1753,7 +1805,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     // Las interactivas (rascar) funcionan siempre; las demás se saltan si el móvil pide menos movimiento.
     const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
     [].concat(r.anim || []).forEach((nombre) => {
-      const interactiva = nombre === "rasca" || nombre === "espejo" || nombre === "bolera" || nombre === "lampara" || nombre === "numeros";
+      const interactiva = nombre === "rasca" || nombre === "espejo" || nombre === "bolera" || nombre === "lampara" || nombre === "numeros" || nombre === "quiz";
       if (ANIM[nombre] && (interactiva || !menosMovimiento)) ANIM[nombre](c, n, r);
     });
     if (r.completa) escenaCompleta(c);
@@ -2646,6 +2698,98 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       c.prepend(rejilla);
       const texto = c.querySelector(".texto");
       if (texto && !quieto) { texto.classList.add("aparece-tarde"); texto.style.setProperty("--t", 0.4 + r.numeros.length * 0.35 + 1 + "s"); }
+    },
+
+    // Día 23: test «¿Cuánto me conoces?». Una pregunta cada vez; al final la nota y, si llega
+    // al mínimo, un vale de premio. Se guarda en el móvil (en vista previa no se guarda nada).
+    // r.quiz = { preguntas: [{ p, opciones: [texto | {t, c} | {t, foto}], ok, tipo?, foto?, emoji? }],
+    //            minimo, premio: { titulo, detalle }, gana, pierde }
+    quiz(c, n, r) {
+      const q = r.quiz;
+      if (!q || !Array.isArray(q.preguntas)) return;
+      const clave = `adviento-${ANIO}-quiz-${n}`;
+      let estado = null;
+      try { estado = JSON.parse(localStorage.getItem(clave) || "null"); } catch (e) {}
+      if (!estado || !Array.isArray(estado.resp)) estado = { resp: [] };
+      const guardar = () => { if (!vistaPrevia) { try { localStorage.setItem(clave, JSON.stringify(estado)); } catch (e) {} } };
+      const total = q.preguntas.length;
+      // Orden de las opciones mezclado, pero siempre igual (para que no cambie al volver a abrir)
+      const orden = q.preguntas.map((pr, i) => pr.opciones.map((_, k) => k).sort((a, b) => azar(i * 10 + a, 61) - azar(i * 10 + b, 61)));
+      const aciertos = () => estado.resp.filter((x, i) => x === q.preguntas[i].ok).length;
+
+      const caja = crear("div", "quiz");
+      c.append(caja);
+
+      function pintarPregunta() {
+        const i = estado.resp.length;
+        if (i >= total) return pintarFinal(false);
+        const pr = q.preguntas[i];
+        caja.replaceChildren();
+        caja.append(crear("div", "quiz-progreso", `Pregunta ${i + 1} de ${total}`));
+        const barra = crear("div", "quiz-barra"); const lleno = crear("i"); lleno.style.width = (i / total) * 100 + "%"; barra.append(lleno);
+        caja.append(barra, crear("div", "quiz-pregunta", pr.p));
+        if (pr.foto) { const img = crear("img", "quiz-foto"); img.src = pr.foto; img.alt = ""; caja.append(img); }
+        else if (pr.emoji) caja.append(crear("div", "quiz-emoji", pr.emoji));
+        const ops = crear("div", "quiz-opciones" + (pr.tipo ? " tipo-" + pr.tipo : ""));
+        const siguiente = crear("button", "quiz-siguiente", i + 1 < total ? "Siguiente ▶" : "Ver mi nota ▶");
+        siguiente.type = "button"; siguiente.hidden = true;
+        const botones = [];
+        orden[i].forEach((k) => {
+          const o = pr.opciones[k];
+          const b = crear("button", "quiz-op");
+          b.type = "button";
+          if (pr.tipo === "colores") {
+            const muestra = crear("span", "quiz-color"); muestra.style.background = o.c;
+            b.append(muestra, crear("span", "quiz-etq", o.t));
+            b.setAttribute("aria-label", o.t);
+          } else if (pr.tipo === "fotos") {
+            if (o.foto) { const im = crear("img"); im.src = o.foto; im.alt = ""; if (o.pos) im.style.objectPosition = o.pos; b.append(im); }
+            else b.append(crear("span", "quiz-inicial", o.t.split(" ").map((x) => x[0]).join("").slice(0, 2)));
+            b.append(crear("span", "quiz-etq", o.t));
+          } else {
+            b.textContent = typeof o === "string" ? o : o.t;
+          }
+          b.addEventListener("click", () => {
+            if (estado.resp.length !== i) return;
+            estado.resp.push(k);
+            guardar();
+            botones.forEach(([bb, kk]) => {
+              bb.disabled = true;
+              if (kk === pr.ok) bb.classList.add("bien");
+              else if (kk === k) bb.classList.add("mal");
+            });
+            caja.querySelector(".quiz-pregunta").after(crear("div", "quiz-veredicto " + (k === pr.ok ? "si" : "no"), k === pr.ok ? "¡Bien! ✅" : "¡Nooo! ❌"));
+            siguiente.hidden = false;
+            siguiente.focus({ preventScroll: true });
+          });
+          botones.push([b, k]);
+          ops.append(b);
+        });
+        siguiente.addEventListener("click", pintarPregunta);
+        caja.append(ops, siguiente);
+      }
+
+      function pintarFinal() {
+        const nota = aciertos();
+        const gana = nota >= q.minimo;
+        caja.replaceChildren();
+        caja.classList.add("quiz-fin");
+        caja.append(crear("div", "quiz-progreso", "Tu nota"));
+        caja.append(crear("div", "quiz-nota", `${nota} / ${total}`));
+        caja.append(crear("div", "quiz-mensaje", gana ? q.gana : q.pierde));
+        if (gana && q.premio) {
+          const v = crear("div", "vale");
+          v.append(crear("div", "por", "Vale por"), crear("h3", "", q.premio.titulo));
+          if (q.premio.detalle) v.append(crear("p", "", q.premio.detalle));
+          const s = crear("div", "serie");
+          s.append(crear("span", "", `Nº ${String(n).padStart(2, "0")}`), crear("span", "", "Canjeable cuando quieras"));
+          v.append(s);
+          caja.append(v);
+          setTimeout(() => v.classList.add("brilla"), 60);
+        }
+      }
+
+      if (estado.resp.length >= total) pintarFinal(); else pintarPregunta();
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
