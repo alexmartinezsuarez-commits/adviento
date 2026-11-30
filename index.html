@@ -1478,8 +1478,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         { ico: "📅", num: 990, txt: "mensajes en un solo día", sub: "el 6 de noviembre de 2025, nuestro récord" },
         { ico: "🌙", num: 13948, txt: "mensajes de madrugada", sub: "entre las 12 y las 6" },
         { ico: "🎙️", num: [1208, 2789], etiquetas: ["Yo", "Tú"], txt: "audios" },
-        { ico: "❤️", num: [40, 74], etiquetas: ["Yo", "Tú"], txt: "«te quiero» y «te amo»" },
-        { ico: "💗", num: 189, txt: "veces nuestro emoji favorito", ancho: true }
+        { ico: "❤️", num: [40, 74], etiquetas: ["Yo", "Tú"], txt: "«te quiero» y «te amo»" }
       ],
       texto: "Y lo mejor: todos los que nos quedan por sumar."
     },
@@ -1680,7 +1679,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     pintarContenido(n, r);
     ultimoFoco = casillas[n];
     velo.hidden = false;
-    document.getElementById("regaloCerrar").focus();
+    // Se abre desde arriba (el foco va a Cerrar sin mover la ventana hasta abajo)
+    document.getElementById("regaloCerrar").focus({ preventScroll: true });
+    velo.querySelector(".regalo").scrollTop = 0;
   }
   function crear(tag, clase, texto) {
     const e = document.createElement(tag);
