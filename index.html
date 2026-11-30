@@ -1530,16 +1530,16 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         gana: "¡Me conoces de maravilla! Aquí tienes tu premio:",
         pierde: "Casi… tendrás que estudiarme más en 2027 😉",
         preguntas: [
-          { p: "¿Cuál es mi color favorito?", tipo: "colores", ok: 0, opciones: [
+          { p: "¿Cuál es mi color favorito?", tipo: "colores", ok: [0, 4], opciones: [
             { t: "Azul celeste", c: "#8ecdf2" }, { t: "Azul marino", c: "#1f3a7a" }, { t: "Rojo", c: "#d62b2b" }, { t: "Verde", c: "#3aa35b" },
             { t: "Amarillo", c: "#f2cf3a" }, { t: "Naranja", c: "#f28c28" }, { t: "Morado", c: "#7b4fb5" }, { t: "Rosa", c: "#f28cb8" },
             { t: "Negro", c: "#222222" }, { t: "Blanco", c: "#f6f6f6" } ] },
+          { p: "¿Cuál es mi comida favorita?", ok: 0, opciones: ["Cachopo", "Pizza", "Lasaña", "Sushi"] },
           { p: "¿Cómo se llama mi pez betta?", emoji: "🐟", foto: "fotos/dia-23-pez.jpg", ok: 0, opciones: ["Puyol", "Nemo", "Messi", "Burbuja"] },
+          { p: "¿Qué prefiero tener?", ok: 0, opciones: ["👦 Un hijo", "👧 Una hija"] },
           { p: "¿Quién es mi jugador de fútbol favorito?", tipo: "fotos", ok: 0, opciones: [
             { t: "Jony", foto: "fotos/dia-23-jony.jpg", pos: "57% 32%" }, { t: "Gelabert", foto: "fotos/dia-23-gelabert.jpg", pos: "50% 30%" }, { t: "Guille Rosas", foto: "fotos/dia-23-guille.jpg", pos: "47% 18%" }, { t: "Carmona", foto: "fotos/dia-23-carmona.jpg", pos: "54% 20%" } ] },
-          { p: "¿Qué prefiero tener?", ok: 0, opciones: ["👦 Un hijo", "👧 Una hija"] },
-          { p: "¿Quién dijo «te quiero» primero?", ok: 0, opciones: ["Yo", "Tú"] },
-          { p: "¿Cuál es mi comida favorita?", ok: 0, opciones: ["Cachopo", "Pizza", "Lasaña", "Sushi"] },
+          { p: "¿Quién dijo «te quiero» primero?", ok: 0, opciones: ["Álex", "Olga"] },
           { p: "¿Qué superpoder elegiría?", ok: 0, opciones: ["Volar", "Ser invisible", "Teletransportarme", "Leer mentes"] }
         ]
       }
@@ -2715,7 +2715,8 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       const total = q.preguntas.length;
       // Orden de las opciones mezclado, pero siempre igual (para que no cambie al volver a abrir)
       const orden = q.preguntas.map((pr, i) => pr.opciones.map((_, k) => k).sort((a, b) => azar(i * 10 + a, 61) - azar(i * 10 + b, 61)));
-      const aciertos = () => estado.resp.filter((x, i) => x === q.preguntas[i].ok).length;
+      const esBuena = (pr, k) => (Array.isArray(pr.ok) ? pr.ok.includes(k) : k === pr.ok);
+      const aciertos = () => estado.resp.filter((x, i) => esBuena(q.preguntas[i], x)).length;
 
       const caja = crear("div", "quiz");
       c.append(caja);
@@ -2755,10 +2756,11 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
             guardar();
             botones.forEach(([bb, kk]) => {
               bb.disabled = true;
-              if (kk === pr.ok) bb.classList.add("bien");
+              const buena = esBuena(pr, kk);
+              if (buena && (kk === k || !esBuena(pr, k))) bb.classList.add("bien");
               else if (kk === k) bb.classList.add("mal");
             });
-            caja.querySelector(".quiz-pregunta").after(crear("div", "quiz-veredicto " + (k === pr.ok ? "si" : "no"), k === pr.ok ? "¡Bien! ✅" : "¡Nooo! ❌"));
+            caja.querySelector(".quiz-pregunta").after(crear("div", "quiz-veredicto " + (esBuena(pr, k) ? "si" : "no"), esBuena(pr, k) ? "¡Bien! ✅" : "¡Nooo! ❌"));
             siguiente.hidden = false;
             siguiente.focus({ preventScroll: true });
           });
