@@ -898,6 +898,48 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 @keyframes latidoBorde { 0%, 100% { box-shadow: 0 0 0 0 rgba(179,38,45,0); } 50% { box-shadow: 0 0 0 3px rgba(179,38,45,.55); } }
 @media (prefers-reduced-motion: reduce) { .boleto, .rasca-fila.ultima .rasca-casilla { animation: none !important; } }
 
+/* Día 4: luces de Coruña con interruptor y Torre de Hércules */
+.capa-luces {
+  border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; pointer-events: auto; animation: none;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, #0b1630, #1b2b55 75%, #24365f);
+}
+.capa-luces::before {
+  content: ""; position: absolute; left: 8%; top: 18%; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .8;
+  box-shadow: 40px 12px #fff, 92px -6px #dfe9ff, 150px 8px #fff, 205px -4px #fff, 248px 14px #dfe9ff, 20px 40px #fff, 270px 38px #fff;
+}
+.capa-luces:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
+.capa-luces.encendida { animation: capaFuera .5s 2.2s ease-in forwards; }
+.capa-luces .ciudad { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 58%; }
+.capa-luces .ventana { fill: #1c2747; transition: fill .25s var(--d); }
+.capa-luces.encendida .ventana { fill: #ffd76a; }
+.capa-luces .bombilla { fill: #3a4560; transition: fill .2s var(--d); }
+.capa-luces.encendida .bombilla { fill: var(--c); filter: drop-shadow(0 0 3px var(--c)); }
+.capa-luces .faro-luz { fill: #2b3654; transition: fill .3s .9s; }
+.capa-luces.encendida .faro-luz { fill: #fff3b0; filter: drop-shadow(0 0 5px #fff3b0); }
+.capa-luces .haz { fill: rgba(255,243,176,.4); opacity: 0; transform-box: view-box; transform-origin: 240px 33px; }
+.capa-luces.encendida .haz { animation: hazFaro 1.4s 1s ease-in-out infinite alternate; }
+@keyframes hazFaro { from { opacity: .9; transform: rotate(16deg); } to { opacity: .9; transform: rotate(-26deg); } }
+.capa-luces .interruptor {
+  position: absolute; left: 50%; top: 12px; width: 34px; height: 50px; margin-left: -17px; z-index: 3; border-radius: 8px;
+  background: #ece6da; box-shadow: inset 0 0 0 2px #bdb4a5, 0 4px 10px rgba(0,0,0,.45);
+}
+.capa-luces .interruptor::before {
+  content: ""; position: absolute; left: 9px; right: 9px; top: 7px; height: 17px; border-radius: 4px;
+  background: #fff; box-shadow: 0 2px 0 #b8ae9f; transition: transform .18s ease, background .18s;
+}
+.capa-luces.encendida .interruptor::before { transform: translateY(19px); background: #ffe9a8; }
+.capa-luces .anillo {
+  position: absolute; left: 50%; top: 9px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; z-index: 2;
+  border: 3px solid rgba(255,255,255,.85); animation: anilloToque 1.6s ease-out infinite;
+}
+.capa-luces .aviso-luces {
+  position: absolute; left: 0; right: 0; top: 68px; z-index: 3; width: fit-content; margin: 0 auto; padding: 5px 12px; border-radius: 999px;
+  background: #fff; color: var(--rojo-osc); font-size: 14px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0,0,0,.3); animation: botaAviso 1s ease-in-out infinite;
+}
+.capa-luces.encendida .aviso-luces, .capa-luces.encendida .anillo { animation: none; opacity: 0; transition: opacity .2s; }
+
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
 .guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1076,7 +1118,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   vale:   { titulo: "…", detalle: "…" }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
   //                               palomitas, reloj, horno, puenting, bolos, bailar,
-  //                               antigua, cielo, calendario, gracias, espejo, luces, rasca)
+  //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -1099,10 +1141,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       enlace: { texto: "Escuchar en Spotify", url: "https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn" }
     },
     4: {
-      titulo: "La primera de muchas",
-      anim: "revelar",
-      foto: "fotos/dia-04.jpg", pie: "Ya van más de 1000",
-      texto: "Casi nunca quiero fotos, pero, muy tímido, te lo pedí sin saber cómo te iba a parecer. Ya me transmitías algo y me apetecía tener un recuerdo contigo, aunque fuese algo tan simple como una foto en el sofá."
+      titulo: "Paseo de luces",
+      anim: "coruna",
+      vale: { titulo: "Un paseo por las luces de Coruña", detalle: "Con chocolate caliente incluido. Tú eliges la calle y yo invito." }
     },
     5: {
       titulo: "Cuatro cosas por las que sé que eras tú",
@@ -1121,15 +1162,15 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       texto: "Hoy tienes un reto: mándame una foto tuya de pequeña en Navidad.\n\nYo ya he cumplido: aquí tienes la mía."
     },
     8: {
+      titulo: "¿Echamos unos bolos?",
+      anim: "bolos",
+      vale: { titulo: "Una tarde de bolos" }
+    },
+    9: {
       titulo: "Esta me recuerda a ti",
       anim: "cielo",
       texto: "Cada vez que suena me acuerdo de ti. Escúchala con los ojos cerrados.",
       enlace: { texto: "Escuchar en Spotify", url: "https://open.spotify.com/track/4dhPbGPssNpV6pSEtgTmO7" } // Heaven, Bryan Adams
-    },
-    9: {
-      titulo: "Mimos",
-      anim: "reloj",
-      vale: { titulo: "Un masaje de 20 minutos", detalle: "Con música tranquila y sin prisas. El cronómetro es opcional." }
     },
     10: {
       titulo: "Hace 13 años",
@@ -1138,10 +1179,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       texto: "Un joven Álex de 11 años haciéndose el chulo delante de las cámaras."
     },
     11: {
-      titulo: "Algo que no te digo lo suficiente",
-      anim: "gracias",
-      foto: "fotos/dia-11.jpg", apaisada: true,
-      texto: "Gracias. Por la paciencia en los días malos, por celebrar conmigo los buenos y por hacer que lo normal se sienta especial.\n\nNo te lo digo tanto como debería, así que hoy lo dejo por escrito."
+      titulo: "Mimos",
+      anim: "reloj",
+      vale: { titulo: "Un masaje de 20 minutos", detalle: "Con música tranquila y sin prisas. El cronómetro es opcional." }
     },
     12: {
       titulo: "Repostería navideña",
@@ -1169,15 +1209,16 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       texto: "Así empezó nuestra primera Navidad juntos. Ojalá vengan muchas más como esta, llenas de luces y, sobre todo, de sonrisas."
     },
     16: {
-      titulo: "¿Echamos unos bolos?",
-      anim: "bolos",
-      vale: { titulo: "Una tarde de bolos" }
-    },
-    17: {
       titulo: "Baile",
       anim: "bailar",
       foto: "fotos/dia-17.jpg",
       vale: { titulo: "Un baile de TikTok" }
+    },
+    17: {
+      titulo: "Algo que no te digo lo suficiente",
+      anim: "gracias",
+      foto: "fotos/dia-11.jpg", apaisada: true,
+      texto: "Gracias. Por la paciencia en los días malos, por celebrar conmigo los buenos y por hacer que lo normal se sienta especial.\n\nNo te lo digo tanto como debería, así que hoy lo dejo por escrito."
     },
     18: {
       titulo: "Rasca y gana",
@@ -1185,21 +1226,23 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       vale: { titulo: "Una cena", detalle: "Elige 1 de los 3 boletos y rasca sus 9 casillas. Si encuentras 3 comidas iguales, pago yo; si no, a medias." }
     },
     19: {
-      titulo: "Paseo de luces",
-      vale: { titulo: "Un paseo para ver las luces de Navidad", detalle: "Con chocolate caliente incluido. Tú eliges la calle y yo invito." }
+      titulo: "La primera de muchas",
+      anim: "revelar",
+      foto: "fotos/dia-04.jpg", pie: "Ya van más de 1000",
+      texto: "Casi nunca quiero fotos, pero, muy tímido, te lo pedí sin saber cómo te iba a parecer. Ya me transmitías algo y me apetecía tener un recuerdo contigo, aunque fuese algo tan simple como una foto en el sofá."
     },
     20: {
       titulo: "Una carta corta",
       texto: "Escribirte esto me cuesta más de lo que parece, porque todo lo que se me ocurre se queda corto.\n\nSolo quiero que sepas que este año ha sido mejor porque estabas tú. Y que tengo muchas ganas de todos los que vienen."
     },
     21: {
-      titulo: "Comodín",
-      vale: { titulo: "Un sí a lo que quieras", detalle: "Una vez, sin protestar y sin preguntas. Úsalo con cabeza (o no)." }
-    },
-    22: {
       titulo: "Casi Navidad",
       foto: null, pie: "Otra Navidad juntos",
       texto: "Las fiestas son mejores desde que las paso contigo. Que esta sea todavía mejor que aquella."
+    },
+    22: {
+      titulo: "Comodín",
+      vale: { titulo: "Un sí a lo que quieras", detalle: "Una vez, sin protestar y sin preguntas. Úsalo con cabeza (o no)." }
     },
     23: {
       titulo: "La víspera",
@@ -1914,6 +1957,46 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       }
 
       if (estado.elegido === null) pintarEleccion(); else pintarBoleto();
+    },
+
+    // Día 4: Coruña de noche con la Torre de Hércules; al pulsar el interruptor se encienden
+    // las guirnaldas, las ventanas y el faro, y la calle se va dejando ver el vale.
+    coruna(c) {
+      const capa = taparVale(c, "luces", "button");
+      if (!capa) return;
+      capa.type = "button";
+      capa.setAttribute("aria-label", "Pulsa el interruptor para encender las luces de Coruña y ver tu vale");
+      const edificios = [[0, 70, 40, 50], [38, 60, 34, 60], [70, 78, 30, 42], [100, 64, 44, 56], [142, 74, 36, 46], [176, 58, 40, 62], [262, 72, 38, 48]];
+      let ventanas = "", k = 0;
+      edificios.forEach(([x, y, w, h]) => {
+        for (let wy = y + 7; wy < y + h - 6; wy += 11) {
+          for (let wx = x + 5; wx < x + w - 6; wx += 9) {
+            k++;
+            if (azar(k, 41) < 0.35) continue;
+            ventanas += `<rect class="ventana" x="${wx}" y="${wy}" width="4" height="5" style="--d:${(0.25 + azar(k, 42) * 0.9).toFixed(2)}s"/>`;
+          }
+        }
+      });
+      const colores = ["#ff5a5a", "#ffd34d", "#4dd2ff", "#7dff6b", "#ff7ad9"];
+      let bombillas = "", b = 0;
+      [0, 75, 150].forEach((x0) => [0.25, 0.5, 0.75].forEach((t) => {
+        const x = x0 + 75 * t, y = 36 + 28 * t * (1 - t) + 1.5;
+        bombillas += `<circle class="bombilla" cx="${x}" cy="${y.toFixed(1)}" r="2.8" style="--c:${colores[b % colores.length]};--d:${(0.1 + b * 0.08).toFixed(2)}s"/>`;
+        b++;
+      }));
+      capa.innerHTML = `<span class="anillo"></span><span class="interruptor"></span><span class="aviso-luces">¡Enciende la Navidad! 👆</span>
+        <svg class="ciudad" viewBox="0 0 300 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <polygon class="haz" points="240,33 300,12 300,54"/>
+          <path d="M0 36Q37 50 75 36Q112 50 150 36Q187 50 225 36" fill="none" stroke="#4a5470" stroke-width="1.2"/>
+          ${bombillas}
+          <g fill="#0a1124">
+            ${edificios.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join("")}
+            <rect x="228" y="52" width="24" height="68"/><rect x="231" y="40" width="18" height="12"/><path d="M234 30Q240 21 246 30Z"/>
+          </g>
+          <rect class="faro-luz" x="235" y="30" width="10" height="10"/>
+          ${ventanas}
+        </svg>`;
+      capa.addEventListener("click", () => capa.classList.add("encendida"), { once: true });
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
