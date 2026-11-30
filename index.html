@@ -479,20 +479,27 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 }
 .vale.brilla { animation: brilloVale 1.6s ease-out 2; }
 
-/* Bolos que tapan el vale (día con bolos: true) */
-.capa-bolos {
+/* ===== Animaciones de los regalos (anim: "…") ===== */
+/* Capa que tapa el vale y se va al terminar (--fin = cuándo empieza a irse) */
+.capa-anim {
   position: absolute; inset: -2px; z-index: 2; border-radius: 12px; overflow: hidden; pointer-events: none;
+  animation: capaFuera .5s var(--fin, 2.2s) ease-in forwards;
+}
+@keyframes capaFuera { to { opacity: 0; transform: translateY(-14px) scale(.97); } }
+.capa-anim .rotulo {
+  position: absolute; top: 10px; left: 0; right: 0; z-index: 30; text-align: center;
+  font-family: var(--f-display); font-size: 30px; line-height: 1; color: var(--rotulo, var(--rojo));
+  text-shadow: 0 2px 0 var(--rotulo-sombra, #fff8ea); opacity: 0;
+  animation: strikeSale .55s var(--rd, 1.3s) cubic-bezier(.2,.8,.2,1.4) forwards;
+}
+
+/* Día 16: bolos */
+.capa-bolos {
+  --fin: 2.05s;
   background:
     repeating-linear-gradient(90deg, rgba(122,70,30,.0) 0 26px, rgba(122,70,30,.16) 26px 27px),
     linear-gradient(180deg, #f1d3a0, #dcae6c);
   box-shadow: inset 0 -10px 0 rgba(122,70,30,.12);
-  animation: pistaFuera .5s 2.05s ease-in forwards;
-}
-.capa-bolos .strike {
-  position: absolute; top: 10px; left: 0; right: 0; text-align: center;
-  font-family: var(--f-display); font-size: 30px; line-height: 1; color: var(--rojo);
-  text-shadow: 0 2px 0 #fff8ea; opacity: 0;
-  animation: strikeSale .55s 1.3s cubic-bezier(.2,.8,.2,1.4) forwards;
 }
 .capa-bolos .bolo {
   position: absolute; width: 22px; height: 58px; margin-left: -11px; transform-origin: 50% 100%;
@@ -518,7 +525,215 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
   100% { transform: translate(var(--vx), var(--vy)) rotate(var(--g)) scale(var(--e)); opacity: 0; }
 }
 @keyframes strikeSale { from { opacity: 0; transform: scale(.4) rotate(-8deg); } to { opacity: 1; transform: none; } }
-@keyframes pistaFuera { to { opacity: 0; transform: translateY(-14px) scale(.97); } }
+
+/* Día 1: capibara que se va andando al tocarla */
+.capa-capi {
+  border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; pointer-events: auto;
+  -webkit-tap-highlight-color: transparent; animation: none;
+  background: linear-gradient(180deg, #d6eef8 0 60%, #a3d077 60% 100%);
+}
+.capa-capi:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
+.capa-capi .capi {
+  position: absolute; left: 50%; bottom: 4px; width: 150px; margin-left: -80px; display: block;
+  transform-origin: 50% 100%; animation: capiRespira 2.4s ease-in-out infinite;
+}
+.capa-capi .capi svg { display: block; width: 100%; height: auto; }
+.capa-capi .pata { fill: #86592f; transform-box: fill-box; transform-origin: 50% 0; }
+.capa-capi .bocadillo {
+  position: absolute; top: 10px; left: 12px; z-index: 3; padding: 6px 11px; border-radius: 14px;
+  background: #fff; color: var(--rojo-osc); font-size: 15px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0,0,0,.15); animation: botaAviso 1s ease-in-out infinite;
+}
+.capa-capi .bocadillo::after {
+  content: ""; position: absolute; right: -7px; bottom: 6px; border: 7px solid transparent; border-left-color: #fff; border-right: 0;
+}
+.capa-capi .anillo {
+  position: absolute; left: 50%; bottom: 20px; width: 120px; height: 70px; margin-left: -60px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.9); animation: anilloToque 1.6s ease-out infinite;
+}
+.capa-capi.andando { animation: capaFuera .45s 1.45s ease-in forwards; }
+.capa-capi.andando .bocadillo, .capa-capi.andando .anillo { animation: none; opacity: 0; transition: opacity .2s; }
+.capa-capi.andando .capi { animation: capiCamina 1.9s ease-in forwards; }
+.capa-capi.andando .cuerpo { animation: capiBota .26s ease-in-out infinite alternate; }
+.capa-capi.andando .p1 { animation: pataPaso .26s ease-in-out infinite alternate; }
+.capa-capi.andando .p2 { animation: pataPaso .26s ease-in-out infinite alternate-reverse; }
+@keyframes capiRespira { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.035); } }
+@keyframes botaAviso { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes anilloToque { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes capiCamina { from { transform: translateX(0); } to { transform: translateX(380px); } }
+@keyframes capiBota { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes pataPaso { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+
+/* Día 2: cámara con flash y polaroids */
+.capa-camara { --fin: 2.5s; background: radial-gradient(circle at 50% 45%, #fff6ec, #efd6bd); }
+.capa-camara .camara {
+  position: absolute; left: 50%; top: 50%; width: 92px; margin: -34px 0 0 -46px; z-index: 5;
+  animation: entraPop .5s .25s cubic-bezier(.2,.8,.2,1.3) both;
+}
+.capa-camara .camara svg { display: block; width: 100%; height: auto; }
+.capa-camara .flash { position: absolute; inset: 0; z-index: 20; background: #fff; opacity: 0; animation: flash .5s 1s ease-out; }
+.capa-camara .foto-mini {
+  position: absolute; left: 50%; top: 50%; width: 36px; height: 42px; margin: -21px 0 0 -18px; z-index: 10;
+  background: #fff; border-radius: 2px; box-shadow: 0 3px 6px rgba(60,30,10,.3); opacity: 0;
+  animation: fotoSale .7s calc(1.08s + var(--d)) cubic-bezier(.2,.8,.3,1) forwards;
+}
+.capa-camara .foto-mini::before { content: ""; position: absolute; inset: 4px 4px 11px; background: linear-gradient(160deg, #8fc3e8, #e9b17a); }
+@keyframes entraPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes flash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fotoSale {
+  0% { opacity: 0; transform: scale(.2); }
+  25% { opacity: 1; }
+  100% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+}
+
+/* Día 6: palomitas */
+.capa-palomitas { --fin: 2.4s; --rd: 1.45s; background: repeating-linear-gradient(90deg, #c8282f 0 20px, #fff6e8 20px 40px); }
+.capa-palomitas .rotulo {
+  width: fit-content; margin: 0 auto; padding: 4px 16px 6px; border-radius: 999px;
+  background: #fff8ea; box-shadow: 0 3px 8px rgba(0,0,0,.2);
+}
+.capa-palomitas .palomita {
+  position: absolute; bottom: -22px; left: var(--l); width: 20px; height: 18px; border-radius: 50%;
+  background: #fff4d6; opacity: 0;
+  box-shadow: 7px -5px 0 -2px #fff8e6, -6px -4px 0 -3px #fbe7b8, 2px -9px 0 -4px #fff, 0 2px 3px rgba(90,40,10,.25);
+  animation: palomitaSalta .6s var(--d) cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes palomitaSalta {
+  0% { opacity: 0; transform: translateY(0) scale(.6); }
+  20% { opacity: 1; }
+  100% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+}
+
+/* Día 9: reloj de arena */
+.capa-reloj { --fin: 2.6s; background: linear-gradient(180deg, #f8ecd8, #ecd3ad); }
+.capa-reloj .reloj-arena {
+  position: absolute; left: 50%; top: 50%; width: 58px; margin: -44px 0 0 -29px;
+  animation: relojGira .6s 1.8s cubic-bezier(.5,0,.3,1.3) forwards;
+}
+.capa-reloj .reloj-arena svg { display: block; width: 100%; height: auto; }
+.capa-reloj .arena-arriba, .capa-reloj .arena-abajo { transform-box: fill-box; transform-origin: 50% 100%; }
+.capa-reloj .arena-arriba { animation: arenaVacia 1.4s .35s linear forwards; }
+.capa-reloj .arena-abajo { transform: scaleY(0); animation: arenaLlena 1.4s .35s linear forwards; }
+.capa-reloj .chorro { opacity: 0; animation: chorro 1.4s .35s linear; }
+@keyframes arenaVacia { to { transform: scaleY(0); } }
+@keyframes arenaLlena { to { transform: scaleY(1); } }
+@keyframes chorro { 0%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes relojGira { to { transform: rotate(180deg); } }
+
+/* Día 12: horno con galletas */
+.capa-horno {
+  --fin: 2.5s;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(160,110,60,.15) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(160,110,60,.15) 23px 24px),
+    #f6e6d0;
+}
+.capa-horno .horno { position: absolute; left: 50%; top: 50%; width: 110px; margin: -45px 0 0 -55px; }
+.capa-horno .horno svg { display: block; width: 100%; height: auto; overflow: visible; }
+.capa-horno .puerta-horno { transform-box: fill-box; transform-origin: 50% 100%; animation: abreHorno .45s 1s ease-in forwards; }
+.capa-horno .brasa { opacity: .25; animation: brasa .45s .15s ease-in-out 2 alternate; }
+.capa-horno .galleta {
+  position: absolute; left: 50%; top: 56%; width: 24px; height: 24px; margin: -12px; border-radius: 50%; z-index: 5; opacity: 0;
+  background:
+    radial-gradient(circle at 30% 35%, #4a2a14 0 2px, transparent 2.5px),
+    radial-gradient(circle at 66% 30%, #4a2a14 0 2px, transparent 2.5px),
+    radial-gradient(circle at 50% 70%, #4a2a14 0 2px, transparent 2.5px),
+    radial-gradient(circle at 40% 40%, #e6ab66, #b9773a);
+  box-shadow: 0 2px 3px rgba(0,0,0,.25);
+  animation: galletaSale .8s calc(1.25s + var(--d)) cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes abreHorno { to { transform: scaleY(.12); } }
+@keyframes brasa { to { opacity: .95; } }
+@keyframes galletaSale {
+  0% { opacity: 0; transform: scale(.3); }
+  15% { opacity: 1; }
+  100% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+}
+
+/* Día 14: salto de puenting */
+.capa-puenting { --fin: 2.7s; --rd: 1.35s; background: linear-gradient(180deg, #bfe3f7 0 72%, #5a9fc9 72% 100%); }
+.capa-puenting .puente { position: absolute; top: 0; left: 0; right: 0; height: 10px; background: #6b4a3a; box-shadow: 0 3px 0 rgba(0,0,0,.15); z-index: 3; }
+.capa-puenting .saltador {
+  position: absolute; left: 50%; bottom: 10px; width: 42px; margin-left: -21px;
+  animation: puenting 1.6s .3s cubic-bezier(.3,.6,.4,1) both;
+}
+.capa-puenting .saltador svg { display: block; width: 100%; height: auto; }
+@keyframes puenting {
+  0% { transform: translateY(-280px); }
+  40% { transform: translateY(16px); }
+  55% { transform: translateY(-38px); }
+  70% { transform: translateY(8px); }
+  83% { transform: translateY(-13px); }
+  93% { transform: translateY(3px); }
+  100% { transform: translateY(0); }
+}
+
+/* Día 17: bola de discoteca */
+.capa-disco { --fin: 2.8s; --rd: 1.2s; --rotulo: #fff; --rotulo-sombra: #ff5fa2; background: radial-gradient(circle at 50% 0, #3d2672, #140a26 75%); }
+.capa-disco .bola-disco {
+  position: absolute; left: 50%; top: 0; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; z-index: 5;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 8px),
+    radial-gradient(circle at 35% 30%, #fff 0, #d9dde8 30%, #8a90a3 75%, #555a6b 100%);
+  box-shadow: 0 0 18px rgba(210,190,255,.6);
+  animation: bolaBaja .7s .25s cubic-bezier(.2,.8,.3,1.25) both, bolaGira .5s linear infinite;
+}
+.capa-disco .bola-disco::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 140px; margin-left: -1px; background: #b9b3c9; }
+.capa-disco .luz {
+  position: absolute; left: var(--l); top: var(--t); width: 14px; height: 14px; border-radius: 50%; opacity: 0;
+  background: var(--c); box-shadow: 0 0 12px 4px var(--c);
+  animation: luzBaila 1.1s calc(.85s + var(--d)) ease-in-out infinite alternate;
+}
+@keyframes bolaBaja { from { transform: translateY(-90px); } to { transform: translateY(46px); } }
+@keyframes bolaGira { to { background-position: 8px 0, 0 0, 0 0; } }
+@keyframes luzBaila {
+  0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+  50% { opacity: 1; }
+  100% { opacity: .9; transform: translate(var(--x), var(--y)) scale(1); }
+}
+
+/* Día 3: tocadiscos */
+.tocadiscos { position: relative; width: 170px; height: 124px; margin: 0 auto 6px; }
+.tocadiscos .plato { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px; animation: entraVinilo .8s .2s cubic-bezier(.2,.8,.2,1.2) both; }
+.tocadiscos .vinilo {
+  width: 100%; height: 100%; border-radius: 50%;
+  background:
+    radial-gradient(circle at 57% 42%, #fff 0 2px, transparent 2.5px),
+    radial-gradient(circle, #f6dc9c 0 3%, var(--rojo) 3.5% 22%, transparent 23%),
+    repeating-radial-gradient(circle, #232323 0 1.5px, #0d0d0d 1.5px 3.5px);
+  box-shadow: 0 6px 14px rgba(40,10,5,.35);
+  animation: gira 1.8s linear infinite;
+}
+.tocadiscos .plato::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.16) 13%, transparent 18% 50%, rgba(255,255,255,.12) 63%, transparent 68%);
+}
+.tocadiscos .nota {
+  position: absolute; left: 62%; top: 30%; font-size: 22px; line-height: 1; color: var(--c); opacity: 0;
+  animation: notaSube 2.4s calc(.9s + var(--d)) ease-out infinite;
+}
+@keyframes entraVinilo { from { opacity: 0; transform: translateX(-70px) rotate(-90deg); } to { opacity: 1; transform: none; } }
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes notaSube {
+  0% { opacity: 0; transform: translate(0, 10px) scale(.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), -70px) rotate(18deg) scale(1.1); }
+}
+
+/* Día 4: la foto se revela como una polaroid */
+.polaroid.revela img { animation: revelaFoto 3.2s .4s ease-out both; }
+.polaroid.revela figcaption { animation: aparecePremio .7s 3s both; }
+@keyframes revelaFoto {
+  from { filter: brightness(1.7) sepia(.5) contrast(.35) blur(3px); }
+  to { filter: none; }
+}
+
+/* Día 5: corazón que late y razones una a una */
+.corazon-late { width: 48px; margin: 0 auto 10px; animation: latidoCorazon 1.1s ease-in-out infinite; }
+.corazon-late svg { display: block; width: 100%; height: auto; }
+.texto.una-a-una li { animation: aparecePremio .6s both; }
+@keyframes latidoCorazon { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.2); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
 
 .enlace {
   display: inline-flex; align-items: center; gap: 10px;
@@ -682,36 +897,43 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   pdf:    "fotos/archivo.pdf"   pdfTexto: "texto del botón"   (botón que abre un PDF)
   //   videoIntro: "fotos/x.mp4"  (sale primero; el resto aparece al acabar el vídeo; null = hueco)
   //   vale:   { titulo: "…", detalle: "…" }
-  //   bolos:  true               (al abrir, una bola tira los bolos que tapan el vale)
+  //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
+  //                               palomitas, reloj, horno, puenting, bolos, bailar)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
   const REGALOS = {
     1: {
       titulo: "Empieza la cuenta atrás",
+      anim: "capibara",
       texto: "Hola, Olgui. Hoy abres la primera puerta de este calendario, así que hoy te toca la presentación: está hecho para que este diciembre tengas una ilusión nueva cada mañana.\n\nCada día te espera algo distinto: una carta, un recuerdo, un vale… Solo se puede abrir una puerta al día, y no me puedes hacer lo mismo que con el calendario de chocolate, así que nada de trampas.\n\nEspero que lo disfrutes mucho: está hecho con mucho cariño para una chica nostálgica.\n\nAquí va tu primer premio.",
       vale: { titulo: "Una botella de Capibara" }
     },
     2: {
       titulo: "Recuerdos en papel",
+      anim: "camara",
       vale: { titulo: "5 fotos a elegir", detalle: "Elige las cinco fotos nuestras que más te gusten y te las imprimo para que las tengas siempre a mano." }
     },
     3: {
       titulo: "La banda sonora de diciembre",
+      anim: "disco",
       texto: "Si hay una canción que tiene que sonar este mes, es esta.\n\n¡LEVANTA ESE ESPÍRITU NAVIDEÑO, VAMOS QUE NOS VAMOS!!!!",
       enlace: { texto: "Escuchar en Spotify", url: "https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn" }
     },
     4: {
       titulo: "La primera de muchas",
+      anim: "revelar",
       foto: "fotos/dia-04.jpg", pie: "Ya van más de 1000",
       texto: "Casi nunca quiero fotos, pero, muy tímido, te lo pedí sin saber cómo te iba a parecer. Ya me transmitías algo y me apetecía tener un recuerdo contigo, aunque fuese algo tan simple como una foto en el sofá."
     },
     5: {
       titulo: "Cuatro cosas por las que sé que eras tú",
+      anim: "corazon",
       texto: "1. Lo cariñosa que eres conmigo, aunque me ría de ti, cuando con nadie más te sale serlo.\n2. La ilusión con la que compartes tu vida conmigo.\n3. Lo mucho que te quieren mis amigos, que también saben que eres lo mejor para mí.\n4. Porque cuando todo está mal, estando contigo me siento feliz, tranquilo y seguro."
     },
     6: {
       titulo: "Película navideña",
+      anim: "palomitas",
       vale: { titulo: "Una peli de Navidad con palomitas", detalle: "Manta, palomitas y la película que tú elijas." }
     },
     7: {
@@ -726,6 +948,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     9: {
       titulo: "Mimos",
+      anim: "reloj",
       vale: { titulo: "Un masaje de 20 minutos", detalle: "Con música tranquila y sin prisas. El cronómetro es opcional." }
     },
     10: {
@@ -740,6 +963,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     12: {
       titulo: "Repostería navideña",
+      anim: "horno",
       vale: { titulo: "Un postre navideño hecho por los dos", detalle: "Tú eliges cuál: turrón, roscón, galletas… y lo hacemos juntos." }
     },
     13: {
@@ -749,6 +973,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     14: {
       titulo: "Feliz cumpleaños",
+      anim: "puenting",
       videoIntro: "fotos/dia-14.mp4",
       pdf: null, pdfTexto: "Ver mi regalo",
       texto: "Hoy no es una puerta cualquiera: aquí tienes tu regalo de cumpleaños. Prepárate para la adrenalina.",
@@ -761,11 +986,12 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     16: {
       titulo: "¿Echamos unos bolos?",
-      bolos: true,
+      anim: "bolos",
       vale: { titulo: "Una tarde de bolos" }
     },
     17: {
       titulo: "Baile",
+      anim: "bailar",
       foto: "fotos/dia-17.jpg",
       vale: { titulo: "Un baile de TikTok" }
     },
@@ -1030,7 +1256,6 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       s.append(crear("span", "", `Nº ${String(n).padStart(2, "0")}`), crear("span", "", "Canjeable cuando quieras"));
       v.append(s);
       c.append(v);
-      if (r.bolos) montarBolos(v);
     }
 
     if (r.enlace) {
@@ -1051,35 +1276,226 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
 
     if (r.firma) c.append(crear("div", "firma", r.firma));
 
+    if (r.anim && ANIM[r.anim] && !matchMedia("(prefers-reduced-motion: reduce)").matches) ANIM[r.anim](c);
+
     if ("videoIntro" in r) montarVideoIntro(n, r, c);
   }
 
-  // Bolos que tapan el vale: entra la bola, los tira y la pista desaparece dejando el vale.
-  function montarBolos(vale) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const capa = crear("div", "capa-bolos");
-    capa.setAttribute("aria-hidden", "true");
-    capa.append(crear("div", "strike", "¡Strike!"));
-    // [posición %, altura px, escala, vuelo x, vuelo y, giro, retraso s]
-    const bolos = [
-      [32, 36, .78, -70, -60, -120, .12], [44, 36, .78, -20, -95, -70, .1], [56, 36, .78, 25, -100, 80, .1], [68, 36, .78, 80, -55, 130, .12],
-      [38, 25, .86, -55, -75, -95, .07], [50, 25, .86, 10, -110, 50, .05], [62, 25, .86, 70, -80, 110, .07],
-      [44, 14, .93, -40, -85, -60, .03], [56, 14, .93, 50, -90, 75, .03],
-      [50, 4, 1, 35, -70, 95, 0]
-    ];
-    bolos.forEach(([x, y, e, vx, vy, g, d], i) => {
-      const b = crear("i", "bolo");
-      b.style.cssText = `left:${x}%;bottom:${y}px;--e:${e};--vx:${vx}px;--vy:${vy}px;--g:${g}deg;--d:${d}s;z-index:${i + 1}`;
-      capa.append(b);
-    });
-    capa.append(crear("i", "bola"));
+  // ================= ANIMACIONES DE LOS REGALOS (anim: "…") =================
+  // Las que tapan el vale ponen una capa encima; al irse la capa, el vale brilla.
+  function taparVale(c, tipo, etiqueta = "div") {
+    const vale = c.querySelector(".vale");
+    if (!vale) return null;
+    const capa = crear(etiqueta, "capa-anim capa-" + tipo);
+    if (etiqueta === "div") capa.setAttribute("aria-hidden", "true");
     vale.append(capa);
     capa.addEventListener("animationend", (ev) => {
-      if (ev.target !== capa) return;
+      if (ev.target !== capa || ev.animationName !== "capaFuera") return;
       capa.remove();
       vale.classList.add("brilla");
     });
+    return capa;
   }
+  // Añade una pieza con estilos o variables CSS: pieza(capa, "bolo", { left: "30%", "--x": "10px" })
+  function pieza(padre, clase, estilos = {}, texto) {
+    const p = crear("i", clase, texto);
+    for (const [k, v] of Object.entries(estilos)) p.style.setProperty(k, v);
+    padre.append(p);
+    return p;
+  }
+  // Números "aleatorios" fijos, para que la animación salga siempre igual
+  const azar = (i, semilla = 1) => { const x = Math.sin(i * 12.9898 + semilla * 78.233) * 43758.5453; return x - Math.floor(x); };
+
+  const SVG_CAPI = `<svg viewBox="0 0 140 92" aria-hidden="true">
+    <rect class="pata p1" x="34" y="58" width="10" height="26" rx="5"/>
+    <rect class="pata p2" x="47" y="58" width="10" height="26" rx="5"/>
+    <rect class="pata p2" x="86" y="58" width="10" height="26" rx="5"/>
+    <rect class="pata p1" x="99" y="58" width="10" height="26" rx="5"/>
+    <g class="cuerpo">
+      <path d="M20 52C16 32 36 22 64 22C88 22 104 28 108 42C110 58 100 68 66 68C38 68 22 64 20 52Z" fill="#a8763f"/>
+      <path d="M24 46C30 56 50 62 72 60" stroke="#8f6232" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
+      <path d="M94 32C98 18 122 15 130 27C137 35 137 47 129 52C121 56 104 55 97 48Z" fill="#b5834b"/>
+      <ellipse cx="130" cy="40" rx="6.5" ry="8.5" fill="#7d5430"/>
+      <ellipse cx="131" cy="35.5" rx="1.7" ry="1.2" fill="#3a2414"/>
+      <ellipse cx="103" cy="22" rx="5.5" ry="4.2" fill="#7d5430"/>
+      <circle cx="115" cy="31" r="2.6" fill="#2a1a0e"/>
+      <circle cx="115.9" cy="30.1" r=".9" fill="#fff"/>
+      <path d="M110 45q7 4 15 1.5" stroke="#7d5430" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="113" cy="13" r="7.5" fill="#f39a2b"/>
+      <circle cx="110.5" cy="10.5" r="2" fill="#ffc36b"/>
+      <path d="M113 6q5-6 10-2.5q-5 3.5-10 2.5z" fill="#4c9a3c"/>
+    </g>
+  </svg>`;
+
+  const ANIM = {
+    // Día 1: capibara que tapa el vale; al tocarla se va andando
+    capibara(c) {
+      const capa = taparVale(c, "capi", "button");
+      if (!capa) return;
+      capa.type = "button";
+      capa.setAttribute("aria-label", "Toca la capibara para ver tu vale");
+      capa.append(crear("span", "anillo"), crear("span", "bocadillo", "¡Tócame! 👆"));
+      const capi = crear("span", "capi");
+      capi.innerHTML = SVG_CAPI;
+      capa.append(capi);
+      capa.addEventListener("click", () => capa.classList.add("andando"), { once: true });
+    },
+
+    // Día 2: cámara, flash y cinco polaroids
+    camara(c) {
+      const capa = taparVale(c, "camara");
+      if (!capa) return;
+      const cam = pieza(capa, "camara");
+      cam.innerHTML = `<svg viewBox="0 0 92 68" aria-hidden="true">
+        <rect x="10" y="5" width="13" height="7" rx="2" fill="#b3262d"/>
+        <rect x="30" y="3" width="32" height="13" rx="4" fill="#3b2c27"/>
+        <rect x="2" y="12" width="88" height="54" rx="10" fill="#3b2c27"/>
+        <rect x="2" y="30" width="88" height="7" fill="#523b33"/>
+        <rect x="70" y="18" width="13" height="8" rx="2" fill="#f6dc9c"/>
+        <circle cx="46" cy="40" r="18" fill="#d9d4cc"/>
+        <circle cx="46" cy="40" r="13" fill="#1d1716"/>
+        <circle cx="46" cy="40" r="6" fill="#4a5a8a"/>
+        <circle cx="42" cy="36" r="2.2" fill="#fff"/>
+      </svg>`;
+      [[-118, -30, -15], [-60, 22, 8], [0, -38, -4], [62, 24, 12], [120, -26, -10]].forEach(([x, y, r], i) =>
+        pieza(capa, "foto-mini", { "--x": x + "px", "--y": y + "px", "--r": r + "deg", "--d": i * 0.07 + "s" }));
+      pieza(capa, "flash");
+    },
+
+    // Día 3: vinilo girando con notas que salen volando
+    disco(c) {
+      const t = crear("div", "tocadiscos");
+      t.setAttribute("aria-hidden", "true");
+      const plato = crear("div", "plato");
+      plato.append(crear("div", "vinilo"));
+      t.append(plato);
+      ["♪", "♫", "♪", "♫"].forEach((s, i) =>
+        pieza(t, "nota", { "--x": (i % 2 ? 34 : -6) + i * 6 + "px", "--d": i * 0.6 + "s", "--c": i % 2 ? "var(--oro)" : "var(--rojo)" }, s));
+      c.prepend(t);
+    },
+
+    // Día 4: la foto se revela poco a poco, como una polaroid
+    revelar(c) {
+      c.querySelector(".polaroid")?.classList.add("revela");
+    },
+
+    // Día 5: corazón que late y razones que aparecen una a una
+    corazon(c) {
+      const t = c.querySelector(".texto");
+      if (!t) return;
+      const h = crear("div", "corazon-late");
+      h.setAttribute("aria-hidden", "true");
+      h.innerHTML = `<svg viewBox="0 0 24 22"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.2 2 3.6 6.3 3.1c2.4-.3 4.2 1 5.7 2.9 1.5-1.9 3.3-3.2 5.7-2.9 4.3.5 6 5.1 4.3 8.6C19.5 16.4 12 21 12 21Z" fill="#b3262d"/></svg>`;
+      t.before(h);
+      t.classList.add("una-a-una");
+      t.querySelectorAll("li").forEach((li, i) => { li.style.animationDelay = 0.5 + i * 0.7 + "s"; });
+    },
+
+    // Día 6: palomitas que saltan y tapan el vale
+    palomitas(c) {
+      const capa = taparVale(c, "palomitas");
+      if (!capa) return;
+      for (let i = 0; i < 30; i++) {
+        pieza(capa, "palomita", {
+          "--l": 4 + azar(i, 1) * 90 + "%",
+          "--x": (azar(i, 2) - 0.5) * 60 + "px",
+          "--y": -(40 + azar(i, 3) * 120) + "px",
+          "--r": (azar(i, 4) - 0.5) * 360 + "deg",
+          "--d": 0.35 + azar(i, 5) * 0.9 + "s"
+        });
+      }
+      pieza(capa, "rotulo", {}, "¡Pop!");
+    },
+
+    // Día 9: reloj de arena que se vacía y se da la vuelta
+    reloj(c) {
+      const capa = taparVale(c, "reloj");
+      if (!capa) return;
+      const r = pieza(capa, "reloj-arena");
+      r.innerHTML = `<svg viewBox="0 0 50 76" aria-hidden="true">
+        <path d="M8 6C8 26 22 32 22 38C22 44 8 50 8 70H42C42 50 28 44 28 38C28 32 42 26 42 6Z" fill="rgba(255,255,255,.6)" stroke="#c9a36a" stroke-width="1.5"/>
+        <polygon class="arena-arriba" points="11,13 39,13 25,36" fill="#e4b95e"/>
+        <line class="chorro" x1="25" y1="36" x2="25" y2="68" stroke="#e4b95e" stroke-width="1.6"/>
+        <polygon class="arena-abajo" points="10,69 40,69 25,51" fill="#e4b95e"/>
+        <rect x="2" y="0" width="46" height="7" rx="2.5" fill="#7a161b"/>
+        <rect x="2" y="69" width="46" height="7" rx="2.5" fill="#7a161b"/>
+      </svg>`;
+    },
+
+    // Día 12: horno que se abre y saca galletas
+    horno(c) {
+      const capa = taparVale(c, "horno");
+      if (!capa) return;
+      const h = pieza(capa, "horno");
+      h.innerHTML = `<svg viewBox="0 0 110 90" aria-hidden="true">
+        <rect x="2" y="2" width="106" height="86" rx="8" fill="#d8d2c8" stroke="#a89f92" stroke-width="1.5"/>
+        <rect x="2" y="2" width="106" height="17" rx="8" fill="#bfb7aa"/>
+        <circle cx="18" cy="10.5" r="4" fill="#6b625a"/><circle cx="31" cy="10.5" r="4" fill="#6b625a"/>
+        <rect x="70" y="6" width="28" height="9" rx="2" fill="#2b2420"/>
+        <rect x="18" y="32" width="74" height="40" rx="4" fill="#3a1e10"/>
+        <g class="puerta-horno">
+          <rect x="10" y="24" width="90" height="58" rx="5" fill="#b0a79a"/>
+          <rect x="18" y="32" width="74" height="40" rx="4" fill="#3a1e10"/>
+          <rect class="brasa" x="18" y="32" width="74" height="40" rx="4" fill="#f39a2b"/>
+          <rect x="30" y="26" width="50" height="3.5" rx="1.75" fill="#6b625a"/>
+        </g>
+      </svg>`;
+      [[-110, -34, -40], [-62, -58, 30], [-12, -70, -20], [40, -62, 50], [92, -40, -35], [118, 8, 25]].forEach(([x, y, r], i) =>
+        pieza(capa, "galleta", { "--x": x + "px", "--y": y + "px", "--r": r + "deg", "--d": i * 0.06 + "s" }));
+    },
+
+    // Día 14: alguien salta en puenting y rebota delante del vale
+    puenting(c) {
+      const capa = taparVale(c, "puenting");
+      if (!capa) return;
+      pieza(capa, "puente");
+      const s = pieza(capa, "saltador");
+      s.innerHTML = `<svg viewBox="0 0 30 280" aria-hidden="true">
+        <line x1="15" y1="0" x2="15" y2="232" stroke="#3a2a24" stroke-width="1.6"/>
+        <line x1="11" y1="232" x2="13" y2="252" stroke="#2b3a6b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="19" y1="232" x2="17" y2="252" stroke="#2b3a6b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="15" y1="250" x2="15" y2="266" stroke="#b3262d" stroke-width="8" stroke-linecap="round"/>
+        <line x1="15" y1="262" x2="4" y2="256" stroke="#b3262d" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="15" y1="262" x2="26" y2="256" stroke="#b3262d" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="15" cy="273" r="6.5" fill="#f1c59b"/>
+        <path d="M8.5 275a6.5 6.5 0 0 0 13 0z" fill="#5a3a22"/>
+      </svg>`;
+      pieza(capa, "rotulo", {}, "¡Yuhuuu!");
+    },
+
+    // Día 16: bolos que tapan el vale; entra la bola y hace strike
+    bolos(c) {
+      const capa = taparVale(c, "bolos");
+      if (!capa) return;
+      // [posición %, altura px, escala, vuelo x, vuelo y, giro, retraso s]
+      const bolos = [
+        [32, 36, .78, -70, -60, -120, .12], [44, 36, .78, -20, -95, -70, .1], [56, 36, .78, 25, -100, 80, .1], [68, 36, .78, 80, -55, 130, .12],
+        [38, 25, .86, -55, -75, -95, .07], [50, 25, .86, 10, -110, 50, .05], [62, 25, .86, 70, -80, 110, .07],
+        [44, 14, .93, -40, -85, -60, .03], [56, 14, .93, 50, -90, 75, .03],
+        [50, 4, 1, 35, -70, 95, 0]
+      ];
+      bolos.forEach(([x, y, e, vx, vy, g, d], i) =>
+        pieza(capa, "bolo", { left: x + "%", bottom: y + "px", "z-index": i + 1, "--e": e, "--vx": vx + "px", "--vy": vy + "px", "--g": g + "deg", "--d": d + "s" }));
+      pieza(capa, "bola");
+      pieza(capa, "rotulo", {}, "¡Strike!");
+    },
+
+    // Día 17: bola de discoteca con luces de colores
+    bailar(c) {
+      const capa = taparVale(c, "disco");
+      if (!capa) return;
+      pieza(capa, "bola-disco");
+      const colores = ["#ff5fa2", "#5fd0ff", "#ffd35f", "#8dff7a", "#c08bff"];
+      for (let i = 0; i < 10; i++) {
+        pieza(capa, "luz", {
+          "--l": 6 + azar(i, 7) * 86 + "%", "--t": 20 + azar(i, 8) * 65 + "%",
+          "--x": (azar(i, 9) - 0.5) * 80 + "px", "--y": (azar(i, 10) - 0.5) * 50 + "px",
+          "--d": azar(i, 11) * 0.5 + "s", "--c": colores[i % colores.length]
+        });
+      }
+      pieza(capa, "rotulo", {}, "¡A bailar!");
+    }
+  };
 
   // Vídeo que va primero: el resto del regalo (texto, vale, PDF…) aparece cuando termina.
   // Después queda todo a la vista en las siguientes visitas (se recuerda en este dispositivo).
