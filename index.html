@@ -898,30 +898,40 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 @keyframes latidoBorde { 0%, 100% { box-shadow: 0 0 0 0 rgba(179,38,45,0); } 50% { box-shadow: 0 0 0 3px rgba(179,38,45,.55); } }
 @media (prefers-reduced-motion: reduce) { .boleto, .rasca-fila.ultima .rasca-casilla { animation: none !important; } }
 
-/* Día 4: luces de Coruña con interruptor y Torre de Hércules */
+/* Día 4: se enciende la Navidad en Coruña (árbol, estrella, regalos, guirnaldas y faro) */
 .capa-luces {
   border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; pointer-events: auto; animation: none;
   -webkit-tap-highlight-color: transparent;
   background: linear-gradient(180deg, #0b1630, #1b2b55 75%, #24365f);
 }
 .capa-luces::before {
-  content: ""; position: absolute; left: 8%; top: 18%; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .8;
-  box-shadow: 40px 12px #fff, 92px -6px #dfe9ff, 150px 8px #fff, 205px -4px #fff, 248px 14px #dfe9ff, 20px 40px #fff, 270px 38px #fff;
+  content: ""; position: absolute; left: 8%; top: 30%; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .8;
+  box-shadow: 40px 12px #fff, 92px -6px #dfe9ff, 150px 8px #fff, 205px -4px #fff, 248px 14px #dfe9ff, 20px 30px #fff, 270px 28px #fff;
 }
 .capa-luces:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
-.capa-luces.encendida { animation: capaFuera .5s 2.2s ease-in forwards; }
-.capa-luces .ciudad { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 58%; }
+.capa-luces.encendida { animation: capaFuera .5s 2.6s ease-in forwards; }
+.capa-luces .escena-navidad { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(.55) saturate(.55); transition: filter .9s .2s; }
+.capa-luces.encendida .escena-navidad { filter: none; }
 .capa-luces .ventana { fill: #1c2747; transition: fill .25s var(--d); }
 .capa-luces.encendida .ventana { fill: #ffd76a; }
 .capa-luces .bombilla { fill: #3a4560; transition: fill .2s var(--d); }
-.capa-luces.encendida .bombilla { fill: var(--c); filter: drop-shadow(0 0 3px var(--c)); }
-.capa-luces .faro-luz { fill: #2b3654; transition: fill .3s .9s; }
-.capa-luces.encendida .faro-luz { fill: #fff3b0; filter: drop-shadow(0 0 5px #fff3b0); }
-.capa-luces .haz { fill: rgba(255,243,176,.4); opacity: 0; transform-box: view-box; transform-origin: 240px 33px; }
-.capa-luces.encendida .haz { animation: hazFaro 1.4s 1s ease-in-out infinite alternate; }
+.capa-luces.encendida .bombilla { fill: var(--c); }
+.capa-luces .arbol polygon { fill: #0e3325; transition: fill .6s .3s; }
+.capa-luces.encendida .arbol polygon { fill: #1f7a4a; }
+.capa-luces .espumillon { stroke: #59605e; opacity: .5; transition: stroke .4s .9s, opacity .4s .9s; }
+.capa-luces.encendida .espumillon { stroke: #f6dc9c; opacity: .95; }
+.capa-luces .estrella { fill: #3a4560; transform-box: fill-box; transform-origin: center; }
+.capa-luces.encendida .estrella { animation: estrellaOn .6s 1.3s cubic-bezier(.2,.8,.2,1.6) forwards; }
+.capa-luces .halo { fill: #ffe9a0; opacity: 0; transition: opacity .5s 1.4s; }
+.capa-luces.encendida .halo { opacity: .45; }
+.capa-luces .faro-luz { fill: #2b3654; transition: fill .3s 1s; }
+.capa-luces.encendida .faro-luz { fill: #fff3b0; }
+.capa-luces .haz { fill: rgba(255,243,176,.4); opacity: 0; transform-box: view-box; transform-origin: 250px 58px; }
+.capa-luces.encendida .haz { animation: hazFaro 1.4s 1.1s ease-in-out infinite alternate; }
 @keyframes hazFaro { from { opacity: .9; transform: rotate(16deg); } to { opacity: .9; transform: rotate(-26deg); } }
+@keyframes estrellaOn { 0% { fill: #3a4560; transform: scale(1); } 50% { fill: #ffd34d; transform: scale(1.7); } 100% { fill: #ffd34d; transform: scale(1.2); } }
 .capa-luces .interruptor {
-  position: absolute; left: 50%; top: 12px; width: 34px; height: 50px; margin-left: -17px; z-index: 3; border-radius: 8px;
+  position: absolute; left: 72%; top: 12px; width: 34px; height: 50px; margin-left: -17px; z-index: 3; border-radius: 8px;
   background: #ece6da; box-shadow: inset 0 0 0 2px #bdb4a5, 0 4px 10px rgba(0,0,0,.45);
 }
 .capa-luces .interruptor::before {
@@ -930,15 +940,59 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 }
 .capa-luces.encendida .interruptor::before { transform: translateY(19px); background: #ffe9a8; }
 .capa-luces .anillo {
-  position: absolute; left: 50%; top: 9px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; z-index: 2;
+  position: absolute; left: 72%; top: 9px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; z-index: 2;
   border: 3px solid rgba(255,255,255,.85); animation: anilloToque 1.6s ease-out infinite;
 }
 .capa-luces .aviso-luces {
-  position: absolute; left: 0; right: 0; top: 68px; z-index: 3; width: fit-content; margin: 0 auto; padding: 5px 12px; border-radius: 999px;
-  background: #fff; color: var(--rojo-osc); font-size: 14px; font-weight: 800; white-space: nowrap;
+  position: absolute; left: 72%; top: 68px; z-index: 3; width: 128px; margin-left: -64px; padding: 5px 10px; border-radius: 14px;
+  background: #fff; color: var(--rojo-osc); font-size: 13px; font-weight: 800; line-height: 1.25; text-align: center;
   box-shadow: 0 3px 8px rgba(0,0,0,.3); animation: botaAviso 1s ease-in-out infinite;
 }
-.capa-luces.encendida .aviso-luces, .capa-luces.encendida .anillo { animation: none; opacity: 0; transition: opacity .2s; }
+.capa-luces.encendida .aviso-luces, .capa-luces.encendida .anillo, .capa-luces.encendida .interruptor { transition: opacity .3s .5s; opacity: 0; }
+.capa-luces.encendida .aviso-luces, .capa-luces.encendida .anillo { animation: none; transition-delay: 0s; }
+
+
+/* Día 20: paseo de la mano por una calle que se va encendiendo */
+.capa-paseo { --fin: 3.5s; background: linear-gradient(180deg, #0b1630, #1b2b55 80%); }
+.capa-paseo::before {
+  content: ""; position: absolute; left: 10%; top: 14%; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .75;
+  box-shadow: 46px 8px #fff, 110px -4px #dfe9ff, 170px 12px #fff, 230px 2px #fff, 262px 22px #dfe9ff;
+}
+.capa-paseo .suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #121a30; box-shadow: 0 -1px 0 #2a3555; }
+.capa-paseo .cable { position: absolute; left: 0; bottom: 0; width: 100%; height: 80px; }
+.capa-paseo .farola { position: absolute; left: var(--l); bottom: 14px; width: 4px; height: 56px; margin-left: -2px; background: #2c3550; border-radius: 2px; }
+.capa-paseo .farola::before {
+  content: ""; position: absolute; left: -5px; top: -10px; width: 14px; height: 12px; border-radius: 6px 6px 3px 3px;
+  background: #3a4560; animation: farolaOn .35s var(--d) forwards;
+}
+.capa-paseo .farola::after {
+  content: ""; position: absolute; left: -26px; top: 0; width: 56px; height: 58px; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0, rgba(255,224,138,.55), transparent 70%);
+  animation: conoOn .5s var(--d) forwards;
+}
+.capa-paseo .bombilla-p {
+  position: absolute; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3a4560;
+  animation: enciendeP .25s var(--d) forwards;
+}
+.capa-paseo .pareja {
+  position: absolute; left: -15%; bottom: 12px; width: 44px; z-index: 5; margin-left: -22px;
+  animation: pasea var(--dura) var(--ini) linear forwards;
+}
+.capa-paseo .pareja svg { display: block; width: 100%; height: auto; overflow: visible; animation: botaPaso .25s ease-in-out infinite alternate; }
+.capa-paseo .pierna line { stroke: #1d2335; stroke-width: 3.4; stroke-linecap: round; }
+.capa-paseo .pierna { transform-box: fill-box; transform-origin: 50% 0; }
+.capa-paseo .p1 { animation: pataPaso .25s ease-in-out infinite alternate; }
+.capa-paseo .p2 { animation: pataPaso .25s ease-in-out infinite alternate-reverse; }
+.capa-paseo .corazoncito {
+  position: absolute; left: 50%; top: -8px; margin-left: -6px; font-size: 13px; color: #ff6b8a; font-style: normal; opacity: 0;
+  animation: corazonSube 1.2s 1.6s ease-out forwards;
+}
+@keyframes farolaOn { to { background: #ffe08a; box-shadow: 0 0 12px 4px rgba(255,224,138,.8); } }
+@keyframes conoOn { to { opacity: 1; } }
+@keyframes enciendeP { to { background: var(--c); box-shadow: 0 0 7px 2px var(--c); } }
+@keyframes pasea { from { left: -15%; } to { left: 110%; } }
+@keyframes botaPaso { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+@keyframes corazonSube { 0% { opacity: 0; transform: translateY(4px) scale(.5); } 30% { opacity: 1; transform: translateY(-4px) scale(1.2); } 100% { opacity: 0; transform: translateY(-22px) scale(1); } }
 
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
@@ -1118,7 +1172,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   vale:   { titulo: "…", detalle: "…" }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
   //                               palomitas, reloj, horno, puenting, bolos, bailar,
-  //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna)
+  //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna, paseo)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -1232,8 +1286,10 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       texto: "Casi nunca quiero fotos, pero, muy tímido, te lo pedí sin saber cómo te iba a parecer. Ya me transmitías algo y me apetecía tener un recuerdo contigo, aunque fuese algo tan simple como una foto en el sofá."
     },
     20: {
-      titulo: "Una carta corta",
-      texto: "Escribirte esto me cuesta más de lo que parece, porque todo lo que se me ocurre se queda corto.\n\nSolo quiero que sepas que este año ha sido mejor porque estabas tú. Y que tengo muchas ganas de todos los que vienen."
+      titulo: "Luces de Castropol",
+      anim: "paseo",
+      foto: "fotos/dia-20.jpg",
+      vale: { titulo: "Ver las luces de Castropol" }
     },
     21: {
       titulo: "Casi Navidad",
@@ -1959,44 +2015,111 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       if (estado.elegido === null) pintarEleccion(); else pintarBoleto();
     },
 
-    // Día 4: Coruña de noche con la Torre de Hércules; al pulsar el interruptor se encienden
-    // las guirnaldas, las ventanas y el faro, y la calle se va dejando ver el vale.
+    // Día 4: noche en Coruña con un árbol de Navidad apagado, regalos, guirnaldas y la Torre de Hércules.
+    // Al pulsar el interruptor se enciende todo: guirnaldas, bolas del árbol, la estrella, los regalos
+    // y el faro; luego la escena se va y aparece el vale.
     coruna(c) {
       const capa = taparVale(c, "luces", "button");
       if (!capa) return;
       capa.type = "button";
-      capa.setAttribute("aria-label", "Pulsa el interruptor para encender las luces de Coruña y ver tu vale");
-      const edificios = [[0, 70, 40, 50], [38, 60, 34, 60], [70, 78, 30, 42], [100, 64, 44, 56], [142, 74, 36, 46], [176, 58, 40, 62], [262, 72, 38, 48]];
+      capa.setAttribute("aria-label", "Pulsa el interruptor para encender la Navidad y ver tu vale");
+      const colores = ["#ff5a5a", "#ffd34d", "#4dd2ff", "#7dff6b", "#ff7ad9"];
+      // Guirnalda de arriba: dos curvas de lado a lado
+      let guirnalda = "", g = 0;
+      [0, 150].forEach((x0) => [0.1, 0.25, 0.4, 0.55, 0.7, 0.85].forEach((t) => {
+        const x = x0 + 150 * t, y = 14 + 44 * t * (1 - t) + 2;
+        guirnalda += `<circle class="bombilla" cx="${x}" cy="${y.toFixed(1)}" r="3" style="--c:${colores[g % 5]};--d:${(0.05 + g * 0.06).toFixed(2)}s"/>`;
+        g++;
+      }));
+      // Bolas del árbol, de abajo arriba
+      const bolas = [[52, 130], [66, 126], [84, 129], [100, 131], [60, 112], [76, 116], [92, 110], [50, 106], [70, 98], [84, 102], [62, 88], [80, 86], [72, 72]];
+      const bolasSvg = bolas.map(([x, y], i) =>
+        `<circle class="bombilla" cx="${x}" cy="${y}" r="3.2" style="--c:${colores[(i + 2) % 5]};--d:${(0.35 + i * 0.07).toFixed(2)}s"/>`).join("");
+      // Ventanas de los edificios del fondo
       let ventanas = "", k = 0;
-      edificios.forEach(([x, y, w, h]) => {
-        for (let wy = y + 7; wy < y + h - 6; wy += 11) {
-          for (let wx = x + 5; wx < x + w - 6; wx += 9) {
-            k++;
-            if (azar(k, 41) < 0.35) continue;
-            ventanas += `<rect class="ventana" x="${wx}" y="${wy}" width="4" height="5" style="--d:${(0.25 + azar(k, 42) * 0.9).toFixed(2)}s"/>`;
-          }
+      [[124, 104, 34, 46], [156, 94, 30, 56], [184, 110, 40, 40]].forEach(([x, y, w, h]) => {
+        for (let wy = y + 7; wy < y + h - 6; wy += 11) for (let wx = x + 5; wx < x + w - 5; wx += 9) {
+          k++;
+          if (azar(k, 41) < 0.4) continue;
+          ventanas += `<rect class="ventana" x="${wx}" y="${wy}" width="4" height="5" style="--d:${(0.3 + azar(k, 42) * 0.8).toFixed(2)}s"/>`;
         }
       });
-      const colores = ["#ff5a5a", "#ffd34d", "#4dd2ff", "#7dff6b", "#ff7ad9"];
-      let bombillas = "", b = 0;
-      [0, 75, 150].forEach((x0) => [0.25, 0.5, 0.75].forEach((t) => {
-        const x = x0 + 75 * t, y = 36 + 28 * t * (1 - t) + 1.5;
-        bombillas += `<circle class="bombilla" cx="${x}" cy="${y.toFixed(1)}" r="2.8" style="--c:${colores[b % colores.length]};--d:${(0.1 + b * 0.08).toFixed(2)}s"/>`;
-        b++;
-      }));
       capa.innerHTML = `<span class="anillo"></span><span class="interruptor"></span><span class="aviso-luces">¡Enciende la Navidad! 👆</span>
-        <svg class="ciudad" viewBox="0 0 300 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <polygon class="haz" points="240,33 300,12 300,54"/>
-          <path d="M0 36Q37 50 75 36Q112 50 150 36Q187 50 225 36" fill="none" stroke="#4a5470" stroke-width="1.2"/>
-          ${bombillas}
+        <svg class="escena-navidad" viewBox="0 0 300 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <polygon class="haz" points="250,58 310,38 310,78"/>
+          <path d="M0 14Q75 58 150 14Q225 58 300 14" fill="none" stroke="#4a5470" stroke-width="1.2"/>
+          ${guirnalda}
           <g fill="#0a1124">
-            ${edificios.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join("")}
-            <rect x="228" y="52" width="24" height="68"/><rect x="231" y="40" width="18" height="12"/><path d="M234 30Q240 21 246 30Z"/>
+            <rect x="124" y="104" width="34" height="46"/><rect x="156" y="94" width="30" height="56"/><rect x="184" y="110" width="40" height="40"/>
+            <rect x="238" y="78" width="24" height="72"/><rect x="241" y="64" width="18" height="14"/><path d="M244 52Q250 43 256 52Z"/>
           </g>
-          <rect class="faro-luz" x="235" y="30" width="10" height="10"/>
+          <rect class="faro-luz" x="245" y="52" width="10" height="12"/>
           ${ventanas}
+          <rect x="0" y="144" width="300" height="6" fill="#dfe9ff" opacity=".18"/>
+          <g transform="translate(24 0)">
+          <g class="arbol">
+            <rect x="70" y="136" width="10" height="9" fill="#3b2516"/>
+            <polygon points="75,64 52,96 98,96"/>
+            <polygon points="75,80 44,116 106,116"/>
+            <polygon points="75,98 36,138 114,138"/>
+          </g>
+          <path class="espumillon" d="M58 92Q76 100 94 90M50 112Q76 122 102 110M42 134Q76 144 110 132" fill="none" stroke-width="2" stroke-linecap="round"/>
+          ${bolasSvg}
+          <circle class="halo" cx="75" cy="60" r="14"/>
+          <polygon class="estrella" points="75,50 77.6,57.4 85.5,57.6 79.2,62.4 81.5,70 75,65.5 68.5,70 70.8,62.4 64.5,57.6 72.4,57.4"/>
+          <g class="regalos">
+            <rect x="96" y="132" width="17" height="14" fill="#b3262d"/><rect x="103" y="132" width="3" height="14" fill="#ffd34d"/><rect x="96" y="137" width="17" height="3" fill="#ffd34d"/>
+            <rect x="32" y="135" width="15" height="11" fill="#3b5ba8"/><rect x="38" y="135" width="3" height="11" fill="#fff"/>
+            <rect x="114" y="138" width="12" height="8" fill="#e4b95e"/><rect x="119" y="138" width="2.5" height="8" fill="#b3262d"/>
+          </g>
+          </g>
         </svg>`;
       capa.addEventListener("click", () => capa.classList.add("encendida"), { once: true });
+    },
+
+    // Día 20: dos figuritas de la mano cruzan una calle oscura; las farolas y las guirnaldas
+    // se encienden según pasan y al final la calle se va dejando ver el vale.
+    paseo(c) {
+      const capa = taparVale(c, "paseo");
+      if (!capa) return;
+      const INICIO = 0.3, DURA = 3.0;                       // la pareja va de -15 % a 110 %
+      const cuando = (p) => INICIO + DURA * (p + 15) / 125;  // segundo en que pasan por p %
+      const farolas = [14, 38, 62, 86];
+      const ALTO = 70;                                       // altura de la farola (px desde abajo)
+      let cable = "";
+      const colores = ["#ff5a5a", "#ffd34d", "#4dd2ff", "#7dff6b", "#ff7ad9"];
+      let b = 0;
+      farolas.forEach((x, i) => {
+        pieza(capa, "farola", { "--l": x + "%", "--d": cuando(x).toFixed(2) + "s" });
+        const x2 = farolas[i + 1];
+        if (x2 === undefined) return;
+        cable += `M${x} ${80 - ALTO} Q${(x + x2) / 2} ${80 - ALTO + 24} ${x2} ${80 - ALTO} `;
+        [0.2, 0.4, 0.6, 0.8].forEach((t) => {
+          const px = x + (x2 - x) * t;
+          const abajo = ALTO - 24 * 2 * t * (1 - t) - 3;
+          pieza(capa, "bombilla-p", { left: px + "%", bottom: abajo + "px", "--c": colores[b++ % colores.length], "--d": cuando(px).toFixed(2) + "s" });
+        });
+      });
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "cable");
+      svg.setAttribute("viewBox", "0 0 100 80");
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.innerHTML = `<path d="${cable}" fill="none" stroke="#4a5470" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
+      capa.prepend(svg);
+      pieza(capa, "suelo");
+      const pareja = pieza(capa, "pareja", { "--ini": INICIO + "s", "--dura": DURA + "s" });
+      pareja.innerHTML = `<svg viewBox="0 0 40 52" aria-hidden="true">
+        <g class="pierna p1"><line x1="12" y1="30" x2="12" y2="46"/></g>
+        <g class="pierna p2"><line x1="12" y1="30" x2="12" y2="46"/></g>
+        <g class="pierna p2"><line x1="28" y1="31" x2="28" y2="46"/></g>
+        <g class="pierna p1"><line x1="28" y1="31" x2="28" y2="46"/></g>
+        <line x1="12" y1="15" x2="12" y2="31" stroke="#3b5ba8" stroke-width="6" stroke-linecap="round"/>
+        <line x1="28" y1="16" x2="28" y2="31" stroke="#e4b95e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M12 19L20 25L28 19" fill="none" stroke="#f1c59b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="9" r="4.8" fill="#f1c59b"/><path d="M7.3 8.5a4.8 4.8 0 0 1 9.4 0q-4.7-3-9.4 0z" fill="#3a2414"/>
+        <circle cx="28" cy="10" r="4.6" fill="#f1c59b"/><path d="M23.2 10.5q0-6.5 4.8-6.4q4.8-.1 4.8 6.4l1.2 9q-2-1-2.4-4q-.4-4.6-3.6-5.4q-3.2.8-3.6 5.4q-.4 3-2.4 4z" fill="#4a2a18"/>
+      </svg>`;
+      pieza(pareja, "corazoncito", {}, "❤");
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
