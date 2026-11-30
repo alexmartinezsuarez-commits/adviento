@@ -1138,6 +1138,20 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
   100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 60px)) rotate(var(--r)); }
 }
 
+/* Día 21: la relación en números */
+.numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(320px, 100%); margin: 4px auto 14px; }
+.num-tarjeta {
+  padding: 12px 8px 10px; border-radius: 14px; background: #fff8ea; box-shadow: inset 0 0 0 2px rgba(228,185,94,.55);
+  animation: aparecePremio .6s var(--d) both;
+}
+.num-tarjeta.ancha { grid-column: 1 / -1; }
+.num-ico { font-size: 24px; line-height: 1; }
+.num-fila { display: flex; justify-content: center; gap: 18px; }
+.num-cifra { margin-top: 4px; font-family: var(--f-display); font-size: 30px; line-height: 1.05; color: var(--rojo-osc); font-variant-numeric: tabular-nums; }
+.num-etq { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #9b7a6b; }
+.num-txt { margin-top: 2px; font-size: 13px; font-weight: 800; color: #5b4a40; }
+.num-sub { margin-top: 2px; font-size: 11px; line-height: 1.3; color: #9b7a6b; }
+
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
 .guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1317,7 +1331,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
   //                               palomitas, reloj, horno, puenting, bolos, bailar,
   //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna, paseo, bolera,
-  //                               manos, lampara, trineo)
+  //                               manos, lampara, trineo, numeros)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -1437,9 +1451,23 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       vale: { titulo: "Ver las luces de Castropol" }
     },
     21: {
-      titulo: "Casi Navidad",
-      foto: null, pie: "Otra Navidad juntos",
-      texto: "Las fiestas son mejores desde que las paso contigo. Que esta sea todavía mejor que aquella."
+      titulo: "Lo nuestro en números",
+      anim: "numeros",
+      inicio: "2025-10-17",
+      numeros: [
+        { ico: "❤️", calc: "dias", txt: "días juntos", sub: "desde el 17 de octubre de 2025" },
+        { ico: "🎄", num: 2, txt: "Navidades juntos" },
+        { ico: "⏱️", calc: "minutos", txt: "minutos juntos", sub: "una noche a la semana, de 7 de la tarde a 10 de la mañana", ancho: true },
+        { ico: "📸", num: 1000, antes: "+", txt: "fotos juntos" },
+        { ico: "🎮", num: [731, 14], etiquetas: ["Yo", "Tú"], txt: "partidas ganadas" },
+        { ico: "💬", num: 85349, txt: "mensajes de WhatsApp", sub: "43.276 míos y 42.072 tuyos", ancho: true },
+        { ico: "📅", num: 990, txt: "mensajes en un solo día", sub: "el 6 de noviembre de 2025, nuestro récord" },
+        { ico: "🌙", num: 13948, txt: "mensajes de madrugada", sub: "entre las 12 y las 6" },
+        { ico: "🎙️", num: [1208, 2789], etiquetas: ["Yo", "Tú"], txt: "audios" },
+        { ico: "❤️", num: [40, 74], etiquetas: ["Yo", "Tú"], txt: "«te quiero» y «te amo»" },
+        { ico: "💗", num: 189, txt: "veces nuestro emoji favorito", ancho: true }
+      ],
+      texto: "Y lo mejor: todos los que nos quedan por sumar."
     },
     22: {
       titulo: "Comodín",
@@ -1709,8 +1737,8 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     // Las interactivas (rascar) funcionan siempre; las demás se saltan si el móvil pide menos movimiento.
     const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
     [].concat(r.anim || []).forEach((nombre) => {
-      const interactiva = nombre === "rasca" || nombre === "espejo" || nombre === "bolera" || nombre === "lampara";
-      if (ANIM[nombre] && (interactiva || !menosMovimiento)) ANIM[nombre](c, n);
+      const interactiva = nombre === "rasca" || nombre === "espejo" || nombre === "bolera" || nombre === "lampara" || nombre === "numeros";
+      if (ANIM[nombre] && (interactiva || !menosMovimiento)) ANIM[nombre](c, n, r);
     });
 
     if ("videoIntro" in r) montarVideoIntro(n, r, c);
@@ -2550,6 +2578,56 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
           "--d": (3.5 + azar(i, 54) * 0.25).toFixed(2) + "s"
         });
       }
+    },
+
+    // Día 21: vuestra relación en números. Cada tarjeta aparece y su número sube desde 0.
+    // r.numeros = [{ ico, num | calc, antes, despues, txt, sub, ancho }], r.inicio = "AAAA-MM-DD"
+    // calc: "dias" (días desde el inicio hasta hoy) o "minutos" (una noche a la semana de 19:00 a 10:00).
+    numeros(c, n, r) {
+      if (!Array.isArray(r.numeros)) return;
+      const hoy = ahora();
+      const dias = Math.max(0, Math.floor((hoy - Date.parse(r.inicio + "T00:00:00")) / 864e5));
+      const calc = { dias: dias, minutos: Math.floor(dias / 7) * 15 * 60 };
+      const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const fmt = (v) => v.toLocaleString("es-ES", { useGrouping: true }).replace(/^(\d)(\d{3})$/, "$1.$2");
+      const rejilla = crear("div", "numeros");
+      r.numeros.forEach((d, i) => {
+        const t = crear("div", "num-tarjeta" + (d.ancho ? " ancha" : ""));
+        t.style.setProperty("--d", 0.25 + i * 0.35 + "s");
+        t.append(crear("div", "num-ico", d.ico));
+        const fila = crear("div", "num-fila");
+        const valores = Array.isArray(d.num) ? d.num : [d.calc ? calc[d.calc] : d.num];
+        const etiquetas = d.etiquetas || [];
+        valores.forEach((v, k) => {
+          const caja = crear("div", "num-caja");
+          const cifra = crear("div", "num-cifra");
+          const fin = (d.antes || "") + fmt(v) + (d.despues || "");
+          cifra.textContent = quieto ? fin : (d.antes || "") + "0" + (d.despues || "");
+          caja.append(cifra);
+          if (etiquetas[k]) caja.append(crear("div", "num-etq", etiquetas[k]));
+          fila.append(caja);
+          if (!quieto) {
+            const empieza = 300 + i * 350, dura = 1400;
+            setTimeout(() => {
+              const t0 = performance.now();
+              const paso = () => {
+                const p = Math.min(1, (performance.now() - t0) / dura);
+                const e = 1 - Math.pow(1 - p, 3);
+                cifra.textContent = (d.antes || "") + fmt(Math.round(v * e)) + (d.despues || "");
+                if (p < 1 && cifra.isConnected) requestAnimationFrame(paso);
+              };
+              requestAnimationFrame(paso);
+              setTimeout(() => { cifra.textContent = fin; }, dura + 120); // por si la pantalla no anima
+            }, empieza);
+          }
+        });
+        t.append(fila, crear("div", "num-txt", d.txt));
+        if (d.sub) t.append(crear("div", "num-sub", d.sub));
+        rejilla.append(t);
+      });
+      c.prepend(rejilla);
+      const texto = c.querySelector(".texto");
+      if (texto && !quieto) { texto.classList.add("aparece-tarde"); texto.style.setProperty("--t", 0.4 + r.numeros.length * 0.35 + 1 + "s"); }
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
