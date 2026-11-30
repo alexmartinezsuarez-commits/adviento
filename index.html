@@ -733,6 +733,131 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .corazon-late { width: 48px; margin: 0 auto 10px; animation: latidoCorazon 1.1s ease-in-out infinite; }
 .corazon-late svg { display: block; width: 100%; height: auto; }
 .texto.una-a-una li { animation: aparecePremio .6s both; }
+/* Aparición suave que respeta el giro de las fotos (usa translate, no transform) */
+.aparece-tarde { animation: apareceSuave .7s var(--t, 1.4s) both; }
+@keyframes apareceSuave { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+/* Envoltorio de la foto para poner capas encima */
+.marco-anim { position: relative; display: block; overflow: hidden; }
+.copo {
+  position: absolute; top: -10px; left: var(--l); width: var(--s); height: var(--s); border-radius: 50%; z-index: 4;
+  background: #fff; opacity: .9; box-shadow: 0 0 4px rgba(255,255,255,.8); pointer-events: none;
+  animation: cae var(--v) var(--d) linear infinite;
+}
+@keyframes cae {
+  0% { transform: translate(0, -10px); }
+  50% { transform: translate(var(--x), 160px); }
+  100% { transform: translate(0, 340px); opacity: .7; }
+}
+
+/* Día 7: diapositiva antigua que se colorea, con nieve */
+.marco-anim.antigua img { animation: diapoAntigua 3.6s .3s ease-out both; }
+.marco-anim.antigua .grano {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: repeating-radial-gradient(circle at 30% 40%, rgba(0,0,0,.12) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply; animation: grano .18s steps(2) 18, granoFuera .8s 3.1s forwards;
+}
+.marco-anim.antigua .parpadeo { position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; animation: parpadeoViejo 2.4s .2s steps(1); }
+.antigua-pie { animation: apareceSuave .7s 3.3s both; }
+@keyframes diapoAntigua {
+  0% { filter: sepia(1) contrast(1.25) brightness(.8) blur(1px); }
+  45% { filter: sepia(1) contrast(1.15) brightness(.9); }
+  100% { filter: none; }
+}
+@keyframes grano { 0% { background-position: 0 0; } 100% { background-position: 7px 5px; } }
+@keyframes granoFuera { to { opacity: 0; } }
+@keyframes parpadeoViejo { 0%, 22%, 48%, 70% { opacity: .35; } 8%, 30%, 56%, 100% { opacity: 0; } }
+
+/* Día 8: nubes que se abren y dejan pasar la luz */
+.cielo {
+  position: relative; width: min(300px, 100%); height: 120px; margin: 0 auto 14px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(180deg, #8fcdf0, #e6f5fd);
+}
+.cielo .rayos {
+  position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; margin: -210px; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(255,240,190,.75) 0 7deg, transparent 7deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 0 18%, transparent 62%); mask: radial-gradient(circle, #000 0 18%, transparent 62%);
+  animation: rayosAparecen 1s .7s ease-out forwards, gira 24s linear infinite;
+}
+.cielo .luz-cielo {
+  position: absolute; left: 50%; top: 50%; width: 44px; margin: -20px 0 0 -22px; z-index: 2;
+  filter: drop-shadow(0 0 10px rgba(255,220,130,.95)); animation: latidoCorazon 1.6s 1.2s ease-in-out infinite;
+}
+.cielo .luz-cielo svg { display: block; width: 100%; height: auto; }
+.cielo .nube {
+  position: absolute; top: 0; bottom: 0; width: 64%; z-index: 3;
+  background:
+    radial-gradient(circle at 30% 62%, #fff 0 34px, transparent 35px),
+    radial-gradient(circle at 58% 42%, #fff 0 44px, transparent 45px),
+    radial-gradient(circle at 84% 64%, #fff 0 30px, transparent 31px),
+    radial-gradient(circle at 12% 40%, #fff 0 30px, transparent 31px),
+    linear-gradient(#fff, #fff) 0 100% / 100% 45% no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(90,140,180,.25));
+}
+.cielo .nube.izq { left: -6%; animation: nubeIzq 1.3s .5s cubic-bezier(.5,0,.3,1) forwards; }
+.cielo .nube.der { right: -6%; transform: scaleX(-1); animation: nubeDer 1.3s .5s cubic-bezier(.5,0,.3,1) forwards; }
+@keyframes nubeIzq { to { transform: translateX(-115%); } }
+@keyframes nubeDer { to { transform: scaleX(-1) translateX(-115%); } }
+@keyframes rayosAparecen { to { opacity: 1; } }
+
+/* Día 10: calendario que pasa los años hasta 2013 */
+.capa-cal {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
+  background: rgba(30,15,10,.55); backdrop-filter: blur(3px);
+}
+.capa-cal.fuera { animation: capaFuera .5s .35s ease-in forwards; }
+.capa-cal .hoja {
+  width: 46%; min-width: 120px; background: #fffdf7; border-radius: 8px; overflow: hidden; text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,.35); transform-origin: 50% 0;
+}
+.capa-cal .hoja .mes { background: var(--rojo); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; padding: 5px 0 4px; }
+.capa-cal .hoja .num { font-family: var(--f-display); font-size: 46px; line-height: 1; color: var(--rojo-osc); padding-top: 6px; }
+.capa-cal .hoja .anio { font-size: 20px; font-weight: 800; color: #3a1a14; padding: 2px 0 8px; font-variant-numeric: tabular-nums; }
+.capa-cal .hoja .anio.salta { animation: anioSalta .1s ease-out; }
+.capa-cal .hoja.llega { animation: hojaLlega .5s cubic-bezier(.2,.8,.2,1.5); }
+.capa-cal.fuera .hoja { animation: hojaFuera .6s ease-in forwards; }
+@keyframes anioSalta { from { transform: translateY(-8px); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes hojaLlega { 50% { transform: scale(1.12); } }
+@keyframes hojaFuera { to { transform: translateY(140%) rotate(-18deg); opacity: 0; } }
+
+/* Día 11: «Gracias» escrito a mano */
+.gracias-mano {
+  font-family: "Caveat", "Segoe Print", cursive; font-size: 54px; line-height: 1; color: var(--rojo-osc);
+  margin: -4px 0 8px; position: relative;
+}
+.gracias-mano span { display: inline-block; opacity: 0; animation: letraMano .35s var(--d) ease-out forwards; }
+.gracias-mano svg { display: block; width: 150px; height: 14px; margin: -2px auto 0; overflow: visible; }
+.gracias-mano path { stroke-dasharray: 170; stroke-dashoffset: 170; animation: subraya .6s 1.25s ease-out forwards; }
+@keyframes letraMano { from { opacity: 0; transform: translateY(6px) rotate(-6deg); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes subraya { to { stroke-dashoffset: 0; } }
+
+/* Día 13: espejo empañado que se limpia con el dedo */
+.marco-anim .vaho {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; touch-action: none; cursor: grab;
+  transition: opacity .7s ease;
+}
+.marco-anim .vaho.limpio { opacity: 0; pointer-events: none; }
+.marco-anim .vaho:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
+.aviso-vaho {
+  position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%); pointer-events: none;
+  width: max-content; max-width: 86%; padding: 8px 14px; border-radius: 999px; text-align: center;
+  background: rgba(255,255,255,.92); color: var(--rojo-osc); font-size: 14px; font-weight: 800; line-height: 1.25;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18); animation: avisoVaho 1.4s ease-in-out infinite; transition: opacity .3s;
+}
+.aviso-vaho.oculto { opacity: 0; }
+@keyframes avisoVaho { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 5px)); } }
+
+/* Día 15: guirnalda de luces que se enciende */
+.guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
+.guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.guirnalda .bombilla-g {
+  position: absolute; left: var(--l); top: var(--t); width: 11px; height: 16px; margin-left: -5.5px;
+  border-radius: 50% 50% 48% 48% / 40% 40% 60% 60%; background: #5b4a40; transform-origin: 50% 0; rotate: var(--g, 0deg);
+  animation: enciende .25s var(--d) forwards, titila 1.3s calc(var(--d) + 1.2s) ease-in-out infinite alternate;
+}
+.guirnalda .bombilla-g::before { content: ""; position: absolute; left: 2px; right: 2px; top: -4px; height: 5px; border-radius: 1px; background: #2f3a33; }
+@keyframes enciende { to { background: var(--c); box-shadow: 0 0 10px 3px var(--c); } }
+@keyframes titila { from { background: var(--c); box-shadow: 0 0 10px 3px var(--c); } to { background: var(--c); box-shadow: 0 0 3px 1px var(--c); filter: brightness(.8); } }
+
 @keyframes latidoCorazon { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.2); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
 
 .enlace {
@@ -898,7 +1023,8 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   videoIntro: "fotos/x.mp4"  (sale primero; el resto aparece al acabar el vídeo; null = hueco)
   //   vale:   { titulo: "…", detalle: "…" }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
-  //                               palomitas, reloj, horno, puenting, bolos, bailar)
+  //                               palomitas, reloj, horno, puenting, bolos, bailar,
+  //                               antigua, cielo, calendario, gracias, espejo, luces)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -938,11 +1064,13 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     7: {
       titulo: "Navidades de antes",
+      anim: "antigua",
       foto: "fotos/dia-07.jpg", vertical: true, pie: "Mi Navidad de pequeño",
       texto: "Hoy tienes un reto: mándame una foto tuya de pequeña en Navidad.\n\nYo ya he cumplido: aquí tienes la mía."
     },
     8: {
       titulo: "Esta me recuerda a ti",
+      anim: "cielo",
       texto: "Cada vez que suena me acuerdo de ti. Escúchala con los ojos cerrados.",
       enlace: { texto: "Escuchar en Spotify", url: "https://open.spotify.com/track/4dhPbGPssNpV6pSEtgTmO7" } // Heaven, Bryan Adams
     },
@@ -953,11 +1081,13 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     10: {
       titulo: "Hace 13 años",
+      anim: "calendario",
       foto: "fotos/dia-10.jpg", apaisada: true, pie: "10-12-2013",
       texto: "Un joven Álex de 11 años haciéndose el chulo delante de las cámaras."
     },
     11: {
       titulo: "Algo que no te digo lo suficiente",
+      anim: "gracias",
       foto: "fotos/dia-11.jpg", apaisada: true,
       texto: "Gracias. Por la paciencia en los días malos, por celebrar conmigo los buenos y por hacer que lo normal se sienta especial.\n\nNo te lo digo tanto como debería, así que hoy lo dejo por escrito."
     },
@@ -968,6 +1098,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     13: {
       titulo: "Mi foto favorita",
+      anim: "espejo",
       foto: "fotos/dia-13.jpg", apaisada: true, pie: "Tan felices",
       texto: "Hoy contesto a una de tus típicas preguntas: después de revisar todas nuestras fotos, creo que elijo esta. Por la sencillez de la foto en el espejo del portal y por lo felices que estamos juntos, sin importar el contexto, el lugar o el momento."
     },
@@ -981,6 +1112,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     15: {
       titulo: "Nuestra primera Navidad",
+      anim: "luces",
       galeria: ["fotos/dia-15-c.mp4", "fotos/dia-15-a.jpg", "fotos/dia-15-b.jpg"], pie: "La primera de muchas Navidades",
       texto: "Así empezó nuestra primera Navidad juntos. Ojalá vengan muchas más como esta, llenas de luces y, sobre todo, de sonrisas."
     },
@@ -1494,8 +1626,189 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         });
       }
       pieza(capa, "rotulo", {}, "¡A bailar!");
+    },
+
+    // Día 7: la foto sale como una diapositiva antigua y se colorea mientras nieva
+    antigua(c) {
+      const marco = envolverFoto(c);
+      if (!marco) return;
+      marco.classList.add("antigua");
+      pieza(marco, "grano"); pieza(marco, "parpadeo");
+      nevar(marco, 22);
+      c.querySelector(".polaroid figcaption")?.classList.add("antigua-pie");
+    },
+
+    // Día 8: unas nubes se apartan, entra la luz y aparece el texto
+    cielo(c) {
+      const cielo = crear("div", "cielo");
+      cielo.setAttribute("aria-hidden", "true");
+      pieza(cielo, "rayos");
+      const luz = pieza(cielo, "luz-cielo");
+      luz.innerHTML = `<svg viewBox="0 0 24 22"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.2 2 3.6 6.3 3.1c2.4-.3 4.2 1 5.7 2.9 1.5-1.9 3.3-3.2 5.7-2.9 4.3.5 6 5.1 4.3 8.6C19.5 16.4 12 21 12 21Z" fill="#f6dc9c"/></svg>`;
+      pieza(cielo, "nube izq"); pieza(cielo, "nube der");
+      aparecerDespues(c, 1.5);
+      c.prepend(cielo);
+    },
+
+    // Día 10: un calendario pasa los años hasta el 10-12-2013 y deja ver la foto
+    calendario(c) {
+      const marco = envolverFoto(c);
+      if (!marco) return;
+      const capa = crear("div", "capa-cal");
+      capa.setAttribute("aria-hidden", "true");
+      const hoja = crear("div", "hoja");
+      const anio = crear("div", "anio", "2026");
+      hoja.append(crear("div", "mes", "Diciembre"), crear("div", "num", "10"), anio);
+      capa.append(hoja);
+      marco.append(capa);
+      c.querySelector(".polaroid figcaption")?.classList.add("aparece-tarde");
+      c.querySelector(".polaroid figcaption")?.style.setProperty("--t", "2.9s");
+      let y = 2026;
+      setTimeout(function paso() {
+        y--;
+        anio.textContent = y;
+        anio.classList.remove("salta"); void anio.offsetWidth; anio.classList.add("salta");
+        if (y > 2013) return setTimeout(paso, 105);
+        hoja.classList.add("llega");
+        setTimeout(() => {
+          capa.classList.add("fuera");
+          capa.addEventListener("animationend", (ev) => { if (ev.target === capa) capa.remove(); });
+        }, 750);
+      }, 550);
+    },
+
+    // Día 11: «Gracias» se escribe solo, letra a letra, y luego aparece lo demás
+    gracias(c) {
+      const g = crear("div", "gracias-mano");
+      g.setAttribute("aria-hidden", "true");
+      [..."Gracias"].forEach((l, i) => {
+        const s = crear("span", "", l);
+        s.style.setProperty("--d", 0.2 + i * 0.14 + "s");
+        g.append(s);
+      });
+      g.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 150 14" aria-hidden="true"><path d="M4 9C40 3 90 3 146 8" fill="none" stroke="#b3262d" stroke-width="3" stroke-linecap="round"/></svg>`);
+      aparecerDespues(c, 1.7);
+      c.prepend(g);
+    },
+
+    // Día 13: espejo empañado; hay que pasar el dedo para ver la foto
+    espejo(c) {
+      const marco = envolverFoto(c);
+      if (!marco) return;
+      const cv = crear("canvas", "vaho");
+      cv.tabIndex = 0;
+      cv.setAttribute("role", "button");
+      cv.setAttribute("aria-label", "Espejo empañado: pasa el dedo para ver la foto, o pulsa Intro");
+      const aviso = crear("span", "aviso-vaho", "Pasa el dedo para desempañar el espejo 👆");
+      marco.append(cv, aviso);
+      const pie = c.querySelector(".polaroid figcaption");
+      if (pie) pie.style.visibility = "hidden";
+
+      let ctx = null, dpr = 1, ancho = 0, alto = 0, ultimo = null, pulsado = false, trazos = 0, hecho = false;
+      function empanar() {
+        ancho = cv.clientWidth; alto = cv.clientHeight;
+        if (!ancho || !alto) return false;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = Math.round(ancho * dpr); cv.height = Math.round(alto * dpr);
+        ctx = cv.getContext("2d");
+        ctx.scale(dpr, dpr);
+        const g = ctx.createLinearGradient(0, 0, ancho, alto);
+        g.addColorStop(0, "rgba(228,236,240,.97)"); g.addColorStop(1, "rgba(210,222,228,.97)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, ancho, alto);
+        for (let i = 0; i < 40; i++) {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,255,255,${0.15 + azar(i, 3) * 0.3})`;
+          ctx.arc(azar(i, 1) * ancho, azar(i, 2) * alto, 10 + azar(i, 4) * 30, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (let i = 0; i < 60; i++) {
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(170,190,200,.35)";
+          ctx.arc(azar(i, 5) * ancho, azar(i, 6) * alto, 1 + azar(i, 7) * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 46;
+        return true;
+      }
+      const ro = new ResizeObserver(() => { if (!ctx && empanar()) ro.disconnect(); });
+      ro.observe(cv);
+
+      function terminar() {
+        if (hecho) return;
+        hecho = true;
+        cv.classList.add("limpio"); aviso.remove();
+        if (pie) { pie.style.visibility = ""; pie.classList.add("aparece-tarde"); pie.style.setProperty("--t", ".3s"); }
+        cv.addEventListener("transitionend", () => cv.remove(), { once: true });
+      }
+      function limpiado() {
+        const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+        let vacio = 0, total = 0;
+        const paso = 4 * 12;
+        for (let i = 3; i < d.length; i += paso) { total++; if (d[i] < 120) vacio++; }
+        return vacio / total;
+      }
+      function punto(ev) { return [ev.offsetX, ev.offsetY]; }
+      cv.addEventListener("pointerdown", (ev) => {
+        if (!ctx) return;
+        pulsado = true; ultimo = punto(ev); aviso.classList.add("oculto");
+        try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+        ctx.beginPath(); ctx.arc(ultimo[0], ultimo[1], 23, 0, Math.PI * 2); ctx.fill();
+      });
+      cv.addEventListener("pointermove", (ev) => {
+        if (!pulsado || !ctx || hecho) return;
+        const p = punto(ev);
+        ctx.beginPath(); ctx.moveTo(ultimo[0], ultimo[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+        ultimo = p;
+        if (++trazos % 8 === 0 && limpiado() > 0.5) terminar();
+      });
+      const soltar = () => { pulsado = false; if (ctx && !hecho && limpiado() > 0.5) terminar(); };
+      cv.addEventListener("pointerup", soltar);
+      cv.addEventListener("pointercancel", soltar);
+      cv.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); terminar(); } });
+    },
+
+    // Día 15: guirnalda de luces que se enciende y nieve sobre las fotos
+    luces(c) {
+      const car = c.querySelector(".carrusel");
+      if (!car) return;
+      const g = crear("div", "guirnalda");
+      g.setAttribute("aria-hidden", "true");
+      g.innerHTML = `<svg viewBox="0 0 320 42" preserveAspectRatio="none"><path d="M0 6Q40 30 80 10T160 10T240 10T320 6" fill="none" stroke="#2f3a33" stroke-width="2"/></svg>`;
+      const colores = ["#ff4d4d", "#ffd34d", "#4dd2ff", "#7dff6b", "#ff7ad9"];
+      for (let i = 0; i < 13; i++) {
+        const x = (i + 0.5) / 13;
+        const yCurva = 8 + 12 * Math.abs(Math.sin(x * Math.PI * 4));
+        pieza(g, "bombilla-g", { "--l": x * 100 + "%", "--t": yCurva + "px", "--g": (i % 2 ? 8 : -8) + "deg", "--d": 0.3 + i * 0.12 + "s", "--c": colores[i % colores.length] });
+      }
+      car.before(g);
+      const wrap = car.querySelector(".pista-wrap");
+      if (wrap) { wrap.style.overflow = "hidden"; nevar(wrap, 26); }
     }
   };
+
+  // Mete la foto de la polaroid en un marco con position: relative para poner capas encima
+  function envolverFoto(c) {
+    const img = c.querySelector(".polaroid img");
+    if (!img) return null;
+    const marco = crear("span", "marco-anim");
+    img.before(marco);
+    marco.append(img);
+    return marco;
+  }
+  // Copos de nieve cayendo dentro de un contenedor
+  function nevar(contenedor, cuantos) {
+    for (let i = 0; i < cuantos; i++) {
+      pieza(contenedor, "copo", {
+        "--l": azar(i, 21) * 100 + "%", "--s": 3 + azar(i, 22) * 4 + "px",
+        "--x": (azar(i, 23) - 0.5) * 40 + "px", "--v": 4 + azar(i, 24) * 4 + "s", "--d": -azar(i, 25) * 8 + "s"
+      });
+    }
+  }
+  // Lo que ya hay en el regalo aparece suavemente pasado un rato
+  function aparecerDespues(c, segundos) {
+    [...c.children].forEach((el, i) => { el.classList.add("aparece-tarde"); el.style.setProperty("--t", segundos + i * 0.15 + "s"); });
+  }
 
   // Vídeo que va primero: el resto del regalo (texto, vale, PDF…) aparece cuando termina.
   // Después queda todo a la vista en las siguientes visitas (se recuerda en este dispositivo).
