@@ -831,12 +831,12 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 @keyframes subraya { to { stroke-dashoffset: 0; } }
 
 /* Día 13: espejo empañado que se limpia con el dedo */
-.marco-anim .vaho {
+.rascable {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; touch-action: none; cursor: grab;
   transition: opacity .7s ease;
 }
-.marco-anim .vaho.limpio { opacity: 0; pointer-events: none; }
-.marco-anim .vaho:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
+.rascable.limpio { opacity: 0; pointer-events: none; }
+.rascable:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
 .aviso-vaho {
   position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%); pointer-events: none;
   width: max-content; max-width: 86%; padding: 8px 14px; border-radius: 999px; text-align: center;
@@ -845,6 +845,17 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 }
 .aviso-vaho.oculto { opacity: 0; }
 @keyframes avisoVaho { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 5px)); } }
+
+/* Día 18: rasca y gana */
+.rasca {
+  position: relative; display: grid; place-items: center; width: min(240px, 100%); height: 62px; margin: 12px auto 2px;
+  border-radius: 10px; overflow: hidden; background: #fff; border: 2px solid var(--oro);
+  -webkit-user-select: none; user-select: none;
+}
+.rasca .resultado { font-family: var(--f-display); font-size: 22px; line-height: 1.1; color: var(--rojo-osc); padding: 0 8px; }
+.rasca.medias .resultado { color: #5b4a40; }
+.rasca.gana.destapada { animation: premioPop .6s cubic-bezier(.2,.8,.2,1.5); }
+@keyframes premioPop { 50% { transform: scale(1.08); } }
 
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
@@ -1024,7 +1035,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   vale:   { titulo: "…", detalle: "…" }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
   //                               palomitas, reloj, horno, puenting, bolos, bailar,
-  //                               antigua, cielo, calendario, gracias, espejo, luces)
+  //                               antigua, cielo, calendario, gracias, espejo, luces, rasca)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -1128,9 +1139,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       vale: { titulo: "Un baile de TikTok" }
     },
     18: {
-      titulo: "Nuestra cara de felicidad",
-      foto: null, pie: "Una de mis fotos favoritas de los dos",
-      texto: "Si algún día tengo un mal día, me basta con mirar esta foto."
+      titulo: "Rasca y gana",
+      anim: "rasca",
+      vale: { titulo: "Una cena", detalle: "Rasca la casilla: si ganas, pago yo; si no, a medias." }
     },
     19: {
       titulo: "Paseo de luces",
@@ -1408,7 +1419,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
 
     if (r.firma) c.append(crear("div", "firma", r.firma));
 
-    if (r.anim && ANIM[r.anim] && !matchMedia("(prefers-reduced-motion: reduce)").matches) ANIM[r.anim](c);
+    // Las interactivas (rascar) funcionan siempre; las demás se saltan si el móvil pide menos movimiento.
+    const interactiva = r.anim === "rasca" || r.anim === "espejo";
+    if (r.anim && ANIM[r.anim] && (interactiva || !matchMedia("(prefers-reduced-motion: reduce)").matches)) ANIM[r.anim](c, n);
 
     if ("videoIntro" in r) montarVideoIntro(n, r, c);
   }
@@ -1694,77 +1707,49 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     espejo(c) {
       const marco = envolverFoto(c);
       if (!marco) return;
-      const cv = crear("canvas", "vaho");
-      cv.tabIndex = 0;
-      cv.setAttribute("role", "button");
-      cv.setAttribute("aria-label", "Espejo empañado: pasa el dedo para ver la foto, o pulsa Intro");
       const aviso = crear("span", "aviso-vaho", "Pasa el dedo para desempañar el espejo 👆");
-      marco.append(cv, aviso);
       const pie = c.querySelector(".polaroid figcaption");
       if (pie) pie.style.visibility = "hidden";
-
-      let ctx = null, dpr = 1, ancho = 0, alto = 0, ultimo = null, pulsado = false, trazos = 0, hecho = false;
-      function empanar() {
-        ancho = cv.clientWidth; alto = cv.clientHeight;
-        if (!ancho || !alto) return false;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        cv.width = Math.round(ancho * dpr); cv.height = Math.round(alto * dpr);
-        ctx = cv.getContext("2d");
-        ctx.scale(dpr, dpr);
-        const g = ctx.createLinearGradient(0, 0, ancho, alto);
-        g.addColorStop(0, "rgba(228,236,240,.97)"); g.addColorStop(1, "rgba(210,222,228,.97)");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, ancho, alto);
-        for (let i = 0; i < 40; i++) {
-          ctx.beginPath();
-          ctx.fillStyle = `rgba(255,255,255,${0.15 + azar(i, 3) * 0.3})`;
-          ctx.arc(azar(i, 1) * ancho, azar(i, 2) * alto, 10 + azar(i, 4) * 30, 0, Math.PI * 2);
-          ctx.fill();
+      capaRascable(marco, {
+        etiqueta: "Espejo empañado: pasa el dedo para ver la foto, o pulsa Intro",
+        pintar: pintarVaho,
+        alEmpezar: () => aviso.classList.add("oculto"),
+        alAcabar: () => {
+          aviso.remove();
+          if (pie) { pie.style.visibility = ""; pie.classList.add("aparece-tarde"); pie.style.setProperty("--t", ".3s"); }
         }
-        for (let i = 0; i < 60; i++) {
-          ctx.beginPath();
-          ctx.fillStyle = "rgba(170,190,200,.35)";
-          ctx.arc(azar(i, 5) * ancho, azar(i, 6) * alto, 1 + azar(i, 7) * 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 46;
-        return true;
-      }
-      const ro = new ResizeObserver(() => { if (!ctx && empanar()) ro.disconnect(); });
-      ro.observe(cv);
+      });
+      marco.append(aviso);
+    },
 
-      function terminar() {
-        if (hecho) return;
-        hecho = true;
-        cv.classList.add("limpio"); aviso.remove();
-        if (pie) { pie.style.visibility = ""; pie.classList.add("aparece-tarde"); pie.style.setProperty("--t", ".3s"); }
-        cv.addEventListener("transitionend", () => cv.remove(), { once: true });
-      }
-      function limpiado() {
-        const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
-        let vacio = 0, total = 0;
-        const paso = 4 * 12;
-        for (let i = 3; i < d.length; i += paso) { total++; if (d[i] < 120) vacio++; }
-        return vacio / total;
-      }
-      function punto(ev) { return [ev.offsetX, ev.offsetY]; }
-      cv.addEventListener("pointerdown", (ev) => {
-        if (!ctx) return;
-        pulsado = true; ultimo = punto(ev); aviso.classList.add("oculto");
-        try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
-        ctx.beginPath(); ctx.arc(ultimo[0], ultimo[1], 23, 0, Math.PI * 2); ctx.fill();
+    // Día 18: rasca y gana. El resultado se decide una vez y se guarda en el móvil
+    // (en vista previa no se guarda, para poder probarlo varias veces).
+    rasca(c, n) {
+      const vale = c.querySelector(".vale");
+      if (!vale) return;
+      const clave = `adviento-${ANIO}-rasca-${n}`;
+      let estado = null;
+      try { estado = JSON.parse(localStorage.getItem(clave) || "null"); } catch (e) {}
+      const guardar = () => { if (!vistaPrevia) { try { localStorage.setItem(clave, JSON.stringify(estado)); } catch (e) {} } };
+      if (!estado || typeof estado.gana !== "boolean") { estado = { gana: Math.random() < 0.5, rascado: false }; guardar(); }
+
+      const caja = crear("div", "rasca " + (estado.gana ? "gana" : "medias"));
+      caja.append(crear("span", "resultado", estado.gana ? "¡Premio! Pago yo 🎉" : "Toca a medias 🤝"));
+      const serie = vale.querySelector(".serie");
+      serie ? serie.before(caja) : vale.append(caja);
+      if (estado.rascado) { caja.classList.add("destapada"); return; }
+
+      capaRascable(caja, {
+        grosor: 28,
+        umbral: 0.55,
+        etiqueta: "Casilla para rascar: pasa el dedo para ver si ganas, o pulsa Intro",
+        pintar: pintarOro,
+        alAcabar: () => {
+          estado.rascado = true; guardar();
+          caja.classList.add("destapada");
+          vale.classList.add("brilla");
+        }
       });
-      cv.addEventListener("pointermove", (ev) => {
-        if (!pulsado || !ctx || hecho) return;
-        const p = punto(ev);
-        ctx.beginPath(); ctx.moveTo(ultimo[0], ultimo[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
-        ultimo = p;
-        if (++trazos % 8 === 0 && limpiado() > 0.5) terminar();
-      });
-      const soltar = () => { pulsado = false; if (ctx && !hecho && limpiado() > 0.5) terminar(); };
-      cv.addEventListener("pointerup", soltar);
-      cv.addEventListener("pointercancel", soltar);
-      cv.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); terminar(); } });
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
@@ -1784,6 +1769,98 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     }
   };
 
+  // Capa que se "rasca" con el dedo (espejo empañado, rasca y gana…).
+  // pintar(ctx, ancho, alto) dibuja la capa; al limpiar más de `umbral`, desaparece y llama a alAcabar.
+  function capaRascable(contenedor, { pintar, etiqueta, grosor = 46, umbral = 0.5, alEmpezar, alAcabar }) {
+    const cv = crear("canvas", "rascable");
+    cv.tabIndex = 0;
+    cv.setAttribute("role", "button");
+    cv.setAttribute("aria-label", etiqueta);
+    contenedor.append(cv);
+
+    let ctx = null, pulsado = false, ultimo = null, trazos = 0, hecho = false;
+    function preparar() {
+      const ancho = cv.clientWidth, alto = cv.clientHeight;
+      if (!ancho || !alto) return false;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(ancho * dpr); cv.height = Math.round(alto * dpr);
+      ctx = cv.getContext("2d");
+      ctx.scale(dpr, dpr);
+      pintar(ctx, ancho, alto);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = grosor;
+      return true;
+    }
+    const ro = new ResizeObserver(() => { if (!ctx && preparar()) ro.disconnect(); });
+    ro.observe(cv);
+
+    function limpiado() {
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      let vacio = 0, total = 0;
+      for (let i = 3; i < d.length; i += 4 * 12) { total++; if (d[i] < 120) vacio++; }
+      return vacio / total;
+    }
+    function terminar() {
+      if (hecho) return;
+      hecho = true;
+      cv.classList.add("limpio");
+      cv.addEventListener("transitionend", () => cv.remove(), { once: true });
+      if (alAcabar) alAcabar();
+    }
+    cv.addEventListener("pointerdown", (ev) => {
+      if (!ctx || hecho) return;
+      pulsado = true; ultimo = [ev.offsetX, ev.offsetY];
+      if (alEmpezar) alEmpezar();
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      ctx.beginPath(); ctx.arc(ultimo[0], ultimo[1], grosor / 2, 0, Math.PI * 2); ctx.fill();
+    });
+    cv.addEventListener("pointermove", (ev) => {
+      if (!pulsado || !ctx || hecho) return;
+      const p = [ev.offsetX, ev.offsetY];
+      ctx.beginPath(); ctx.moveTo(ultimo[0], ultimo[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      ultimo = p;
+      if (++trazos % 8 === 0 && limpiado() > umbral) terminar();
+    });
+    const soltar = () => { pulsado = false; if (ctx && !hecho && limpiado() > umbral) terminar(); };
+    cv.addEventListener("pointerup", soltar);
+    cv.addEventListener("pointercancel", soltar);
+    cv.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); terminar(); } });
+    return cv;
+  }
+  // Vaho del espejo (día 13)
+  function pintarVaho(ctx, ancho, alto) {
+    const g = ctx.createLinearGradient(0, 0, ancho, alto);
+    g.addColorStop(0, "rgba(228,236,240,.97)"); g.addColorStop(1, "rgba(210,222,228,.97)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, ancho, alto);
+    for (let i = 0; i < 40; i++) {
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255,255,255,${0.15 + azar(i, 3) * 0.3})`;
+      ctx.arc(azar(i, 1) * ancho, azar(i, 2) * alto, 10 + azar(i, 4) * 30, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (let i = 0; i < 60; i++) {
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(170,190,200,.35)";
+      ctx.arc(azar(i, 5) * ancho, azar(i, 6) * alto, 1 + azar(i, 7) * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  // Capa dorada de rasca y gana (día 18)
+  function pintarOro(ctx, ancho, alto) {
+    const g = ctx.createLinearGradient(0, 0, ancho, alto);
+    g.addColorStop(0, "#c99a3e"); g.addColorStop(0.45, "#f6dc9c"); g.addColorStop(0.55, "#e4b95e"); g.addColorStop(1, "#b98a32");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, ancho, alto);
+    for (let i = 0; i < 70; i++) {
+      ctx.beginPath();
+      ctx.fillStyle = azar(i, 31) > 0.5 ? "rgba(255,250,225,.55)" : "rgba(140,100,30,.25)";
+      ctx.arc(azar(i, 32) * ancho, azar(i, 33) * alto, 0.6 + azar(i, 34) * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#7a161b";
+    ctx.font = '800 15px "Nunito Sans", system-ui, sans-serif';
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("RASCA AQUÍ 🪙", ancho / 2, alto / 2);
+  }
   // Mete la foto de la polaroid en un marco con position: relative para poner capas encima
   function envolverFoto(c) {
     const img = c.querySelector(".polaroid img");
