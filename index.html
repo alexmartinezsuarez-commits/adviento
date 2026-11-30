@@ -846,15 +846,24 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .aviso-vaho.oculto { opacity: 0; }
 @keyframes avisoVaho { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 5px)); } }
 
-/* Día 18: rasca y gana */
-.rasca {
-  position: relative; display: grid; place-items: center; width: min(240px, 100%); height: 62px; margin: 12px auto 2px;
-  border-radius: 10px; overflow: hidden; background: #fff; border: 2px solid var(--oro);
+/* Día 18: rasca y gana (9 casillas, se rascan 3) */
+.rasca-tablero {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(234px, 100%); margin: 12px auto 4px;
   -webkit-user-select: none; user-select: none;
 }
-.rasca .resultado { font-family: var(--f-display); font-size: 22px; line-height: 1.1; color: var(--rojo-osc); padding: 0 8px; }
-.rasca.medias .resultado { color: #5b4a40; }
-.rasca.gana.destapada { animation: premioPop .6s cubic-bezier(.2,.8,.2,1.5); }
+.rasca-casilla {
+  position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden;
+  border-radius: 10px; background: #fff; border: 2px solid var(--oro); transition: opacity .3s;
+}
+.rasca-casilla .simbolo { font-size: 30px; line-height: 1; }
+.rasca-casilla.destapada.premio { background: #fff3d6; animation: premioPop .5s cubic-bezier(.2,.8,.2,1.5); }
+.rasca-casilla.bloqueada { opacity: .4; }
+.rasca-casilla.bloqueada .rascable { cursor: not-allowed; }
+.rascable.no { animation: sacude .35s; }
+.rasca-marcador { min-height: 1.4em; margin: 6px 0 2px; font-size: 13px; font-weight: 800; color: #9b7a6b; }
+.rasca-marcador.fin { font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--rojo-osc); }
+.rasca-marcador.fin.gana { animation: premioPop .6s cubic-bezier(.2,.8,.2,1.5); }
+.rasca-marcador.fin.medias { color: #5b4a40; }
 @keyframes premioPop { 50% { transform: scale(1.08); } }
 
 /* Día 15: guirnalda de luces que se enciende */
@@ -1141,7 +1150,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     18: {
       titulo: "Rasca y gana",
       anim: "rasca",
-      vale: { titulo: "Una cena", detalle: "Rasca la casilla: si ganas, pago yo; si no, a medias." }
+      vale: { titulo: "Una cena", detalle: "Rasca 3 casillas. Si salen las 3 🍽️, pago yo; si no, a medias." }
     },
     19: {
       titulo: "Paseo de luces",
@@ -1722,34 +1731,88 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       marco.append(aviso);
     },
 
-    // Día 18: rasca y gana. El resultado se decide una vez y se guarda en el móvil
-    // (en vista previa no se guarda, para poder probarlo varias veces).
+    // Día 18: rasca y gana con 9 casillas; se pueden rascar 3 y hay que sacar 🍽️ en las 3.
+    // El resultado (25 % de ganar) se decide al abrir la puerta y se guarda en el móvil;
+    // cada casilla que toca queda elegida aunque cierre. En vista previa no se guarda nada.
     rasca(c, n) {
       const vale = c.querySelector(".vale");
       if (!vale) return;
-      const clave = `adviento-${ANIO}-rasca-${n}`;
+      const PREMIO = "🍽️", NADA = "❌", TOTAL = 9, TIRADAS = 3, PROB_GANAR = 0.25;
+      const clave = `adviento-${ANIO}-rasca3-${n}`;
       let estado = null;
       try { estado = JSON.parse(localStorage.getItem(clave) || "null"); } catch (e) {}
       const guardar = () => { if (!vistaPrevia) { try { localStorage.setItem(clave, JSON.stringify(estado)); } catch (e) {} } };
-      if (!estado || typeof estado.gana !== "boolean") { estado = { gana: Math.random() < 0.5, rascado: false }; guardar(); }
-
-      const caja = crear("div", "rasca " + (estado.gana ? "gana" : "medias"));
-      caja.append(crear("span", "resultado", estado.gana ? "¡Premio! Pago yo 🎉" : "Toca a medias 🤝"));
-      const serie = vale.querySelector(".serie");
-      serie ? serie.before(caja) : vale.append(caja);
-      if (estado.rascado) { caja.classList.add("destapada"); return; }
-
-      capaRascable(caja, {
-        grosor: 28,
-        umbral: 0.55,
-        etiqueta: "Casilla para rascar: pasa el dedo para ver si ganas, o pulsa Intro",
-        pintar: pintarOro,
-        alAcabar: () => {
-          estado.rascado = true; guardar();
-          caja.classList.add("destapada");
-          vale.classList.add("brilla");
+      if (!estado || !Array.isArray(estado.simbolos) || !Array.isArray(estado.abiertas) || !Array.isArray(estado.rascadas)) {
+        const gana = Math.random() < PROB_GANAR;
+        let simbolos;
+        if (gana) {
+          simbolos = [PREMIO, PREMIO, PREMIO];
+        } else {
+          // Al perder, casi siempre hay emoción: dos premios y falla la última, o uno, o ninguno.
+          const r = Math.random();
+          const premios = r < 0.45 ? 2 : r < 0.8 ? 1 : 0;
+          simbolos = Array.from({ length: TIRADAS }, (_, i) => (i < premios ? PREMIO : NADA));
+          if (premios < 2) simbolos.sort(() => Math.random() - 0.5);
         }
-      });
+        estado = { gana, simbolos, abiertas: [], rascadas: [] };
+        guardar();
+      }
+
+      const tablero = crear("div", "rasca-tablero");
+      const marcador = crear("div", "rasca-marcador");
+      marcador.setAttribute("aria-live", "polite");
+      const serie = vale.querySelector(".serie");
+      if (serie) serie.before(tablero, marcador); else vale.append(tablero, marcador);
+
+      const casillas = [];
+      const simboloDe = (i) => { const k = estado.abiertas.indexOf(i); return k < 0 ? "" : estado.simbolos[k]; };
+      function actualizar() {
+        const quedan = TIRADAS - estado.abiertas.length;
+        casillas.forEach((cas, i) => {
+          const s = simboloDe(i);
+          cas.simbolo.textContent = s;
+          cas.el.classList.toggle("premio", s === PREMIO);
+          cas.el.classList.toggle("bloqueada", quedan === 0 && !estado.abiertas.includes(i));
+        });
+        const fin = estado.rascadas.length >= TIRADAS;
+        if (fin) {
+          marcador.textContent = estado.gana ? "¡3 de 3! Pago yo 🎉" : "Casi… toca a medias 🤝";
+          marcador.className = "rasca-marcador fin " + (estado.gana ? "gana" : "medias");
+          tablero.classList.add("terminado");
+        } else {
+          marcador.textContent = quedan > 0 ? `Elige ${quedan} casilla${quedan === 1 ? "" : "s"} más` : "Termina de rascar tus casillas";
+        }
+        return fin;
+      }
+
+      for (let i = 0; i < TOTAL; i++) {
+        const el = crear("div", "rasca-casilla");
+        const simbolo = crear("span", "simbolo");
+        el.append(simbolo);
+        tablero.append(el);
+        casillas.push({ el, simbolo });
+        if (estado.rascadas.includes(i)) { el.classList.add("destapada"); continue; }
+        capaRascable(el, {
+          grosor: 22,
+          umbral: 0.5,
+          etiqueta: `Casilla ${i + 1}: pasa el dedo para rascarla, o pulsa Intro`,
+          pintar: (ctx, w, h) => pintarOro(ctx, w, h, "?", 28),
+          puede: () => estado.abiertas.includes(i) || estado.abiertas.length < TIRADAS,
+          alEmpezar: () => {
+            if (estado.abiertas.includes(i)) return;
+            estado.abiertas.push(i);
+            guardar();
+            actualizar();
+          },
+          alAcabar: () => {
+            if (!estado.rascadas.includes(i)) estado.rascadas.push(i);
+            guardar();
+            el.classList.add("destapada");
+            if (actualizar() && estado.gana) vale.classList.add("brilla");
+          }
+        });
+      }
+      actualizar();
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
@@ -1771,7 +1834,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
 
   // Capa que se "rasca" con el dedo (espejo empañado, rasca y gana…).
   // pintar(ctx, ancho, alto) dibuja la capa; al limpiar más de `umbral`, desaparece y llama a alAcabar.
-  function capaRascable(contenedor, { pintar, etiqueta, grosor = 46, umbral = 0.5, alEmpezar, alAcabar }) {
+  function capaRascable(contenedor, { pintar, etiqueta, grosor = 46, umbral = 0.5, puede, alEmpezar, alAcabar }) {
     const cv = crear("canvas", "rascable");
     cv.tabIndex = 0;
     cv.setAttribute("role", "button");
@@ -1809,6 +1872,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     }
     cv.addEventListener("pointerdown", (ev) => {
       if (!ctx || hecho) return;
+      if (puede && !puede()) { negar(); return; }
       pulsado = true; ultimo = [ev.offsetX, ev.offsetY];
       if (alEmpezar) alEmpezar();
       try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -1824,7 +1888,14 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     const soltar = () => { pulsado = false; if (ctx && !hecho && limpiado() > umbral) terminar(); };
     cv.addEventListener("pointerup", soltar);
     cv.addEventListener("pointercancel", soltar);
-    cv.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); terminar(); } });
+    cv.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      ev.preventDefault();
+      if (puede && !puede()) { negar(); return; }
+      if (alEmpezar) alEmpezar();
+      terminar();
+    });
+    function negar() { cv.classList.remove("no"); void cv.offsetWidth; cv.classList.add("no"); }
     return cv;
   }
   // Vaho del espejo (día 13)
@@ -1846,7 +1917,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     }
   }
   // Capa dorada de rasca y gana (día 18)
-  function pintarOro(ctx, ancho, alto) {
+  function pintarOro(ctx, ancho, alto, texto = "RASCA AQUÍ 🪙", tam = 15) {
     const g = ctx.createLinearGradient(0, 0, ancho, alto);
     g.addColorStop(0, "#c99a3e"); g.addColorStop(0.45, "#f6dc9c"); g.addColorStop(0.55, "#e4b95e"); g.addColorStop(1, "#b98a32");
     ctx.fillStyle = g; ctx.fillRect(0, 0, ancho, alto);
@@ -1857,9 +1928,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       ctx.fill();
     }
     ctx.fillStyle = "#7a161b";
-    ctx.font = '800 15px "Nunito Sans", system-ui, sans-serif';
+    ctx.font = `800 ${tam}px "Nunito Sans", system-ui, sans-serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("RASCA AQUÍ 🪙", ancho / 2, alto / 2);
+    ctx.fillText(texto, ancho / 2, alto / 2);
   }
   // Mete la foto de la polaroid en un marco con position: relative para poner capas encima
   function envolverFoto(c) {
