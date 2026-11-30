@@ -482,6 +482,7 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .vale.vale-escena { min-height: 200px; }
 
 /* ===== Animaciones de los regalos (anim: "…") ===== */
+:root { --img-bolo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 58'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Cpath d='M11 1C7.6 1 6.6 4.5 6.6 7.5C6.6 10.5 8.2 12.6 8.2 15.6C8.2 19 3.2 25 3.2 36C3.2 47 5.4 54 7.6 57H14.4C16.6 54 18.8 47 18.8 36C18.8 25 13.8 19 13.8 15.6C13.8 12.6 15.4 10.5 15.4 7.5C15.4 4.5 14.4 1 11 1Z'/%3E%3C/clipPath%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23fbf6ec'/%3E%3Cstop offset='1' stop-color='%23cfc4b3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='22' height='58' fill='url(%23g)'/%3E%3Crect y='13' width='22' height='2.3' fill='%23b3262d'/%3E%3Crect y='17.2' width='22' height='2.3' fill='%23b3262d'/%3E%3C/g%3E%3Cpath d='M11 1C7.6 1 6.6 4.5 6.6 7.5C6.6 10.5 8.2 12.6 8.2 15.6C8.2 19 3.2 25 3.2 36C3.2 47 5.4 54 7.6 57H14.4C16.6 54 18.8 47 18.8 36C18.8 25 13.8 19 13.8 15.6C13.8 12.6 15.4 10.5 15.4 7.5C15.4 4.5 14.4 1 11 1Z' fill='none' stroke='%239c8f7d' stroke-width='.8'/%3E%3C/svg%3E"); }
 /* Capa que tapa el vale y se va al terminar (--fin = cuándo empieza a irse) */
 .capa-anim {
   position: absolute; inset: -2px; z-index: 2; border-radius: 12px; overflow: hidden; pointer-events: none;
@@ -506,7 +507,7 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .capa-bolos .bolo {
   position: absolute; width: 22px; height: 58px; margin-left: -11px; transform-origin: 50% 100%;
   transform: scale(var(--e));
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 58'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Cpath d='M11 1C7.6 1 6.6 4.5 6.6 7.5C6.6 10.5 8.2 12.6 8.2 15.6C8.2 19 3.2 25 3.2 36C3.2 47 5.4 54 7.6 57H14.4C16.6 54 18.8 47 18.8 36C18.8 25 13.8 19 13.8 15.6C13.8 12.6 15.4 10.5 15.4 7.5C15.4 4.5 14.4 1 11 1Z'/%3E%3C/clipPath%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23fbf6ec'/%3E%3Cstop offset='1' stop-color='%23cfc4b3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='22' height='58' fill='url(%23g)'/%3E%3Crect y='13' width='22' height='2.3' fill='%23b3262d'/%3E%3Crect y='17.2' width='22' height='2.3' fill='%23b3262d'/%3E%3C/g%3E%3Cpath d='M11 1C7.6 1 6.6 4.5 6.6 7.5C6.6 10.5 8.2 12.6 8.2 15.6C8.2 19 3.2 25 3.2 36C3.2 47 5.4 54 7.6 57H14.4C16.6 54 18.8 47 18.8 36C18.8 25 13.8 19 13.8 15.6C13.8 12.6 15.4 10.5 15.4 7.5C15.4 4.5 14.4 1 11 1Z' fill='none' stroke='%239c8f7d' stroke-width='.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: var(--img-bolo) center / contain no-repeat;
   filter: drop-shadow(0 2px 1px rgba(80,40,10,.3));
   animation: boloVuela .8s calc(1.12s + var(--d)) cubic-bezier(.15,.7,.3,1) forwards;
 }
@@ -996,6 +997,49 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 @keyframes botaPaso { from { transform: translateY(0); } to { transform: translateY(-2px); } }
 @keyframes corazonSube { 0% { opacity: 0; transform: translateY(4px) scale(.5); } 30% { opacity: 1; transform: translateY(-4px) scale(1.2); } 100% { opacity: 0; transform: translateY(-22px) scale(1); } }
 
+/* Día 8: juego de bolos (pleno o semipleno = invito yo) */
+.juego-bolos { width: min(290px, 100%); margin: 16px auto 0; padding: 14px 12px 12px; border-radius: 14px; background: #fff8ea; box-shadow: inset 0 0 0 2px rgba(228,185,94,.55); }
+.juego-bolos .juego-titulo { font-family: var(--f-display); font-size: 22px; line-height: 1.15; color: var(--rojo-osc); }
+.juego-bolos .juego-regla { margin: 4px 0 0; font-size: 14px; }
+.bolera {
+  position: relative; width: min(250px, 100%); height: 210px; margin: 12px auto 6px; border-radius: 10px; overflow: hidden;
+  background: #2b1d14; -webkit-user-select: none; user-select: none;
+}
+.pista-bolos {
+  position: absolute; inset: 0; clip-path: polygon(30% 0, 70% 0, 92% 100%, 8% 100%);
+  background:
+    repeating-linear-gradient(90deg, rgba(122,70,30,0) 0 9px, rgba(122,70,30,.18) 9px 10px),
+    linear-gradient(180deg, #d9a96a, #f1d3a0);
+}
+.bolera .bolo {
+  position: absolute; width: 22px; height: 58px; margin-left: -11px; transform-origin: 50% 100%; transform: scale(var(--e));
+  background: var(--img-bolo) center / contain no-repeat; filter: drop-shadow(0 2px 1px rgba(80,40,10,.3));
+}
+.bolera .bolo.fuera { display: none; }
+.bolera .bolo.cae { animation: boloVuela .7s var(--d) cubic-bezier(.15,.7,.3,1) forwards; }
+.bolera .bola-j {
+  position: absolute; left: 50%; bottom: 12px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; z-index: 20;
+  background: radial-gradient(circle at 32% 28%, #8a9be6 0, #3a4ba8 38%, #1b2463 100%); box-shadow: 0 3px 4px rgba(40,20,5,.35);
+}
+.bolera .bola-j::before {
+  content: ""; position: absolute; left: 10px; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: #0c1033;
+  box-shadow: 6px -1px 0 #0c1033, 3px 6px 0 .5px #0c1033;
+}
+.bolera .apunta {
+  position: absolute; left: 50%; bottom: 44px; width: 4px; height: 62px; margin-left: -2px; transform-origin: 50% 100%; z-index: 15;
+  border-radius: 2px; background: repeating-linear-gradient(to top, rgba(255,255,255,.95) 0 6px, transparent 6px 11px);
+}
+.bolera .apunta::before {
+  content: ""; position: absolute; left: 50%; top: -9px; margin-left: -7px;
+  border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 10px solid #fff;
+}
+.lanzar {
+  display: block; margin: 6px auto 0; padding: 9px 26px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--rojo); color: #fff; font: inherit; font-size: 15px; font-weight: 800; box-shadow: 0 3px 0 var(--rojo-osc);
+}
+.lanzar:disabled { opacity: .6; cursor: default; }
+.lanzar:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
 .guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1174,7 +1218,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   vale:   { titulo: "…", detalle: "…" }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
   //                               palomitas, reloj, horno, puenting, bolos, bailar,
-  //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna, paseo)
+  //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna, paseo, bolera)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -1219,7 +1263,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     },
     8: {
       titulo: "¿Echamos unos bolos?",
-      anim: "bolos",
+      anim: ["bolos", "bolera"],
       vale: { titulo: "Una tarde de bolos" }
     },
     9: {
@@ -1562,8 +1606,11 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     if (r.firma) c.append(crear("div", "firma", r.firma));
 
     // Las interactivas (rascar) funcionan siempre; las demás se saltan si el móvil pide menos movimiento.
-    const interactiva = r.anim === "rasca" || r.anim === "espejo";
-    if (r.anim && ANIM[r.anim] && (interactiva || !matchMedia("(prefers-reduced-motion: reduce)").matches)) ANIM[r.anim](c, n);
+    const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    [].concat(r.anim || []).forEach((nombre) => {
+      const interactiva = nombre === "rasca" || nombre === "espejo" || nombre === "bolera";
+      if (ANIM[nombre] && (interactiva || !menosMovimiento)) ANIM[nombre](c, n);
+    });
 
     if ("videoIntro" in r) montarVideoIntro(n, r, c);
   }
@@ -2126,6 +2173,175 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       </svg>`;
       pieza(pareja, "corazoncito", { "animation-delay": (INICIO + DURA * 0.45).toFixed(2) + "s" }, "❤");
       capa.style.setProperty("--fin", (INICIO + DURA + 0.2).toFixed(2) + "s");
+    },
+
+    // Día 8: juego de bolos. Una flecha va de lado a lado; al pulsar «¡Lanzar!» la bola sale en esa
+    // dirección. Si tira los 10 bolos en 2 tiradas (pleno o semipleno), invito yo; si no, a medias.
+    // Depende de su puntería (y de cómo rebotan los bolos); no hay nada decidido de antemano.
+    // Ajustado para que, apuntando con un error normal al pulsar (unos ±5°), gane alrededor del 33 %.
+    // La partida se guarda en el móvil para que no pueda repetir; en vista previa no se guarda.
+    bolera(c, n) {
+      const vale = c.querySelector(".vale");
+      if (!vale) return;
+      const clave = `adviento-${ANIO}-bolera-${n}`;
+      let estado = null;
+      try { estado = JSON.parse(localStorage.getItem(clave) || "null"); } catch (e) {}
+      if (!estado || !Array.isArray(estado.tiradas)) estado = { tiradas: [] };
+      const guardar = () => { if (!vistaPrevia) { try { localStorage.setItem(clave, JSON.stringify(estado)); } catch (e) {} } };
+
+      // Bolos en "unidades de pista" (u) y filas: 0 = el de delante
+      const BOLOS = [
+        { f: 0, u: 0 },
+        { f: 1, u: -0.5 }, { f: 1, u: 0.5 },
+        { f: 2, u: -1 }, { f: 2, u: 0 }, { f: 2, u: 1 },
+        { f: 3, u: -1.5 }, { f: 3, u: -0.5 }, { f: 3, u: 0.5 }, { f: 3, u: 1.5 }
+      ];
+      const FILAS = [{ y: 96, e: 0.9 }, { y: 84, e: 0.82 }, { y: 73, e: 0.75 }, { y: 63, e: 0.68 }];
+      const ESPACIO = 25;            // px por unidad a escala 1
+      const MAX_ANG = 16;            // grados
+      const ancho = () => juego.clientWidth || 240;
+      const xDe = (u, e) => ancho() / 2 + u * ESPACIO * e;
+
+      const juego = crear("div", "bolera");
+      const pista = crear("div", "pista-bolos");
+      const flecha = crear("div", "apunta");
+      const bola = crear("div", "bola-j");
+      juego.append(pista, flecha, bola);
+      const boton = crear("button", "lanzar", "¡Lanzar!");
+      boton.type = "button";
+      const marcador = crear("div", "rasca-marcador");
+      marcador.setAttribute("aria-live", "polite");
+      const serie = vale.querySelector(".serie");
+      const bloque = crear("div", "juego-bolos");
+      bloque.append(crear("div", "juego-titulo", "🎳 ¿Quién paga la tarde?"), crear("p", "juego-regla", "Tira la bola: si haces pleno o semipleno, pago yo; si no, a medias."), juego, boton, marcador);
+      vale.after(bloque);
+      const capaBolos = vale.querySelector(".capa-bolos");
+      if (capaBolos) {
+        bloque.hidden = true;
+        capaBolos.addEventListener("animationend", (ev) => {
+          if (ev.target !== capaBolos || ev.animationName !== "capaFuera") return;
+          bloque.hidden = false;
+          bloque.classList.add("aparece-tarde");
+          bloque.style.setProperty("--t", ".2s");
+          colocar();
+        });
+      }
+
+      const tirados = () => new Set(estado.tiradas.flat());
+      const els = BOLOS.map((b, i) => {
+        const el = crear("i", "bolo");
+        el.style.setProperty("--e", FILAS[b.f].e);
+        el.style.zIndex = 10 - b.f;
+        juego.append(el);
+        return el;
+      });
+      function colocar() {
+        BOLOS.forEach((b, i) => {
+          const el = els[i];
+          el.style.left = xDe(b.u, FILAS[b.f].e) + "px";
+          el.style.top = FILAS[b.f].y - 58 + "px";
+        });
+      }
+      colocar();
+      const quitar = () => tirados().forEach((i) => els[i].classList.add("fuera"));
+      quitar();
+
+      // Ángulo de la flecha según el tiempo (no depende de la pantalla, solo del reloj)
+      const t0 = performance.now();
+      const angulo = () => { const t = (performance.now() - t0) / 1000; return MAX_ANG * (0.78 * Math.sin(2.2 * t) + 0.22 * Math.sin(5.3 * t + 1)); };
+      let lanzando = false, raf = 0;
+      function girar() {
+        if (!juego.isConnected) return;
+        if (!lanzando && !fin()) flecha.style.transform = `rotate(${angulo().toFixed(2)}deg)`;
+        raf = requestAnimationFrame(girar);
+      }
+      raf = requestAnimationFrame(girar);
+
+      const fin = () => estado.tiradas.length >= 2 || tirados().size === 10;
+      function texto() {
+        const t = estado.tiradas;
+        const total = tirados().size;
+        marcador.className = "rasca-marcador";
+        if (fin()) {
+          const pleno = t[0] && t[0].length === 10;
+          if (total === 10) {
+            marcador.textContent = pleno ? "¡PLENO! Pago yo 🎳🎉" : "¡Semipleno! Pago yo 🎳🎉";
+            marcador.classList.add("fin", "gana");
+          } else {
+            marcador.textContent = `Has tirado ${total} de 10… toca a medias 🤝`;
+            marcador.classList.add("fin", "medias");
+          }
+          boton.hidden = true; flecha.hidden = true; bola.hidden = true;
+        } else if (t.length === 1) {
+          marcador.textContent = `Primera tirada: ${t[0].length} bolo${t[0].length === 1 ? "" : "s"}. ¡Te quedan ${10 - t[0].length}!`;
+          marcador.classList.add("tension");
+        } else {
+          marcador.textContent = "Pulsa «¡Lanzar!» cuando la flecha apunte bien";
+        }
+      }
+      texto();
+
+      // Qué bolos caen: los que toca la bola y los que se llevan por delante (con algo de azar)
+      function calcular(golpeU) {
+        const de_pie = BOLOS.map((_, i) => i).filter((i) => !tirados().has(i));
+        if (Math.abs(golpeU) > 2.05) return [];                       // al canal
+        const caen = new Set(de_pie.filter((i) => Math.abs(BOLOS[i].u - golpeU) < 0.55));
+        const cola = [...caen];
+        while (cola.length) {
+          const i = cola.shift();
+          for (const j of de_pie) {
+            if (caen.has(j)) continue;
+            const df = BOLOS[j].f - BOLOS[i].f, du = Math.abs(BOLOS[j].u - BOLOS[i].u);
+            let p = 0;
+            if (df === 1 && du <= 0.55) p = 0.6;
+            else if (df === 2 && du <= 0.55) p = 0.3;
+            else if (df === 0 && du <= 1.05) p = 0.12;
+            if (p && Math.random() < p) { caen.add(j); cola.push(j); }
+          }
+        }
+        return [...caen];
+      }
+
+      boton.addEventListener("click", () => {
+        if (lanzando || fin()) return;
+        lanzando = true;
+        boton.disabled = true;
+        const a = angulo();
+        flecha.style.transform = `rotate(${a.toFixed(2)}deg)`;
+        const golpeU = 8 * Math.tan(a * Math.PI / 180);
+        const caen = calcular(golpeU);
+        // La bola sube por la pista hasta pasar los bolos
+        const canal = Math.abs(golpeU) > 2.05;
+        const finU = canal ? Math.sign(golpeU) * 2.6 : golpeU;
+        const dx = finU * ESPACIO * 0.62;
+        bola.style.transition = "transform 1s cubic-bezier(.3,.1,.6,1)";
+        bola.style.transform = `translate(${dx.toFixed(1)}px, -158px) scale(.5) rotate(540deg)`;
+        setTimeout(() => {
+          caen.forEach((i, k) => {
+            const b = BOLOS[i], el = els[i];
+            const lado = b.u === golpeU ? (Math.random() < 0.5 ? -1 : 1) : Math.sign(b.u - golpeU) || 1;
+            el.style.setProperty("--vx", lado * (30 + Math.random() * 50) + "px");
+            el.style.setProperty("--vy", -(40 + Math.random() * 50) + "px");
+            el.style.setProperty("--g", lado * (60 + Math.random() * 90) + "deg");
+            el.style.setProperty("--d", (b.f * 0.06 + k * 0.01).toFixed(2) + "s");
+            el.classList.add("cae");
+          });
+        }, 820);
+        setTimeout(() => {
+          estado.tiradas.push(caen);
+          guardar();
+          texto();
+          if (fin() && tirados().size === 10) vale.classList.add("brilla");
+          // Bola de vuelta para la segunda tirada
+          bola.style.transition = "none";
+          bola.style.transform = "";
+          setTimeout(() => {
+            caen.forEach((i) => { els[i].classList.remove("cae"); els[i].classList.add("fuera"); });
+            lanzando = false;
+            boton.disabled = false;
+          }, 400);
+        }, 1900);
+      });
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
