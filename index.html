@@ -1244,6 +1244,42 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .quiz-nota { font-family: var(--f-display); font-size: 56px; line-height: 1.1; color: var(--rojo-osc); animation: premioPop .6s; }
 .quiz-mensaje { margin: 4px 0 12px; font-size: 15px; }
 
+/* Día 3: patinaje sobre hielo (animación y juego) */
+.capa-hielo { --fin: 3.4s; --rd: 2.4s; --rotulo: #2c4a8f; --rotulo-sombra: #fff; background: linear-gradient(160deg, #e8f6ff, #bfe1f6 60%, #a7d3ef); }
+.capa-hielo::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,.7) 22px 23px), repeating-linear-gradient(35deg, transparent 0 31px, rgba(255,255,255,.5) 31px 32px);
+}
+.capa-hielo .zona-corazon { position: absolute; left: 50%; top: 50%; width: 200px; height: 120px; margin: -62px 0 0 -100px; transform: scale(.9); }
+.capa-hielo .trazo-hielo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 3px rgba(120,170,220,.8)); }
+.capa-hielo .trazo-hielo path { animation: dibujaCorazon 2.2s .3s ease-in-out forwards; }
+.capa-hielo .patinadora {
+  position: absolute; left: 0; top: 0; z-index: 3; font-size: 26px; font-style: normal; line-height: 1;
+  offset-path: path("M100 104C60 78 34 58 38 36C42 16 70 12 84 24C92 31 98 38 100 44C102 38 108 31 116 24C130 12 158 16 162 36C166 58 140 78 100 104Z");
+  offset-rotate: 0deg; offset-anchor: 50% 80%;
+  animation: patinaCorazon 2.2s .3s ease-in-out forwards;
+}
+.capa-hielo .copo-h { position: absolute; left: var(--l); top: var(--t); width: 4px; height: 4px; border-radius: 50%; background: #fff; opacity: .9; animation: titilaCopo 1.6s var(--d) ease-in-out infinite alternate; }
+@keyframes dibujaCorazon { to { stroke-dashoffset: 0; } }
+@keyframes patinaCorazon { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes titilaCopo { from { opacity: .2; } to { opacity: 1; } }
+.pista-hielo {
+  position: relative; width: min(250px, 100%); height: 220px; margin: 12px auto 8px; border-radius: 14px; overflow: hidden;
+  background: repeating-linear-gradient(115deg, transparent 0 24px, rgba(255,255,255,.55) 24px 25px), linear-gradient(180deg, #d9effc, #b4dcf3);
+  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px #9ccbe8;
+}
+.pista-hielo .diana {
+  position: absolute; left: 50%; top: 22px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%;
+  background: radial-gradient(circle, #b3262d 0 18%, #fff 19% 40%, #3b5ba8 41% 62%, #fff 63% 100%);
+  box-shadow: 0 0 0 2px rgba(59,91,168,.35);
+}
+.pista-hielo .diana.acierto { animation: premioPop .6s cubic-bezier(.2,.8,.2,1.5) 2; box-shadow: 0 0 0 6px rgba(228,185,94,.7); }
+.pista-hielo .patina-j { position: absolute; left: 50%; bottom: 10px; width: 36px; margin-left: -18px; text-align: center; font-size: 30px; line-height: 1; z-index: 2; }
+.barra-fuerza { position: relative; width: min(250px, 100%); height: 16px; margin: 0 auto; border-radius: 8px; overflow: hidden; background: linear-gradient(90deg, #e9f3fb, #9ccbe8); box-shadow: inset 0 0 0 1px rgba(44,74,143,.25); }
+.barra-fuerza .zona-buena { position: absolute; top: 0; bottom: 0; background: #3aa35b; opacity: .85; }
+.barra-fuerza .aguja { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--rojo-osc); box-shadow: 0 0 0 1px #fff; }
+@media (prefers-reduced-motion: reduce) { .capa-hielo .patinadora, .capa-hielo .copo-h { animation: none; } }
+
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
 .guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1423,7 +1459,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
   //                               palomitas, reloj, horno, puenting, bolos, bailar,
   //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna, paseo, bolera,
-  //                               manos, lampara, trineo, numeros, quiz)
+  //                               manos, lampara, trineo, numeros, quiz, hielo, hielojuego)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -1440,10 +1476,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       vale: { titulo: "5 fotos a elegir", detalle: "Elige las cinco fotos nuestras que más te gusten y te las imprimo para que las tengas siempre a mano." }
     },
     3: {
-      titulo: "La banda sonora de diciembre",
-      anim: "disco",
-      texto: "Si hay una canción que tiene que sonar este mes, es esta.\n\n¡LEVANTA ESE ESPÍRITU NAVIDEÑO, VAMOS QUE NOS VAMOS!!!!",
-      enlace: { texto: "Escuchar en Spotify", url: "https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn" }
+      titulo: "Sobre hielo",
+      anim: ["hielo", "hielojuego"],
+      vale: { titulo: "Ir a patinar sobre hielo" }
     },
     4: {
       titulo: "Paseo de luces",
@@ -1850,7 +1885,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     // Las interactivas (rascar) funcionan siempre; las demás se saltan si el móvil pide menos movimiento.
     const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
     [].concat(r.anim || []).forEach((nombre) => {
-      const interactiva = nombre === "rasca" || nombre === "espejo" || nombre === "bolera" || nombre === "lampara" || nombre === "numeros" || nombre === "quiz";
+      const interactiva = nombre === "rasca" || nombre === "espejo" || nombre === "bolera" || nombre === "lampara" || nombre === "numeros" || nombre === "quiz" || nombre === "hielojuego";
       if (ANIM[nombre] && (interactiva || !menosMovimiento)) ANIM[nombre](c, n, r);
     });
     if (r.completa) escenaCompleta(c);
@@ -2902,6 +2937,114 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         intro.addEventListener("animationend", (ev) => { if (ev.target === intro) terminar(); });
         setTimeout(terminar, 6500); // por si el móvil no llega a avisar del final
       }
+    },
+
+    // Día 3: una patinadora dibuja un corazón sobre el hielo que tapa el vale
+    hielo(c) {
+      const capa = taparVale(c, "hielo");
+      if (!capa) return;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "trazo-hielo");
+      svg.setAttribute("viewBox", "0 0 200 120");
+      svg.innerHTML = `<path d="M100 104C60 78 34 58 38 36C42 16 70 12 84 24C92 31 98 38 100 44C102 38 108 31 116 24C130 12 158 16 162 36C166 58 140 78 100 104Z" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420"/>`;
+      const zona = crear("div", "zona-corazon");
+      zona.append(svg);
+      pieza(zona, "patinadora", {}, "⛸️");
+      capa.append(zona);
+      for (let i = 0; i < 16; i++) pieza(capa, "copo-h", { "--l": azar(i, 71) * 100 + "%", "--t": azar(i, 72) * 100 + "%", "--d": azar(i, 73) * 2 + "s" });
+      pieza(capa, "rotulo", {}, "¿Patinamos?");
+    },
+
+    // Día 3: juego «¿Quién paga la pista?». Una barra de fuerza va y viene; al pulsar, la patinadora
+    // se desliza según la fuerza. Si se para en la diana (en 2 intentos), pago yo; si no, a medias.
+    // Depende solo de su puntería. Se guarda en el móvil (en vista previa no se guarda).
+    hielojuego(c, n) {
+      const vale = c.querySelector(".vale");
+      if (!vale) return;
+      const clave = `adviento-${ANIO}-hielo-${n}`;
+      let estado = null;
+      try { estado = JSON.parse(localStorage.getItem(clave) || "null"); } catch (e) {}
+      if (!estado || !Array.isArray(estado.tiros)) estado = { tiros: [] };
+      const guardar = () => { if (!vistaPrevia) { try { localStorage.setItem(clave, JSON.stringify(estado)); } catch (e) {} } };
+      const OBJ = 0.72, MARGEN = 0.04, INTENTOS = 2, PERIODO = 1.3;   // fuerza buena, tolerancia, intentos, segundos por vaivén
+      const dentro = (p) => Math.abs(p - OBJ) <= MARGEN;
+
+      const bloque = crear("div", "juego-bolos juego-hielo");
+      bloque.append(crear("div", "juego-titulo", "⛸️ ¿Quién paga la pista?"),
+        crear("p", "juego-regla", "Pulsa cuando la barra esté en la zona verde: si la patinadora se para en la diana, pago yo; si no, a medias. Tienes 2 intentos."));
+      const pista = crear("div", "pista-hielo");
+      const diana = crear("div", "diana");
+      const pat = crear("div", "patina-j", "⛸️");
+      pista.append(diana, pat);
+      const barra = crear("div", "barra-fuerza");
+      const zona = crear("i", "zona-buena"); zona.style.left = (OBJ - MARGEN) * 100 + "%"; zona.style.width = MARGEN * 200 + "%";
+      const aguja = crear("i", "aguja");
+      barra.append(zona, aguja);
+      const boton = crear("button", "lanzar", "¡Deslizar!");
+      boton.type = "button";
+      const marcador = crear("div", "rasca-marcador");
+      marcador.setAttribute("aria-live", "polite");
+      bloque.append(pista, barra, boton, marcador);
+      vale.after(bloque);
+      const capa = vale.querySelector(".capa-hielo");
+      if (capa) {
+        bloque.hidden = true;
+        capa.addEventListener("animationend", (ev) => {
+          if (ev.target !== capa || ev.animationName !== "capaFuera") return;
+          bloque.hidden = false; bloque.classList.add("aparece-tarde"); bloque.style.setProperty("--t", ".2s");
+        });
+      }
+
+      const t0 = performance.now();
+      const fuerza = () => { const t = (performance.now() - t0) / 1000; return (1 - Math.cos((2 * Math.PI * t) / PERIODO)) / 2; };
+      let lanzando = false;
+      const fin = () => estado.tiros.some(dentro) || estado.tiros.length >= INTENTOS;
+      (function mover() {
+        if (!bloque.isConnected) return;
+        if (!lanzando && !fin()) aguja.style.left = fuerza() * 100 + "%";
+        requestAnimationFrame(mover);
+      })();
+      // Distancia: la fuerza buena lleva justo al centro de la diana
+      const recorrido = (p) => { const alto = pista.clientHeight || 200; return (p / OBJ) * (alto - 74); };
+
+      function texto() {
+        marcador.className = "rasca-marcador";
+        const t = estado.tiros;
+        if (t.some(dentro)) {
+          marcador.textContent = "¡En la diana! Pago yo ⛸️🎉";
+          marcador.classList.add("fin", "gana");
+        } else if (t.length >= INTENTOS) {
+          marcador.textContent = "Casi… toca a medias 🤝";
+          marcador.classList.add("fin", "medias");
+        } else if (t.length) {
+          marcador.textContent = (t[t.length - 1] > OBJ ? "¡Te pasaste! " : "¡Te quedaste corta! ") + "Te queda 1 intento";
+          marcador.classList.add("tension");
+        } else {
+          marcador.textContent = "La barra va y viene: pulsa cuando esté en verde";
+        }
+        if (fin()) { boton.hidden = true; barra.classList.add("quieta"); }
+      }
+      // Si vuelve a abrir, la patinadora se queda donde acabó
+      if (estado.tiros.length) { pat.style.transform = `translateY(-${recorrido(estado.tiros[estado.tiros.length - 1])}px)`; aguja.style.left = estado.tiros[estado.tiros.length - 1] * 100 + "%"; }
+      texto();
+
+      boton.addEventListener("click", () => {
+        if (lanzando || fin()) return;
+        lanzando = true; boton.disabled = true;
+        const p = Math.round(fuerza() * 1000) / 1000;
+        aguja.style.left = p * 100 + "%";
+        pat.style.transition = "none"; pat.style.transform = "";
+        void pat.offsetWidth;
+        pat.style.transition = "transform 1.4s cubic-bezier(.15,.75,.35,1)";
+        pat.style.transform = `translateY(-${recorrido(p)}px)`;
+        setTimeout(() => {
+          estado.tiros.push(p);
+          guardar();
+          texto();
+          if (dentro(p)) { diana.classList.add("acierto"); vale.classList.add("brilla"); }
+          lanzando = false; boton.disabled = false;
+        }, 1500);
+      });
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
