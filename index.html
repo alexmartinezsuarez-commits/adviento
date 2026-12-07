@@ -1335,6 +1335,70 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .tren a:hover { color: var(--rojo); }
 .tren .tren-pronto { font-size: 13px; color: #9b7a6b; font-style: italic; }
 
+/* «Para el tren»: tren con ventanillas */
+.tren-vista {
+  position: relative; height: 200px; margin: 4px 12px 0; border-radius: 12px; overflow: hidden; touch-action: pan-y;
+  background: linear-gradient(180deg, #bfe3f7 0 58%, #a7d48f 58% 100%);
+}
+.tren-nube { position: absolute; top: 14px; width: 54px; height: 18px; border-radius: 12px; background: #fff; opacity: .9; }
+.tren-nube::before { content: ""; position: absolute; left: 12px; top: -10px; width: 26px; height: 22px; border-radius: 50%; background: #fff; }
+.tren-nube.n1 { left: 12%; }
+.tren-nube.n2 { left: 68%; top: 26px; transform: scale(.75); }
+.tren-paisaje {
+  position: absolute; left: -60px; right: -60px; top: 34%; height: 30%;
+  background: radial-gradient(ellipse 70px 46px at 50% 100%, #7fbf72 98%, transparent 100%) 0 100% / 120px 100% repeat-x,
+              radial-gradient(ellipse 50px 30px at 50% 100%, #94cc83 98%, transparent 100%) 60px 100% / 120px 100% repeat-x;
+}
+.tren-vista.moviendo .tren-paisaje { animation: paisajePasa .75s cubic-bezier(.4,.1,.2,1); }
+.tren-vias {
+  position: absolute; left: 0; right: 0; bottom: 8px; height: 10px;
+  background: linear-gradient(#8a8a8a, #8a8a8a) 0 1px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #6b4a3a 0 5px, transparent 5px 16px);
+}
+.tren-fila {
+  position: absolute; left: 50%; bottom: 22px; margin-left: -108px; display: flex; gap: 22px; padding: 14px 22px 24px;
+  background: linear-gradient(180deg, #c4313a 0 74%, #e4b95e 74% 79%, #8f1d23 79%); border-radius: 18px 18px 8px 8px;
+  box-shadow: 0 4px 8px rgba(40,20,10,.25); transition: transform .75s cubic-bezier(.4,.1,.2,1);
+}
+.tren-fila.llegando { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.tren-fila::after {
+  content: ""; position: absolute; left: 26px; right: 26px; bottom: -11px; height: 22px;
+  background: radial-gradient(circle at 11px 11px, #2c2c2c 0 9px, #8a8a8a 9.5px 10.5px, transparent 11px) 0 0 / 64px 22px repeat-x;
+}
+.tren-loco {
+  position: absolute; left: -84px; bottom: 0; width: 84px; height: 100%; border-radius: 26px 6px 8px 8px;
+  background: linear-gradient(180deg, #2f3a33 0 74%, #e4b95e 74% 79%, #1f2722 79%);
+}
+.tren-loco::before { content: ""; position: absolute; left: 16px; top: -22px; width: 18px; height: 24px; border-radius: 4px 4px 0 0; background: #2f3a33; }
+.tren-loco::after { content: ""; position: absolute; left: 12px; top: 26px; width: 40px; height: 34px; border-radius: 8px; background: #fff3c4; box-shadow: inset 0 0 0 3px #e4b95e; }
+.ventanilla {
+  position: relative; flex: 0 0 172px; height: 108px; padding: 8px 10px; border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; text-decoration: none;
+  color: #3a1a14; background: linear-gradient(160deg, #f4fbff, #d6eefb 60%, #b9def3);
+  box-shadow: inset 0 0 0 4px #f6dc9c, inset 0 0 0 6px #7a161b;
+  opacity: .5; transform: scale(.9); transition: opacity .4s, transform .4s;
+}
+.ventanilla::before {
+  content: ""; position: absolute; left: -30%; top: -10%; width: 40%; height: 140%; transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); pointer-events: none;
+}
+.ventanilla.actual { opacity: 1; transform: none; }
+.ventanilla:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.ventanilla .v-num { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--rojo); }
+.ventanilla .v-titulo { font-family: var(--f-display); font-size: 18px; line-height: 1.1; text-wrap: balance; }
+.ventanilla .v-autor { font-size: 12px; color: #6b4a3d; }
+.ventanilla .v-play { margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: #1db954; color: #fff; font-size: 11px; font-weight: 800; }
+.tren-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 12px 14px; }
+.tren-btn {
+  border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 800;
+  background: var(--rojo); color: #fff; box-shadow: 0 3px 0 var(--rojo-osc);
+}
+.tren-btn.ant { background: #fff; color: var(--rojo-osc); box-shadow: inset 0 0 0 2px rgba(179,38,45,.35); }
+.tren-btn:disabled { opacity: .35; cursor: default; }
+.tren-btn:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.tren-cont { font-size: 12px; font-weight: 800; color: #9b7a6b; white-space: nowrap; }
+@keyframes paisajePasa { from { transform: translateX(-60px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tren-fila, .tren-fila.llegando, .ventanilla { transition: none; } .tren-vista.moviendo .tren-paisaje { animation: none; } }
+
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
 .guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1949,21 +2013,76 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     }
 
     if (r.tren) {
+      // «Para el tren»: un vagón con una ventanilla por canción; el botón hace avanzar el tren
       const d = crear("details", "tren");
-      const sum = crear("summary", "", r.tren.titulo || "🚆 Para el tren");
-      d.append(sum);
+      d.append(crear("summary", "", r.tren.titulo || "🚆 Para el tren"));
       if (r.tren.intro) d.append(crear("p", "tren-intro", r.tren.intro));
-      const ol = crear("ol");
-      (r.tren.canciones || []).forEach((k) => {
-        const li = crear("li");
-        const a = crear("a", "", k.t);
-        a.href = k.url; a.target = "_blank"; a.rel = "noopener";
-        if (k.a) a.append(crear("span", "", k.a));
-        li.append(a); ol.append(li);
+      const lista = r.tren.canciones || [];
+      const PASO = 194; // ancho de ventanilla (172) + separación (22)
+      const vista = crear("div", "tren-vista");
+      const fila = crear("div", "tren-fila");
+      fila.append(crear("i", "tren-loco"));
+      const ventanas = lista.map((k, n) => {
+        const v = crear("a", "ventanilla");
+        v.href = k.url; v.target = "_blank"; v.rel = "noopener";
+        v.append(crear("span", "v-num", `Ventanilla ${n + 1}`), crear("span", "v-titulo", k.t));
+        if (k.a) v.append(crear("span", "v-autor", k.a));
+        v.append(crear("span", "v-play", "▶ Escuchar"));
+        v.addEventListener("click", (ev) => { if (n !== actual) { ev.preventDefault(); ir(n); } });
+        fila.append(v);
+        return v;
       });
-      d.append(ol);
+      vista.append(crear("i", "tren-nube n1"), crear("i", "tren-nube n2"), crear("i", "tren-paisaje"), fila, crear("i", "tren-vias"));
+      const nav = crear("div", "tren-nav");
+      const ant = crear("button", "tren-btn ant", "◀");
+      ant.type = "button"; ant.setAttribute("aria-label", "Ventanilla anterior");
+      const cont = crear("span", "tren-cont");
+      cont.setAttribute("aria-live", "polite");
+      const sig = crear("button", "tren-btn sig", "Siguiente ▶");
+      sig.type = "button";
+      sig.setAttribute("aria-label", "Siguiente ventanilla");
+      nav.append(ant, cont, sig);
+      d.append(vista, nav);
       if (r.tren.pronto) d.append(crear("p", "tren-intro tren-pronto", r.tren.pronto));
       c.append(d);
+
+      let actual = 0;
+      function ir(n) {
+        actual = Math.max(0, Math.min(lista.length - 1, n));
+        fila.style.transform = `translateX(${-actual * PASO}px)`;
+        ventanas.forEach((v, k) => { v.classList.toggle("actual", k === actual); v.tabIndex = k === actual ? 0 : -1; });
+        cont.textContent = `${actual + 1} de ${lista.length}`;
+        ant.disabled = actual === 0;
+        const ultima = actual === lista.length - 1;
+        sig.textContent = ultima ? "↺ Otra vuelta" : "Siguiente ▶";
+        vista.classList.remove("moviendo"); void vista.offsetWidth; vista.classList.add("moviendo");
+      }
+      ant.addEventListener("click", () => ir(actual - 1));
+      sig.addEventListener("click", () => ir(actual === lista.length - 1 ? 0 : actual + 1));
+      // Deslizar con el dedo
+      let x0 = null;
+      vista.addEventListener("pointerdown", (ev) => { x0 = ev.clientX; });
+      vista.addEventListener("pointerup", (ev) => {
+        if (x0 === null) return;
+        const dx = ev.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1));
+      });
+      vista.addEventListener("click", (ev) => { if (vista.dataset.arrastre) { ev.preventDefault(); delete vista.dataset.arrastre; } }, true);
+      ir(0);
+      // Al abrir por primera vez, el tren entra desde la derecha
+      let llegado = false;
+      d.addEventListener("toggle", () => {
+        if (!d.open || llegado) return;
+        llegado = true;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        fila.style.transition = "none";
+        fila.style.transform = "translateX(420px)";
+        void fila.offsetWidth;
+        fila.style.transition = "";
+        fila.classList.add("llegando");
+        ir(0);
+        setTimeout(() => fila.classList.remove("llegando"), 1300);
+      });
     }
 
     if (r.firma) c.append(crear("div", "firma", r.firma));
