@@ -325,6 +325,68 @@ header.entrada > :nth-child(3) { animation-delay: .16s; }
 header.entrada > :nth-child(4) { animation-delay: .24s; }
 @keyframes entraCabecera { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 
+/* ---------- Cartera de vales ---------- */
+.cartera-btn {
+  position: fixed; z-index: 25;
+  left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 800;
+  background: var(--crema); color: var(--rojo-osc);
+  border: 2px solid var(--oro); box-shadow: 0 8px 24px var(--sombra);
+}
+.cartera-btn:focus-visible { outline: 3px solid var(--oro-claro); outline-offset: 3px; }
+.cartera-num { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: inline-grid; place-items: center; background: var(--rojo); color: #fff; font-size: 12px; }
+.cartera-num:empty { display: none; }
+body.con-portada .cartera-btn { display: none; }
+.cartera-resumen { margin: -4px 0 0; font-size: 14px; color: #8a6b5a; }
+.cartera { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.cv {
+  position: relative; padding: 12px 14px; border-radius: 14px; background: #fffaf0;
+  border: 2px dashed color-mix(in srgb, var(--rojo) 45%, transparent);
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center;
+}
+.cv-dia { grid-column: 1 / -1; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--rojo); }
+.cv-titulo { font-family: var(--f-display); font-size: 19px; line-height: 1.15; color: var(--rojo-osc); }
+.cv-quien { grid-column: 1; font-size: 13px; font-weight: 800; color: #2f7a52; }
+.cv-quien.medias { color: #9a6a12; }
+.cv-quien.falta { color: #8a6b5a; font-weight: 400; font-style: italic; }
+.cv-boton {
+  grid-column: 2; grid-row: 2 / span 2; border: 0; cursor: pointer; font: inherit; font-size: 12px; font-weight: 800;
+  padding: 8px 12px; border-radius: 999px; background: var(--rojo); color: #fff; white-space: nowrap;
+}
+.cv-boton:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.cv.canjeado { background: #f1ece2; border-style: solid; border-color: #d8cdbb; }
+.cv.canjeado .cv-titulo, .cv.canjeado .cv-dia, .cv.canjeado .cv-quien { opacity: .55; }
+.cv.canjeado .cv-boton { background: #fff; color: #8a6b5a; box-shadow: inset 0 0 0 2px #d8cdbb; }
+.cv-sello {
+  position: absolute; right: 12px; top: 8px; transform: rotate(-8deg);
+  padding: 1px 6px; border: 2px solid #2f7a52; border-radius: 5px; color: #2f7a52; background: #f1ece2;
+  font-size: 11px; font-weight: 900; letter-spacing: .12em; opacity: .85; pointer-events: none;
+}
+.cartera-vacia { font-size: 15px; color: #8a6b5a; }
+.pagina > footer { padding-bottom: 64px; }
+
+/* ---------- Puerta sorpresa del 25 ---------- */
+.puerta-extra {
+  width: min(100%, 520px); margin: 18px auto 0; display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; border-radius: 18px; cursor: pointer; font: inherit; text-align: left;
+  color: var(--rojo-osc); border: 0;
+  background: linear-gradient(135deg, #f6dc9c, #e4b95e 55%, #f6dc9c);
+  box-shadow: 0 10px 26px var(--sombra), inset 0 0 0 3px rgba(255,255,255,.45);
+  animation: latePuerta 2.4s ease-in-out infinite;
+}
+.puerta-extra .pe-num { font-family: var(--f-display); font-size: 40px; line-height: 1; }
+.puerta-extra .pe-txt { flex: 1; display: flex; flex-direction: column; }
+.puerta-extra .pe-txt b { font-size: 17px; }
+.puerta-extra .pe-txt small { font-size: 13px; color: #7a3a2a; }
+.puerta-extra .pe-cta { padding: 6px 12px; border-radius: 999px; background: var(--rojo); color: #fff; font-size: 13px; font-weight: 800; }
+.puerta-extra.abierta { animation: none; }
+.puerta-extra.abierta .pe-cta { background: #fff; color: var(--rojo-osc); }
+.puerta-extra:focus-visible { outline: 3px solid var(--oro-claro); outline-offset: 3px; }
+@keyframes latePuerta { 0%, 100% { transform: none; } 50% { transform: scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { .puerta-extra { animation: none; } }
+
 /* ---------- Vista previa (solo la dueña) ---------- */
 .previa-btn {
   position: fixed; z-index: 25;
@@ -1522,6 +1584,11 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
 
   <main>
     <div class="calendario" id="calendario" aria-label="Puertas del calendario"></div>
+    <button class="puerta-extra" id="puerta25" type="button" hidden>
+      <span class="pe-num">25</span>
+      <span class="pe-txt"><b>Una puerta más</b><small>Quedaba una sorpresa escondida…</small></span>
+      <span class="pe-cta">¡Ábreme!</span>
+    </button>
   </main>
 
   <div class="leyenda">
@@ -1534,6 +1601,10 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
 </div>
 
 <div class="aviso" id="aviso" role="status"></div>
+
+<button class="cartera-btn" id="carteraBtn" type="button" hidden>
+  <span aria-hidden="true">🎟️</span> Mis vales <span class="cartera-num" id="carteraNum"></span>
+</button>
 
 <button class="previa-btn" id="previaBtn" type="button" aria-pressed="false" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z"/></svg>
@@ -1629,12 +1700,12 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         intro: "Canciones que cada vez que suenan me recuerdan a ti.",
         canciones: [
           { t: "Heaven", a: "Bryan Adams", url: "https://open.spotify.com/track/4dhPbGPssNpV6pSEtgTmO7" },
-          { t: "Superestrella", a: "Aitana", url: spotify("Superestrella Aitana") },
-          { t: "The Reason", a: "Hoobastank", url: spotify("The Reason Hoobastank") },
-          { t: "Iris", a: "Goo Goo Dolls", url: spotify("Iris Goo Goo Dolls") },
-          { t: "Dardos", a: "Romeo Santos", url: spotify("Dardos Romeo Santos") },
-          { t: "Si algo es puro vale el doble", a: "West SRK", url: spotify("Si algo es puro vale el doble West SRK") },
-          { t: "Voy con todo", a: "Ralphie Choo", url: spotify("Voy con todo Ralphie Choo") }
+          { t: "Superestrella", a: "Aitana", url: "https://open.spotify.com/track/6hpuesKPNa3WhV48O7Fa47" },
+          { t: "The Reason", a: "Hoobastank", url: "https://open.spotify.com/track/77loZpT5Y5PRP1S451P9Yz" },
+          { t: "Iris", a: "Goo Goo Dolls", url: "https://open.spotify.com/track/6Qyc6fS4DsZjB2mRW9DsQs" },
+          { t: "Dardos", a: "Romeo Santos", url: "https://open.spotify.com/track/5SudOD9R1Of6CsJVWZy6CQ" },
+          { t: "Si algo es puro vale el doble", a: "West SRK", url: "https://open.spotify.com/album/2hC5ouZQxkeNbOzEVxUrjT" },
+          { t: "Voy con todo", a: "Ralphie Choo", url: "https://open.spotify.com/track/7kWmEtRf88x8HcSu7lymIX" }
         ]
       }
     },
@@ -1761,6 +1832,12 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       anim: "trineo",
       texto: "Has llegado al final. 24 puertas y 24 días pensando en ti un poquito más de lo normal, que ya es decir.\n\nGracias por estar, por quedarte y por hacer que todo sea más fácil. Eres el mejor regalo que tengo, y no cabes en ninguna puerta.",
       vale: { titulo: "Un abrazo muy largo", detalle: "Canjeable ahora mismo. No caduca nunca." },
+      firma: "Te quiero"
+    },
+    // Puerta sorpresa: solo aparece el 25 de diciembre (y en vista previa)
+    25: {
+      titulo: "¡Feliz Navidad!",
+      texto: "¿Creías que ya se había acabado? Quedaba una puerta escondida.\n\n(Contenido pendiente de elegir)",
       firma: "Te quiero"
     }
   };
@@ -2523,10 +2600,10 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
             el.classList.toggle("pareja", !trio && estado.rascadas.includes(i) && cuenta[mio[i]] === 2);
           });
           if (trio) {
-            marcador.textContent = `¡Tres ${trio}! Pago yo 🎉`;
+            marcador.textContent = `¡Tres ${trio}! Pago yo 🎉`; anotarResultado(n, "yo");
             marcador.classList.add("fin", "gana");
           } else if (fin) {
-            marcador.textContent = "Ningún trío… toca a medias 🤝";
+            marcador.textContent = "Ningún trío… toca a medias 🤝"; anotarResultado(n, "medias");
             marcador.classList.add("fin", "medias");
           } else if (max === 2) {
             marcador.textContent = `Llevas ${pareja.map((s) => s + s).join(" y ")}… ¡te falta una igual!`;
@@ -2774,10 +2851,10 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         if (fin()) {
           const pleno = t[0] && t[0].length === 10;
           if (total === 10) {
-            marcador.textContent = pleno ? "¡PLENO! Pago yo 🎳🎉" : "¡Semipleno! Pago yo 🎳🎉";
+            marcador.textContent = pleno ? "¡PLENO! Pago yo 🎳🎉" : "¡Semipleno! Pago yo 🎳🎉"; anotarResultado(n, "yo");
             marcador.classList.add("fin", "gana");
           } else {
-            marcador.textContent = `Has tirado ${total} de 10… toca a medias 🤝`;
+            marcador.textContent = `Has tirado ${total} de 10… toca a medias 🤝`; anotarResultado(n, "medias");
             marcador.classList.add("fin", "medias");
           }
           boton.hidden = true; flecha.hidden = true; bola.hidden = true;
@@ -3123,6 +3200,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       function pintarFinal() {
         const nota = aciertos();
         const gana = nota >= q.minimo;
+        anotarResultado(n, gana ? "premio" : "sin-premio");
         caja.replaceChildren();
         caja.classList.add("quiz-fin");
         caja.append(crear("div", "quiz-progreso", "Tu nota"));
@@ -3241,10 +3319,10 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         marcador.className = "rasca-marcador";
         const t = estado.tiros;
         if (t.some(dentro)) {
-          marcador.textContent = "¡En la diana! Pago yo ⛸️🎉";
+          marcador.textContent = "¡En la diana! Pago yo ⛸️🎉"; anotarResultado(n, "yo");
           marcador.classList.add("fin", "gana");
         } else if (t.length >= INTENTOS) {
-          marcador.textContent = "Casi… toca a medias 🤝";
+          marcador.textContent = "Casi… toca a medias 🤝"; anotarResultado(n, "medias");
           marcador.classList.add("fin", "medias");
         } else if (t.length) {
           marcador.textContent = (t[t.length - 1] > OBJ ? "¡Te pasaste! " : "¡Te quedaste corta! ") + "Te queda 1 intento";
@@ -3641,14 +3719,140 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     const txt = document.getElementById("cuentaTexto");
     const reloj = document.getElementById("cuentaReloj");
     pintarPortada(t, siguiente);
+    pintarCarteraBtn();
+    pintarPuerta25();
     if (siguiente === null) {
-      txt.textContent = "Todas las puertas están abiertas. ¡Feliz Navidad!";
+      txt.textContent = disponible(DIAS + 1) && !abiertas.has(DIAS + 1)
+        ? "¡Ha aparecido una puerta más! Búscala abajo 🎁"
+        : "Todas las puertas están abiertas. ¡Feliz Navidad!";
       reloj.textContent = "";
     } else {
       txt.textContent = siguiente === 1 ? "La primera puerta se abre en" : `La puerta ${siguiente} se abre en`;
       reloj.textContent = restante(aperturaDe(siguiente) - t);
     }
   }
+
+  // ================= RESULTADOS DE LOS JUEGOS =================
+  // Cada juego anota quién paga («yo» / «medias») o si ganó el premio («premio» / «sin-premio»).
+  const claveResultado = (n) => `adviento-${ANIO}-resultado-${n}`;
+  function anotarResultado(n, res) {
+    if (vistaPrevia) return;
+    try { localStorage.setItem(claveResultado(n), res); } catch (e) {}
+  }
+  function leerResultado(n) {
+    try {
+      const res = localStorage.getItem(claveResultado(n));
+      if (res) return res;
+      // Partidas del patinaje jugadas antes de que existiera la cartera
+      const r = regaloDe(n);
+      if ([].concat(r.anim || []).includes("hielojuego")) {
+        const e = JSON.parse(localStorage.getItem(`adviento-${ANIO}-hielo-${n}`) || "null");
+        if (e && Array.isArray(e.tiros)) {
+          if (e.tiros.some((p) => Math.abs(p - 0.72) <= 0.04)) return "yo";
+          if (e.tiros.length >= 2) return "medias";
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  // ================= CARTERA DE VALES =================
+  const CLAVE_CANJE = `adviento-${ANIO}-canjeados`;
+  let canjeados;
+  try { canjeados = new Set(JSON.parse(localStorage.getItem(CLAVE_CANJE) || "[]")); } catch (e) { canjeados = new Set(); }
+  const JUEGOS = ["hielojuego", "bolera", "rasca"];
+  function valesGanados() {
+    const lista = [];
+    for (let n = 1; n <= DIAS + 1; n++) {
+      if (!(vistaPrevia || abiertas.has(n))) continue;
+      const r = regaloDe(n);
+      let vale = r.vale, quien = null;
+      if (r.quiz && r.quiz.premio) {
+        if (leerResultado(n) !== "premio" && !vistaPrevia) continue;
+        vale = r.quiz.premio;
+      }
+      if (!vale) continue;
+      if ([].concat(r.anim || []).some((a) => JUEGOS.includes(a))) quien = leerResultado(n) || "falta";
+      lista.push({ n, titulo: vale.titulo, quien });
+    }
+    return lista;
+  }
+  const carteraBtn = document.getElementById("carteraBtn");
+  const carteraNum = document.getElementById("carteraNum");
+  let carteraFirma = "";
+  function pintarCarteraBtn() {
+    const lista = valesGanados();
+    const pendientes = lista.filter((v) => !canjeados.has(v.n)).length;
+    const firma = lista.length + "/" + pendientes;
+    if (firma === carteraFirma) return;
+    carteraFirma = firma;
+    carteraBtn.hidden = lista.length === 0;
+    carteraNum.textContent = pendientes ? String(pendientes) : "";
+    carteraBtn.setAttribute("aria-label", `Mis vales: ${lista.length} en total, ${pendientes} sin canjear`);
+  }
+  function mostrarCartera() {
+    document.getElementById("regaloDia").textContent = "Tu cartera";
+    document.getElementById("regaloTitulo").textContent = "Mis vales";
+    const c = document.getElementById("regaloContenido");
+    c.replaceChildren();
+    const lista = valesGanados();
+    const resumen = crear("p", "cartera-resumen");
+    const ul = crear("ul", "cartera");
+    const QUIEN = { yo: "Pago yo 🎉", medias: "A medias 🤝", falta: "Falta jugar para saber quién paga" };
+    function pintarResumen() {
+      const quedan = lista.filter((v) => !canjeados.has(v.n)).length;
+      resumen.textContent = quedan === 0 ? "¡Los has canjeado todos! 🎉"
+        : `Te ${quedan === 1 ? "queda 1 vale" : `quedan ${quedan} vales`} por canjear`;
+    }
+    lista.forEach((v) => {
+      const li = crear("li", "cv");
+      li.append(crear("span", "cv-dia", `Día ${v.n}`), crear("span", "cv-titulo", v.titulo));
+      if (v.quien) li.append(crear("span", "cv-quien " + v.quien, QUIEN[v.quien] || ""));
+      const sello = crear("span", "cv-sello", "CANJEADO");
+      const b = crear("button", "cv-boton");
+      b.type = "button";
+      const poner = () => {
+        const hecho = canjeados.has(v.n);
+        li.classList.toggle("canjeado", hecho);
+        sello.hidden = !hecho;
+        b.textContent = hecho ? "Deshacer" : "Canjear";
+        b.setAttribute("aria-label", hecho ? `Marcar «${v.titulo}» como no canjeado` : `Marcar «${v.titulo}» como canjeado`);
+      };
+      b.addEventListener("click", () => {
+        if (canjeados.has(v.n)) canjeados.delete(v.n); else canjeados.add(v.n);
+        if (!vistaPrevia) { try { localStorage.setItem(CLAVE_CANJE, JSON.stringify([...canjeados])); } catch (e) {} }
+        poner(); pintarResumen(); pintarCarteraBtn();
+      });
+      li.append(b, sello);
+      poner();
+      ul.append(li);
+    });
+    if (lista.length) { pintarResumen(); c.append(resumen, ul); }
+    else c.append(crear("p", "cartera-vacia", "Aún no tienes vales. ¡Abre una puerta!"));
+    ultimoFoco = carteraBtn;
+    velo.hidden = false;
+    document.getElementById("regaloCerrar").focus({ preventScroll: true });
+    velo.querySelector(".regalo").scrollTop = 0;
+  }
+  carteraBtn.addEventListener("click", mostrarCartera);
+
+  // ================= PUERTA SORPRESA DEL 25 =================
+  const puerta25 = document.getElementById("puerta25");
+  function pintarPuerta25() {
+    const ver = disponible(DIAS + 1) || vistaPrevia;
+    if (puerta25.hidden === !ver && puerta25.dataset.abierta === String(abiertas.has(DIAS + 1))) return;
+    puerta25.hidden = !ver;
+    const abierta = abiertas.has(DIAS + 1);
+    puerta25.dataset.abierta = String(abierta);
+    puerta25.classList.toggle("abierta", abierta);
+    puerta25.querySelector(".pe-cta").textContent = abierta ? "Ver otra vez" : "¡Ábreme!";
+  }
+  puerta25.addEventListener("click", () => {
+    const n = DIAS + 1;
+    if (disponible(n) && !abiertas.has(n)) { abiertas.add(n); guardarAbiertas(); pintarPuerta25(); }
+    mostrarRegalo(n);
+    ultimoFoco = puerta25;
+  });
 
   // ================= PORTADA DE BIENVENIDA =================
   const portada = document.getElementById("portada");
@@ -3661,7 +3865,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       const dias = Math.ceil((aperturaDe(1) - t) / 86400000);
       txt = dias <= 1 ? "La primera puerta se abre esta medianoche" : `Faltan ${dias} días para la primera puerta`;
     } else if (siguiente === null) {
-      txt = "Todas las puertas están abiertas. ¡Feliz Navidad!";
+      txt = disponible(DIAS + 1) && !abiertas.has(DIAS + 1) ? "¡Feliz Navidad! Hoy hay una sorpresa más…" : "Todas las puertas están abiertas. ¡Feliz Navidad!";
     } else {
       const hoy = siguiente - 1;
       txt = abiertas.has(hoy) ? `Hoy ya has abierto la puerta ${hoy}` : `Hoy te espera la puerta ${hoy}`;
