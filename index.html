@@ -1355,7 +1355,7 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
   background: linear-gradient(#8a8a8a, #8a8a8a) 0 1px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #6b4a3a 0 5px, transparent 5px 16px);
 }
 .tren-fila {
-  position: absolute; left: 0; bottom: 24px; height: 150px; display: flex; gap: 22px; padding: 24px 18px 34px; box-sizing: border-box;
+  position: absolute; left: 0; bottom: 24px; width: max-content; height: 150px; display: flex; gap: 22px; padding: 24px 18px 34px; box-sizing: border-box;
   background:
     linear-gradient(180deg, transparent 0 15px, #c4313a 15px 18px, transparent 18px 121px, #c4313a 121px 131px, transparent 131px 138px, #2b323a 138px),
     linear-gradient(180deg, #cdd4db 0, #f7f9fb 10px, #ffffff 70px, #e3e8ed 150px);
@@ -2062,7 +2062,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         const W = vista.clientWidth || 296, v = ventanas[n];
         if (!v) return 0;
         let x = W / 2 - (v.offsetLeft + v.offsetWidth / 2);
-        const maxX = MORRO + 6, minX = W - fila.offsetWidth - MORRO - 6;
+        const ultima = ventanas[ventanas.length - 1];
+        const largo = ultima.offsetLeft + ultima.offsetWidth + 18; // fin de la carrocería (no fiarse del ancho del contenedor en Safari)
+        const maxX = MORRO + 6, minX = W - largo - MORRO - 6;
         if (n === 0) x = Math.min(maxX, W - (v.offsetLeft + v.offsetWidth) - 8);
         else if (n === lista.length - 1) x = Math.max(minX, 8 - v.offsetLeft);
         return Math.round(x);
