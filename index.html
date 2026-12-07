@@ -1355,27 +1355,27 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
   background: linear-gradient(#8a8a8a, #8a8a8a) 0 1px / 100% 2px no-repeat, repeating-linear-gradient(90deg, #6b4a3a 0 5px, transparent 5px 16px);
 }
 .tren-fila {
-  position: absolute; left: 50%; bottom: 22px; margin-left: -108px; display: flex; gap: 22px; padding: 14px 22px 24px;
-  background: linear-gradient(180deg, #c4313a 0 74%, #e4b95e 74% 79%, #8f1d23 79%); border-radius: 18px 18px 8px 8px;
-  box-shadow: 0 4px 8px rgba(40,20,10,.25); transition: transform .75s cubic-bezier(.4,.1,.2,1);
+  position: absolute; left: 0; bottom: 24px; height: 150px; display: flex; gap: 22px; padding: 24px 18px 34px; box-sizing: border-box;
+  background:
+    linear-gradient(180deg, transparent 0 15px, #c4313a 15px 18px, transparent 18px 121px, #c4313a 121px 131px, transparent 131px 138px, #2b323a 138px),
+    linear-gradient(180deg, #cdd4db 0, #f7f9fb 10px, #ffffff 70px, #e3e8ed 150px);
+  filter: drop-shadow(0 4px 5px rgba(40,20,10,.22)); transition: transform .75s cubic-bezier(.4,.1,.2,1);
 }
 .tren-fila.llegando { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .tren-fila::after {
-  content: ""; position: absolute; left: 26px; right: 26px; bottom: -11px; height: 22px;
-  background: radial-gradient(circle at 11px 11px, #2c2c2c 0 9px, #8a8a8a 9.5px 10.5px, transparent 11px) 0 0 / 64px 22px repeat-x;
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: -10px; height: 20px;
+  background: radial-gradient(circle at 10px 10px, #2c2c2c 0 8px, #9aa3ab 8.5px 9.5px, transparent 10px) 0 0 / 46px 20px repeat-x;
 }
-.tren-loco {
-  position: absolute; left: -84px; bottom: 0; width: 84px; height: 100%; border-radius: 26px 6px 8px 8px;
-  background: linear-gradient(180deg, #2f3a33 0 74%, #e4b95e 74% 79%, #1f2722 79%);
-}
-.tren-loco::before { content: ""; position: absolute; left: 16px; top: -22px; width: 18px; height: 24px; border-radius: 4px 4px 0 0; background: #2f3a33; }
-.tren-loco::after { content: ""; position: absolute; left: 12px; top: 26px; width: 40px; height: 34px; border-radius: 8px; background: #fff3c4; box-shadow: inset 0 0 0 3px #e4b95e; }
+.tren-morro { position: absolute; bottom: 0; width: 84px; height: 150px; display: block; }
+.tren-morro svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tren-morro.delante { right: calc(100% - 1px); }
+.tren-morro.detras { left: calc(100% - 1px); transform: scaleX(-1); }
 .ventanilla {
-  position: relative; flex: 0 0 172px; height: 108px; padding: 8px 10px; border-radius: 14px; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; text-decoration: none;
-  color: #3a1a14; background: linear-gradient(160deg, #f4fbff, #d6eefb 60%, #b9def3);
-  box-shadow: inset 0 0 0 4px #f6dc9c, inset 0 0 0 6px #7a161b;
-  opacity: .5; transform: scale(.9); transition: opacity .4s, transform .4s;
+  position: relative; flex: 0 0 140px; height: 92px; padding: 4px 8px; box-sizing: border-box; border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; text-decoration: none;
+  color: #1f2a36; background: linear-gradient(160deg, #f4fbff, #d6eefb 60%, #b9def3);
+  box-shadow: inset 0 0 0 3px #2b323a, inset 0 0 0 5px #8ea0b0;
+  opacity: .55; transform: scale(.94); transition: opacity .4s, transform .4s;
 }
 .ventanilla::before {
   content: ""; position: absolute; left: -30%; top: -10%; width: 40%; height: 140%; transform: rotate(20deg);
@@ -1383,10 +1383,9 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 }
 .ventanilla.actual { opacity: 1; transform: none; }
 .ventanilla:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
-.ventanilla .v-num { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--rojo); }
-.ventanilla .v-titulo { font-family: var(--f-display); font-size: 18px; line-height: 1.1; text-wrap: balance; }
-.ventanilla .v-autor { font-size: 12px; color: #6b4a3d; }
-.ventanilla .v-play { margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: #1db954; color: #fff; font-size: 11px; font-weight: 800; }
+.ventanilla .v-titulo { font-family: var(--f-display); font-size: 16px; line-height: 1.1; text-wrap: balance; }
+.ventanilla .v-autor { font-size: 12px; color: #4b5a68; }
+.ventanilla .v-play { margin-top: 3px; padding: 3px 10px; border-radius: 999px; background: #1db954; color: #fff; font-size: 11px; font-weight: 800; }
 .tren-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 12px 14px; }
 .tren-btn {
   border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 800;
@@ -2018,14 +2017,25 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       d.append(crear("summary", "", r.tren.titulo || "🚆 Para el tren"));
       if (r.tren.intro) d.append(crear("p", "tren-intro", r.tren.intro));
       const lista = r.tren.canciones || [];
-      const PASO = 194; // ancho de ventanilla (172) + separación (22)
+      const MORRO = 84;
       const vista = crear("div", "tren-vista");
       const fila = crear("div", "tren-fila");
-      fila.append(crear("i", "tren-loco"));
+      const morro = (lado, id) => {
+        const m = crear("i", "tren-morro " + lado);
+        m.setAttribute("aria-hidden", "true");
+        m.innerHTML = `<svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><clipPath id="${id}"><path d="M100 0H70C40 2 14 42 6 98C3 118 0 128 8 140L16 150H100Z"/></clipPath>
+<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdd4db"/><stop offset=".07" stop-color="#f7f9fb"/><stop offset=".47" stop-color="#fff"/><stop offset="1" stop-color="#e3e8ed"/></linearGradient></defs>
+<g clip-path="url(#${id})"><rect width="100" height="150" fill="url(#${id}g)"/><rect y="15" width="100" height="3" fill="#c4313a"/>
+<path d="M0 121H100V131H0Z" fill="#c4313a"/><rect y="138" width="100" height="12" fill="#2b323a"/>
+<path d="M100 24H74C56 26 42 38 34 58H100Z" fill="#2b323a"/><path d="M98 28H75C60 30 49 40 42 54H98Z" fill="#3c4f63"/><path d="M70 31C60 34 53 41 48 50L56 50C60 42 65 36 74 32Z" fill="#fff" opacity=".35"/>
+<path d="M8 104L28 100L28 108L6 112Z" fill="#2b323a"/><ellipse cx="18" cy="106" rx="6" ry="3" fill="#fff6c8"/></g></svg>`;
+        return m;
+      };
+      fila.append(morro("delante", "mt1"), morro("detras", "mt2"));
       const ventanas = lista.map((k, n) => {
         const v = crear("a", "ventanilla");
         v.href = k.url; v.target = "_blank"; v.rel = "noopener";
-        v.append(crear("span", "v-num", `Ventanilla ${n + 1}`), crear("span", "v-titulo", k.t));
+        v.append(crear("span", "v-titulo", k.t));
         if (k.a) v.append(crear("span", "v-autor", k.a));
         v.append(crear("span", "v-play", "▶ Escuchar"));
         v.addEventListener("click", (ev) => { if (n !== actual) { ev.preventDefault(); ir(n); } });
@@ -2047,9 +2057,19 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       c.append(d);
 
       let actual = 0;
+      // Centra la ventanilla; en la primera se ve el morro delantero y en la última el trasero
+      function desplazamiento(n) {
+        const W = vista.clientWidth || 296, v = ventanas[n];
+        if (!v) return 0;
+        let x = W / 2 - (v.offsetLeft + v.offsetWidth / 2);
+        const maxX = MORRO + 6, minX = W - fila.offsetWidth - MORRO - 6;
+        if (n === 0) x = Math.min(maxX, W - (v.offsetLeft + v.offsetWidth) - 8);
+        else if (n === lista.length - 1) x = Math.max(minX, 8 - v.offsetLeft);
+        return Math.round(x);
+      }
       function ir(n) {
         actual = Math.max(0, Math.min(lista.length - 1, n));
-        fila.style.transform = `translateX(${-actual * PASO}px)`;
+        fila.style.transform = `translateX(${desplazamiento(actual)}px)`;
         ventanas.forEach((v, k) => { v.classList.toggle("actual", k === actual); v.tabIndex = k === actual ? 0 : -1; });
         cont.textContent = `${actual + 1} de ${lista.length}`;
         ant.disabled = actual === 0;
@@ -2069,14 +2089,15 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       });
       vista.addEventListener("click", (ev) => { if (vista.dataset.arrastre) { ev.preventDefault(); delete vista.dataset.arrastre; } }, true);
       ir(0);
+      addEventListener("resize", () => { if (d.open) ir(actual); });
       // Al abrir por primera vez, el tren entra desde la derecha
       let llegado = false;
       d.addEventListener("toggle", () => {
         if (!d.open || llegado) return;
         llegado = true;
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { ir(actual); return; }
         fila.style.transition = "none";
-        fila.style.transform = "translateX(420px)";
+        fila.style.transform = `translateX(${desplazamiento(0) + 420}px)`;
         void fila.offsetWidth;
         fila.style.transition = "";
         fila.classList.add("llegando");
