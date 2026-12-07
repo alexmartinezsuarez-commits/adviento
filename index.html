@@ -1280,6 +1280,61 @@ body.previa .casilla.bloqueada { outline: 2px dashed color-mix(in srgb, var(--or
 .barra-fuerza .aguja { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--rojo-osc); box-shadow: 0 0 0 1px #fff; }
 @media (prefers-reduced-motion: reduce) { .capa-hielo .patinadora, .capa-hielo .copo-h { animation: none; } }
 
+/* Día 8: noria de Vigo */
+.capa-noria { --fin: 4.6s; --rd: 2.6s; --rotulo: #ffe9a8; --rotulo-sombra: #5a2a6e; background: linear-gradient(180deg, #0b1230, #23205a 65%, #3a2a6e); }
+.capa-noria::before {
+  content: ""; position: absolute; left: 7%; top: 9%; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .8;
+  box-shadow: 40px 16px #fff, 120px 4px #dfe9ff, 190px 22px #fff, 230px 8px #fff, 18px 60px #fff, 255px 58px #dfe9ff;
+}
+.capa-noria .mar { position: absolute; left: 0; right: 0; bottom: 0; height: 16%; z-index: 1;
+  background: repeating-linear-gradient(180deg, rgba(255,233,168,.18) 0 2px, transparent 2px 7px), linear-gradient(180deg, #1c2a5e, #101a3e); }
+.capa-noria .ciudad-vigo { position: absolute; left: 0; right: 0; bottom: 16%; height: 30%; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; opacity: .9; }
+.capa-noria .edif { display: block; width: var(--w); height: var(--h); background: #141a3a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+  background-image: radial-gradient(circle, #ffd76a 0 1px, transparent 1.5px); background-size: 6px 7px; background-position: 2px 3px; }
+.capa-noria .noria-zona { position: absolute; left: 50%; top: 6%; height: 84%; aspect-ratio: 1 / 1.12; transform: translateX(-50%); z-index: 2; }
+.capa-noria .patas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.capa-noria .rueda {
+  position: absolute; left: 4%; right: 4%; top: 0; aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid #c9d3ff; box-shadow: 0 0 12px rgba(201,211,255,.5), inset 0 0 0 9px rgba(201,211,255,.12);
+  animation: giraNoria 16s linear infinite;
+}
+.capa-noria .radio { position: absolute; left: 50%; top: 50%; width: 1.5px; height: 50%; margin-left: -.75px; background: rgba(201,211,255,.7); transform-origin: 50% 0; transform: rotate(var(--a)); }
+.capa-noria .luz-n {
+  position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 6px 2px var(--c); transform: rotate(var(--a)) translateY(calc(-50cqh + 1px));
+  animation: titila 0.9s var(--d) ease-in-out infinite alternate;
+}
+.capa-noria .rueda { container-type: size; }
+.capa-noria .brazo { position: absolute; inset: 0; transform: rotate(var(--a)); }
+.capa-noria .cabina {
+  position: absolute; left: 50%; top: -2px; width: 13%; aspect-ratio: 1 / 1.1; margin-left: -6.5%; transform-origin: 50% 0;
+  background: linear-gradient(180deg, var(--c) 0 30%, #fff8ea 30% 70%, var(--c) 70%); border-radius: 30% 30% 45% 45%;
+  box-shadow: 0 2px 4px rgba(0,0,0,.35); animation: contragiro 16s linear infinite;
+}
+.capa-noria .cabina::before { content: ""; position: absolute; left: 50%; top: -6px; width: 1.5px; height: 6px; margin-left: -.75px; background: #c9d3ff; }
+.capa-noria .eje { position: absolute; left: 50%; top: calc(41% - 6px); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #ffe9a8; box-shadow: 0 0 10px #ffe9a8; z-index: 3; }
+.capa-noria .rotulo { top: auto; bottom: 3%; font-size: 23px; }
+@keyframes giraNoria { to { transform: rotate(360deg); } }
+@keyframes contragiro { from { transform: rotate(calc(var(--a) * -1)); } to { transform: rotate(calc(var(--a) * -1 - 360deg)); } }
+
+/* Apartado «Para el tren»: lista de canciones desplegable */
+.tren { width: min(320px, 100%); margin: 16px auto 0; border-radius: 14px; background: #fff8ea; box-shadow: inset 0 0 0 2px rgba(228,185,94,.55); text-align: left; overflow: hidden; }
+.tren summary {
+  list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+  font-family: var(--f-display); font-size: 21px; color: var(--rojo-osc);
+}
+.tren summary::-webkit-details-marker { display: none; }
+.tren summary::after { content: "▾"; margin-left: auto; font-family: var(--f-texto); font-size: 16px; color: var(--rojo); transition: transform .2s; }
+.tren[open] summary::after { transform: rotate(180deg); }
+.tren summary:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
+.tren .tren-intro { margin: 0 14px 8px; font-size: 14px; color: #5b4a40; }
+.tren ol { margin: 0; padding: 0 14px 14px 36px; display: flex; flex-direction: column; gap: 6px; }
+.tren li::marker { color: var(--rojo); font-weight: 800; }
+.tren a { color: #3a1a14; text-decoration: none; font-weight: 800; }
+.tren a span { display: block; font-weight: 400; font-size: 13px; color: #8a6b5a; }
+.tren a:hover { color: var(--rojo); }
+.tren .tren-pronto { font-size: 13px; color: #9b7a6b; font-style: italic; }
+
 /* Día 15: guirnalda de luces que se enciende */
 .guirnalda { position: relative; width: min(320px, 100%); height: 42px; margin: -2px auto 4px; }
 .guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1459,7 +1514,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
   //   anim:   "bolos"            (animación al abrir; ver ANIM: capibara, camara, disco, revelar, corazon,
   //                               palomitas, reloj, horno, puenting, bolos, bailar,
   //                               antigua, cielo, calendario, gracias, espejo, luces, rasca, coruna, paseo, bolera,
-  //                               manos, lampara, trineo, numeros, quiz, hielo, hielojuego)
+  //                               manos, lampara, trineo, numeros, quiz, hielo, hielojuego, noria)
   //   enlace: { texto: "…", url: "https://…" }
   //   firma:  "…"               (despedida manuscrita al final)
   const spotify = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -1502,15 +1557,22 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       texto: "Hoy tienes un reto: mándame una foto tuya de pequeña en Navidad.\n\nYo ya he cumplido: aquí tienes la mía."
     },
     8: {
+      titulo: "La noria de Vigo",
+      completa: true,
+      anim: "noria",
+      vale: { titulo: "Subir a la noria de Vigo" },
+      tren: {
+        titulo: "🚆 Para el tren",
+        intro: "Canciones que me recuerdan a ti. Cada vez que suenan me acuerdo de ti.",
+        canciones: [
+          { t: "Heaven", a: "Bryan Adams", url: "https://open.spotify.com/track/4dhPbGPssNpV6pSEtgTmO7" }
+        ]
+      }
+    },
+    9: {
       titulo: "¿Echamos unos bolos?",
       anim: ["bolos", "bolera"],
       vale: { titulo: "Una tarde de bolos" }
-    },
-    9: {
-      titulo: "Esta me recuerda a ti",
-      anim: "cielo",
-      texto: "Cada vez que suena me acuerdo de ti. Escúchala con los ojos cerrados.",
-      enlace: { texto: "Escuchar en Spotify", url: "https://open.spotify.com/track/4dhPbGPssNpV6pSEtgTmO7" } // Heaven, Bryan Adams
     },
     10: {
       titulo: "Hace 13 años",
@@ -1878,6 +1940,24 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13v2h8v-2H8Zm0 4v2h5v-2H8Z"/></svg>';
       a.append(document.createTextNode(r.pdfTexto || "Abrir PDF"));
       c.append(a);
+    }
+
+    if (r.tren) {
+      const d = crear("details", "tren");
+      const sum = crear("summary", "", r.tren.titulo || "🚆 Para el tren");
+      d.append(sum);
+      if (r.tren.intro) d.append(crear("p", "tren-intro", r.tren.intro));
+      const ol = crear("ol");
+      (r.tren.canciones || []).forEach((k) => {
+        const li = crear("li");
+        const a = crear("a", "", k.t);
+        a.href = k.url; a.target = "_blank"; a.rel = "noopener";
+        if (k.a) a.append(crear("span", "", k.a));
+        li.append(a); ol.append(li);
+      });
+      d.append(ol);
+      if (r.tren.pronto) d.append(crear("p", "tren-intro tren-pronto", r.tren.pronto));
+      c.append(d);
     }
 
     if (r.firma) c.append(crear("div", "firma", r.firma));
@@ -3045,6 +3125,27 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
           lanzando = false; boton.disabled = false;
         }, 1500);
       });
+    },
+
+    // Día 8: noria de Vigo de noche, girando con sus luces; las cabinas siempre derechas
+    noria(c) {
+      const capa = taparVale(c, "noria");
+      if (!capa) return;
+      pieza(capa, "mar");
+      const ciudad = pieza(capa, "ciudad-vigo");
+      for (let i = 0; i < 14; i++) pieza(ciudad, "edif", { "--h": 18 + azar(i, 81) * 34 + "%", "--w": 5 + azar(i, 82) * 6 + "%" });
+      const zona = pieza(capa, "noria-zona");
+      zona.innerHTML = `<svg class="patas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 41L22 100M50 41L78 100M30 88H70" stroke="#c9d3ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+      const rueda = pieza(zona, "rueda");
+      for (let i = 0; i < 12; i++) pieza(rueda, "radio", { "--a": i * 30 + "deg" });
+      const colores = ["#ff5a7a", "#ffd34d", "#4dd2ff", "#7dff6b", "#ff7ad9", "#ffffff"];
+      for (let i = 0; i < 24; i++) pieza(rueda, "luz-n", { "--a": i * 15 + "deg", "--c": colores[i % colores.length], "--d": (i % 6) * 0.18 + "s" });
+      for (let i = 0; i < 8; i++) {
+        const brazo = pieza(rueda, "brazo", { "--a": i * 45 + "deg" });
+        pieza(brazo, "cabina", { "--a": i * 45 + "deg", "--c": colores[i % colores.length] });
+      }
+      pieza(zona, "eje");
+      pieza(capa, "rotulo", {}, "¡Vigo desde arriba!");
     },
 
     // Día 15: guirnalda de luces que se enciende encima de las fotos
