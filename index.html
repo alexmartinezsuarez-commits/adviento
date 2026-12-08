@@ -2764,7 +2764,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
     // Día 8: juego de bolos. Una flecha va de lado a lado; al pulsar «¡Lanzar!» la bola sale en esa
     // dirección. Si tira los 10 bolos en 2 tiradas (pleno o semipleno), invito yo; si no, a medias.
     // Depende de su puntería (y de cómo rebotan los bolos); no hay nada decidido de antemano.
-    // Ajustado para que, apuntando con un error normal al pulsar (unos ±5°), gane alrededor del 33 %.
+    // Ajustado para que sea asequible: flecha lenta y bolos que se arrastran más; gana ~3 de cada 4 veces.
     // La partida se guarda en el móvil para que no pueda repetir; en vista previa no se guarda.
     bolera(c, n) {
       const vale = c.querySelector(".vale");
@@ -2834,7 +2834,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
 
       // Ángulo de la flecha según el tiempo (no depende de la pantalla, solo del reloj)
       const t0 = performance.now();
-      const angulo = () => { const t = (performance.now() - t0) / 1000; return MAX_ANG * (0.78 * Math.sin(2.2 * t) + 0.22 * Math.sin(5.3 * t + 1)); };
+      const angulo = () => { const t = (performance.now() - t0) / 1000; return MAX_ANG * (0.78 * Math.sin(1.5 * t) + 0.22 * Math.sin(3.4 * t + 1)); };
       let lanzando = false, raf = 0;
       function girar() {
         if (!juego.isConnected) return;
@@ -2870,8 +2870,8 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
       // Qué bolos caen: los que toca la bola y los que se llevan por delante (con algo de azar)
       function calcular(golpeU) {
         const de_pie = BOLOS.map((_, i) => i).filter((i) => !tirados().has(i));
-        if (Math.abs(golpeU) > 2.05) return [];                       // al canal
-        const caen = new Set(de_pie.filter((i) => Math.abs(BOLOS[i].u - golpeU) < 0.55));
+        if (Math.abs(golpeU) > 2.3) return [];                       // al canal
+        const caen = new Set(de_pie.filter((i) => Math.abs(BOLOS[i].u - golpeU) < 0.75));
         const cola = [...caen];
         while (cola.length) {
           const i = cola.shift();
@@ -2879,9 +2879,9 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
             if (caen.has(j)) continue;
             const df = BOLOS[j].f - BOLOS[i].f, du = Math.abs(BOLOS[j].u - BOLOS[i].u);
             let p = 0;
-            if (df === 1 && du <= 0.55) p = 0.6;
-            else if (df === 2 && du <= 0.55) p = 0.3;
-            else if (df === 0 && du <= 1.05) p = 0.12;
+            if (df === 1 && du <= 0.55) p = 0.8;
+            else if (df === 2 && du <= 0.55) p = 0.5;
+            else if (df === 0 && du <= 1.05) p = 0.25;
             if (p && Math.random() < p) { caen.add(j); cola.push(j); }
           }
         }
@@ -2897,7 +2897,7 @@ footer { text-align: center; font-size: 12px; color: var(--crema-tenue); }
         const golpeU = 8 * Math.tan(a * Math.PI / 180);
         const caen = calcular(golpeU);
         // La bola sube por la pista hasta pasar los bolos
-        const canal = Math.abs(golpeU) > 2.05;
+        const canal = Math.abs(golpeU) > 2.3;
         const finU = canal ? Math.sign(golpeU) * 2.6 : golpeU;
         const dx = finU * ESPACIO * 0.62;
         bola.style.transition = "transform 1s cubic-bezier(.3,.1,.6,1)";
